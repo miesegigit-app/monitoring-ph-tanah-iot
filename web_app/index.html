@@ -14,7 +14,7 @@
     .animate-fade { animation: fadeSlide 0.35s ease-out; }
   </style>
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 pb-12 antialiased">
+<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 pb-24 antialiased">
   <div class="w-full max-w-md space-y-4">
 
     <!-- Header -->
@@ -25,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg font-bold text-slate-900 leading-tight">Sahabat Tani</h1>
-          <p class="text-xs text-slate-500">Asisten Perawatan Lahan Anda</p>
+          <p class="text-xs text-slate-500">Asisten Perawatan Lahan</p>
         </div>
       </div>
       <button id="demoBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shadow-sm hover:bg-slate-100 transition-all">
@@ -33,29 +33,25 @@
       </button>
     </header>
 
-    <!-- Early Warning Banner -->
-    <div id="warningBanner" class="hidden animate-fade rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-900 shadow-sm">
-      <div class="flex items-start gap-3">
-        <div class="p-2 rounded-xl bg-rose-100 text-rose-600 shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <p class="font-bold text-sm text-rose-900">Perhatian, Lahan Perlu Segera Dirawat</p>
-          <p id="warningText" class="text-xs text-rose-700 mt-0.5 leading-relaxed"></p>
+    <!-- TAB 1: UKUR (Fokus Utama) -->
+    <main id="tab-ukur" class="space-y-4 animate-fade">
+      <!-- Early Warning Banner -->
+      <div id="warningBanner" class="hidden animate-fade rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-900 shadow-sm">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-rose-100 text-rose-600 shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-rose-900">Perhatian, Lahan Perlu Segera Dirawat</p>
+            <p id="warningText" class="text-xs text-rose-700 mt-0.5 leading-relaxed"></p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Step 1: Lahan & Tanaman -->
-    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 uppercase tracking-wider">
-        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-        <span>Informasi Lahan Anda</span>
-      </div>
-
-      <div>
-        <label for="cropSelect" class="block text-xs font-medium text-slate-600 mb-1">Tanaman yang sedang ditanam</label>
-        <select id="cropSelect" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 transition-colors">
+      <!-- Crop Selector (Compact) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+        <label for="cropSelect" class="block text-xs font-medium text-slate-500 mb-1">Tanaman yang sedang ditanam</label>
+        <select id="cropSelect" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
           <option value="padi">Padi Sawah (Ideal pH 5.5 – 6.5)</option>
           <option value="cabai">Cabai (Ideal pH 6.0 – 6.8)</option>
           <option value="tomat">Tomat (Ideal pH 6.0 – 6.8)</option>
@@ -64,163 +60,190 @@
         </select>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label for="plotInput" class="block text-xs font-medium text-slate-600 mb-1">Nama Petak</label>
-          <input id="plotInput" type="text" value="Petak Utara" placeholder="Misal: Petak Utara"
-            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 transition-colors" />
+      <!-- Main pH Card -->
+      <section class="bg-white border border-stone-200 rounded-3xl p-5 shadow-sm text-center">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Terhubung ke Alat
+          </span>
+          <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-slate-700">
+            Kesehatan: --/100
+          </span>
         </div>
-        <div>
-          <label for="areaInput" class="block text-xs font-medium text-slate-600 mb-1">Luas Lahan</label>
-          <div class="flex gap-1">
-            <input id="areaInput" type="number" min="1" value="100"
-              class="w-full bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-            <select id="unitSelect" class="bg-stone-50 border border-stone-300 rounded-xl px-2 py-2 text-xs font-semibold text-slate-700">
-              <option value="m2">m²</option>
-              <option value="tumbak">Tumbak</option>
-            </select>
+
+        <p class="text-xs font-medium text-slate-500 mt-1">Tingkat Keasaman (pH) Tanah</p>
+        <div id="phValue" class="text-6xl font-extrabold tabular-nums text-slate-900 my-1">--.-</div>
+
+        <div class="flex justify-center mt-2">
+          <span id="statusBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-slate-600">
+            Menunggu Pembacaan Alat...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-5 text-left">
+          <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="p-2 rounded-xl bg-sky-100 text-sky-600"><i data-lucide="droplets" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-[11px] font-medium text-slate-500">Kelembapan</p>
+              <p id="moistureVal" class="text-base font-bold text-slate-800">--%</p>
+            </div>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="p-2 rounded-xl bg-emerald-100 text-emerald-600"><i data-lucide="leaf" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-[11px] font-medium text-slate-500">Nutrisi NPK</p>
+              <p id="npkVal" class="text-xs font-bold text-slate-800">N:-- P:-- K:--</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Step 2: Kondisi Tanah Saat Ini -->
-    <section class="bg-white border border-stone-200 rounded-3xl p-5 shadow-sm text-center transition-all duration-300">
-      <div class="flex items-center justify-between mb-2">
-        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Terhubung ke Alat
-        </span>
-        <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-slate-700">
-          Kesehatan: --/100
-        </span>
-      </div>
+        <p id="lastUpdate" class="text-[11px] text-slate-400 mt-3">Pembaruan terakhir: -</p>
 
-      <p class="text-xs font-medium text-slate-500 mt-1">Tingkat Keasaman (pH) Tanah</p>
-      <div id="phValue" class="text-6xl font-extrabold tabular-nums text-slate-900 my-1 transition-all duration-300">--.-</div>
-
-      <div class="flex justify-center mt-2">
-        <span id="statusBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-slate-600 transition-colors duration-300">
-          Menunggu Pembacaan Alat...
-        </span>
-      </div>
-
-      <!-- Moisture & NPK -->
-      <div class="grid grid-cols-2 gap-2.5 mt-5 text-left">
-        <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="p-2 rounded-xl bg-sky-100 text-sky-600">
-            <i data-lucide="droplets" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-[11px] font-medium text-slate-500">Kelembapan</p>
-            <p id="moistureVal" class="text-base font-bold text-slate-800">--%</p>
-          </div>
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+          <button id="speakBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Bacakan Saran</span>
+          </button>
+          <button id="saveLogBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
+            <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+            <span>Simpan Catatan</span>
+          </button>
         </div>
-        <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="p-2 rounded-xl bg-emerald-100 text-emerald-600">
-            <i data-lucide="leaf" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-[11px] font-medium text-slate-500">Nutrisi NPK</p>
-            <p id="npkVal" class="text-xs font-bold text-slate-800">N:-- P:-- K:--</p>
-          </div>
+      </section>
+
+      <!-- Saran Perawatan -->
+      <section id="recCard" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>Saran Perawatan Untuk Anda</span>
         </div>
-      </div>
-
-      <p id="lastUpdate" class="text-[11px] text-slate-400 mt-3">Pembaruan terakhir: -</p>
-
-      <!-- Action Buttons -->
-      <div class="grid grid-cols-2 gap-2.5 mt-4">
-        <button id="speakBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
-          <i data-lucide="volume-2" class="w-4 h-4"></i>
-          <span>Bacakan Saran</span>
-        </button>
-        <button id="saveLogBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
-          <i data-lucide="bookmark-check" class="w-4 h-4"></i>
-          <span>Simpan Catatan</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Step 3: Saran Perawatan -->
-    <section id="recCard" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5 transition-all duration-300">
-      <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
-        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-        <span>Saran Perawatan Untuk Anda</span>
-      </div>
-      <div id="stepPlan" class="space-y-2 text-xs text-slate-700 leading-relaxed">
-        <p class="text-slate-500">Silakan nyalakan alat ukur di lahan untuk mendapatkan panduan perawatan.</p>
-      </div>
-      <div id="dolomiteBox" class="hidden animate-fade mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-        <div class="flex items-center gap-1.5 font-bold text-amber-800 mb-0.5">
-          <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-          <span>Perkiraan Kebutuhan Kapur Dolomit</span>
+        <div id="stepPlan" class="space-y-2 text-xs text-slate-700 leading-relaxed">
+          <p class="text-slate-500">Silakan nyalakan alat ukur di lahan untuk mendapatkan panduan perawatan.</p>
         </div>
-        <p id="dolomiteText"></p>
-      </div>
-    </section>
+        <div id="dolomiteBox" class="hidden animate-fade mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <div class="flex items-center gap-1.5 font-bold text-amber-800 mb-0.5">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            <span>Perkiraan Kebutuhan Kapur Dolomit</span>
+          </div>
+          <p id="dolomiteText"></p>
+        </div>
+      </section>
+    </main>
 
-    <!-- Step 4: Visual Plant Symptom Checker (Professional SVG Illustrations) -->
-    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-        <i data-lucide="scan-search" class="w-4 h-4 text-emerald-600"></i>
-        <span>Bagaimana Kondisi Daun Tanaman?</span>
-      </div>
-      <p class="text-xs text-slate-500 -mt-1">Sentuh gambar yang paling mirip dengan tanaman Anda di sawah:</p>
-
-      <div class="grid grid-cols-3 gap-2.5">
-        <!-- Illustration 1: Daun Menguning -->
-        <button onclick="diagnoseSymptom('kuning')" class="group flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-all active:scale-95">
-          <svg viewBox="0 0 64 64" class="w-12 h-12 mb-1.5">
-            <path d="M32 54 V28" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/>
-            <path d="M32 34 C18 32 14 20 22 12 C32 14 34 26 32 34 Z" fill="#eab308"/>
-            <path d="M32 28 C44 24 48 14 40 8 C30 12 30 22 32 28 Z" fill="#facc15"/>
-          </svg>
-          <span class="text-xs font-semibold text-slate-700">Menguning</span>
-        </button>
-
-        <!-- Illustration 2: Tumbuh Kerdil -->
-        <button onclick="diagnoseSymptom('kerdil')" class="group flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 transition-all active:scale-95">
-          <svg viewBox="0 0 64 64" class="w-12 h-12 mb-1.5">
-            <path d="M12 52 H52" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/>
-            <path d="M32 52 V38" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-            <path d="M32 42 C24 40 22 33 27 29 C32 31 33 37 32 42 Z" fill="#22c55e"/>
-            <path d="M32 40 C40 38 42 31 37 27 C32 29 31 35 32 40 Z" fill="#4ade80"/>
-          </svg>
-          <span class="text-xs font-semibold text-slate-700">Kerdil</span>
-        </button>
-
-        <!-- Illustration 3: Layu / Menunduk -->
-        <button onclick="diagnoseSymptom('layu')" class="group flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 hover:bg-rose-50 border border-stone-200 hover:border-rose-300 transition-all active:scale-95">
-          <svg viewBox="0 0 64 64" class="w-12 h-12 mb-1.5">
-            <path d="M32 54 Q32 34 42 26" fill="none" stroke="#78716c" stroke-width="3" stroke-linecap="round"/>
-            <path d="M40 28 C48 32 50 42 42 46 C36 42 36 32 40 28 Z" fill="#a8a29e"/>
-            <path d="M34 32 C22 34 18 44 24 48 C30 44 32 36 34 32 Z" fill="#d6d3d1"/>
-          </svg>
-          <span class="text-xs font-semibold text-slate-700">Layu</span>
-        </button>
-      </div>
-
-      <div id="symptomResult" class="hidden animate-fade text-xs bg-stone-50 border border-stone-200 rounded-xl p-3 text-slate-700 leading-relaxed"></div>
-    </section>
-
-    <!-- Step 5: Catatan Lahan (Offline-Ready) -->
-    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-      <div class="flex items-center justify-between mb-3">
+    <!-- TAB 2: PERIKSA DAUN -->
+    <main id="tab-daun" class="hidden space-y-4 animate-fade">
+      <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-          <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
-          <span>Catatan Lahan Anda</span>
+          <i data-lucide="scan-search" class="w-4 h-4 text-emerald-600"></i>
+          <span>Periksa Kondisi Daun</span>
         </div>
-        <button id="clearLogBtn" class="text-xs font-medium text-rose-600 hover:underline">Bersihkan</button>
-      </div>
-      <ul id="historyList" class="space-y-2 text-sm text-slate-600">
-        <li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>
-      </ul>
-    </section>
+        <p class="text-xs text-slate-500 leading-relaxed">Sentuh gambar yang paling mirip dengan kondisi tanaman Anda di sawah untuk mendapatkan saran cepat.</p>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-all active:scale-95">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
+              <path d="M32 54 V28" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 34 C18 32 14 20 22 12 C32 14 34 26 32 34 Z" fill="#eab308"/>
+              <path d="M32 28 C44 24 48 14 40 8 C30 12 30 22 32 28 Z" fill="#facc15"/>
+            </svg>
+            <span class="text-xs font-semibold text-slate-700">Menguning</span>
+          </button>
+
+          <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 transition-all active:scale-95">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
+              <path d="M12 52 H52" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 52 V38" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 42 C24 40 22 33 27 29 C32 31 33 37 32 42 Z" fill="#22c55e"/>
+              <path d="M32 40 C40 38 42 31 37 27 C32 29 31 35 32 40 Z" fill="#4ade80"/>
+            </svg>
+            <span class="text-xs font-semibold text-slate-700">Kerdil</span>
+          </button>
+
+          <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-rose-50 border border-stone-200 hover:border-rose-300 transition-all active:scale-95">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
+              <path d="M32 54 Q32 34 42 26" fill="none" stroke="#78716c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 28 C48 32 50 42 42 46 C36 42 36 32 40 28 Z" fill="#a8a29e"/>
+              <path d="M34 32 C22 34 18 44 24 48 C30 44 32 36 34 32 Z" fill="#d6d3d1"/>
+            </svg>
+            <span class="text-xs font-semibold text-slate-700">Layu</span>
+          </button>
+        </div>
+
+        <div id="symptomResult" class="hidden animate-fade text-xs bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: CATATAN & LAHAN -->
+    <main id="tab-catatan" class="hidden space-y-4 animate-fade">
+      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Pengaturan Petak & Luas Lahan</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="plotInput" class="block text-xs font-medium text-slate-600 mb-1">Nama Petak</label>
+            <input id="plotInput" type="text" value="Petak Utara" placeholder="Misal: Petak Utara"
+              class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="areaInput" class="block text-xs font-medium text-slate-600 mb-1">Luas Lahan</label>
+            <div class="flex gap-1">
+              <input id="areaInput" type="number" min="1" value="100"
+                class="w-full bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+              <select id="unitSelect" class="bg-stone-50 border border-stone-300 rounded-xl px-2 py-2 text-xs font-semibold text-slate-700">
+                <option value="m2">m²</option>
+                <option value="tumbak">Tumbak</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
+            <span>Riwayat Catatan Lahan</span>
+          </div>
+          <button id="clearLogBtn" class="text-xs font-medium text-rose-600 hover:underline">Bersihkan</button>
+        </div>
+        <ul id="historyList" class="space-y-2 text-sm text-slate-600">
+          <li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>
+        </ul>
+      </section>
+    </main>
   </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
+    <button onclick="switchTab('ukur')" id="nav-ukur" class="flex flex-col items-center gap-1 text-emerald-600 font-bold text-[11px]">
+      <i data-lucide="gauge" class="w-5 h-5"></i>
+      <span>Ukur</span>
+    </button>
+    <button onclick="switchTab('daun')" id="nav-daun" class="flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="scan-search" class="w-5 h-5"></i>
+      <span>Periksa Daun</span>
+    </button>
+    <button onclick="switchTab('catatan')" id="nav-catatan" class="flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span>Catatan</span>
+    </button>
+  </nav>
 
   <script>
     lucide.createIcons();
+
+    window.switchTab = function(tab) {
+      ["ukur", "daun", "catatan"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        const nav = document.getElementById("nav-" + t);
+        nav.className = t === tab
+          ? "flex flex-col items-center gap-1 text-emerald-600 font-bold text-[11px]"
+          : "flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]";
+      });
+    };
 
     const FIREBASE_DB_URL = "https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app";
     const STORAGE_KEY = "soil_ph_logbook_v2";
