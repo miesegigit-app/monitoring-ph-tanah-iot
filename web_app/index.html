@@ -262,6 +262,11 @@
     let currentMoist = 60;
     let currentNpk = "N:Cukup P:Cukup K:Cukup";
     let lastRecMessage = "Belum ada data dari alat ukur.";
+    let lastPayloadJson = "";
+    let lastDataTime = 0;
+
+    const connDot = document.getElementById("connDot");
+    const connText = document.getElementById("connText");
 
     const phEl = document.getElementById("phValue");
     const badgeEl = document.getElementById("statusBadge");
@@ -448,16 +453,36 @@
       });
     });
 
+    function setConnState(online) {
+      if (online) {
+        connDot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+        connText.textContent = demoMode ? "Mode Contoh Aktif" : "Terhubung ke Alat";
+      } else {
+        connDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        connText.textContent = "Alat Tidak Terhubung";
+      }
+    }
+
     async function fetchFirebase() {
       if (demoMode) return;
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
         const data = await res.json();
         if (data && data.ph !== undefined) {
-          updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null);
+          const jsonStr = JSON.stringify(data);
+          if (jsonStr !== lastPayloadJson) {
+            lastPayloadJson = jsonStr;
+            lastDataTime = Date.now();
+            setConnState(true);
+            updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null);
+          } else if (Date.now() - lastDataTime > 10000) {
+            setConnState(false);
+          }
+        } else {
+          setConnState(false);
         }
       } catch (err) {
-        console.error("Gagal mengambil data Firebase:", err);
+        setConnState(false);
       }
     }
 
