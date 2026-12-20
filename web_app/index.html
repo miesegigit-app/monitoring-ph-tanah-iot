@@ -278,6 +278,9 @@
         : "Belum ada data pH tanah.";
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "id-ID";
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang.toLowerCase().startsWith("id"));
+      if (idVoice) utter.voice = idVoice;
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
     });
