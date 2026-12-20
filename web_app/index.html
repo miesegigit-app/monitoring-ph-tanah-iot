@@ -3,155 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asisten Tani Pro — Cek pH & Kesehatan Tanah</title>
+  <title>Sahabat Tani — Asisten Kesehatan Tanah</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card { animation: fadeSlideUp 0.35s ease-out both; }
+    .smooth-all { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+  </style>
 </head>
-<body class="bg-slate-950 text-white min-h-screen flex flex-col items-center p-4 pb-10">
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col items-center p-4 pb-12 antialiased">
   <div class="w-full max-w-md space-y-4">
+
     <!-- Header -->
     <header class="flex items-center justify-between pt-1">
-      <div>
-        <h1 class="text-xl font-extrabold tracking-tight text-white">Asisten Tani Pro</h1>
-        <p class="text-xs text-slate-300">Panduan Cerdas Cegah Gagal Panen</p>
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 7 9 4 4 4c0 5 3 8 8 7zm0 0c0-4 3-7 8-7 0 5-3 8-8 7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-stone-900 leading-tight">Sahabat Tani</h1>
+          <p id="greetingText" class="text-xs text-stone-500">Asisten Pendamping Lahan Anda</p>
+        </div>
       </div>
-      <button id="demoBtn" class="px-3 py-2 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 shadow active:scale-95">
-        Mode Demo: OFF
+      <button id="demoBtn" class="smooth-all px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700 shadow-sm hover:bg-stone-100 active:scale-95">
+        Mode Demo: Mati
       </button>
     </header>
 
     <!-- Early Warning Banner -->
-    <div id="warningBanner" class="hidden rounded-2xl p-4 bg-red-600 border-2 border-yellow-300 text-white shadow-lg">
+    <div id="warningBanner" class="hidden animate-card rounded-2xl p-4 bg-rose-50 border-2 border-rose-400 text-rose-900 shadow-sm">
       <div class="flex items-start gap-3">
-        <span class="text-2xl leading-none">⚠️</span>
+        <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+        </div>
         <div>
-          <p class="font-extrabold text-sm uppercase tracking-wide">Peringatan Dini: Bahaya Gagal Panen!</p>
-          <p id="warningText" class="text-xs font-semibold text-yellow-100 mt-1"></p>
+          <p class="font-bold text-sm text-rose-900">Perhatian, Perlu Segera Ditangani</p>
+          <p id="warningText" class="text-xs text-rose-800 mt-1 leading-relaxed"></p>
         </div>
       </div>
     </div>
 
-    <!-- Crop & Plot Input -->
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3">
+    <!-- Step 1: Lahan & Tanaman -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3 animate-card">
       <div>
-        <label for="cropSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-          Pilih Jenis Tanaman
+        <label for="cropSelect" class="block text-xs font-semibold text-stone-500 mb-1.5">
+          1. Tanaman yang Sedang Ditanam
         </label>
-        <select id="cropSelect" class="w-full bg-slate-800 border-2 border-slate-600 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-emerald-400">
-          <option value="padi">Padi Sawah (Ideal: 5.5 – 6.5)</option>
-          <option value="cabai">Cabai (Ideal: 6.0 – 6.8)</option>
-          <option value="tomat">Tomat (Ideal: 6.0 – 6.8)</option>
-          <option value="jagung">Jagung (Ideal: 5.8 – 7.0)</option>
-          <option value="sayur">Sayuran Daun (Ideal: 6.0 – 7.0)</option>
+        <select id="cropSelect" class="smooth-all w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-base font-semibold text-stone-900 focus:outline-none focus:border-emerald-600 focus:bg-white">
+          <option value="padi">Padi Sawah (Ideal pH 5.5 – 6.5)</option>
+          <option value="cabai">Cabai (Ideal pH 6.0 – 6.8)</option>
+          <option value="tomat">Tomat (Ideal pH 6.0 – 6.8)</option>
+          <option value="jagung">Jagung (Ideal pH 5.8 – 7.0)</option>
+          <option value="sayur">Sayuran Daun (Ideal pH 6.0 – 7.0)</option>
         </select>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
+      <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label for="plotInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+          <label for="plotInput" class="block text-xs font-semibold text-stone-500 mb-1">
             Nama Petak
           </label>
           <input id="plotInput" type="text" value="Petak Utara" placeholder="Contoh: Petak Utara"
-            class="w-full bg-slate-800 border-2 border-slate-600 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+            class="smooth-all w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-medium text-stone-900 focus:outline-none focus:border-emerald-600 focus:bg-white" />
         </div>
         <div>
-          <label for="areaInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+          <label for="areaInput" class="block text-xs font-semibold text-stone-500 mb-1">
             Luas Lahan
           </label>
           <div class="flex gap-1">
             <input id="areaInput" type="number" min="1" value="100"
-              class="w-full bg-slate-800 border-2 border-slate-600 rounded-xl px-2.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
-            <select id="unitSelect" class="bg-slate-800 border-2 border-slate-600 rounded-xl px-2 py-2 text-xs font-bold text-white">
+              class="smooth-all w-full bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-2 text-sm font-medium text-stone-900 focus:outline-none focus:border-emerald-600 focus:bg-white" />
+            <select id="unitSelect" class="bg-stone-50 border border-stone-300 rounded-xl px-2 py-2 text-xs font-semibold text-stone-800">
               <option value="m2">m²</option>
               <option value="tumbak">Tumbak</option>
             </select>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Main pH & Soil Health Score Card -->
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-5 text-center shadow-xl">
+    <!-- Main pH & Soil Health Card -->
+    <section class="bg-white border border-stone-200 rounded-3xl p-5 shadow-sm text-center animate-card">
       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-slate-300">pH Tanah</span>
-        <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-600">
-          Skor Kesehatan: --/100
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Hasil Ukur Tanah
         </span>
-      </div>
-      <div id="phValue" class="text-6xl font-black tabular-nums text-white my-1">--.-</div>
-      <div class="flex justify-center mt-2">
-        <span id="statusBadge" class="px-4 py-1.5 rounded-full text-sm font-extrabold bg-slate-800 text-slate-200 border border-slate-600">
-          Menunggu Data...
+        <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700">
+          Kesehatan: --/100
         </span>
       </div>
 
-      <!-- Supporting Indicators: Moisture & NPK -->
-      <div class="grid grid-cols-2 gap-2 mt-4 text-left">
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
-          <p class="text-[11px] font-bold uppercase text-slate-400">Kelembapan</p>
-          <p id="moistureVal" class="text-lg font-extrabold text-cyan-300 mt-0.5">--%</p>
+      <div id="phValue" class="text-6xl font-extrabold tabular-nums text-stone-900 my-2">--.-</div>
+      <div class="flex justify-center">
+        <span id="statusBadge" class="smooth-all px-4 py-1.5 rounded-full text-sm font-bold bg-stone-100 text-stone-600">
+          Menunggu Alat...
+        </span>
+      </div>
+
+      <!-- Moisture & NPK -->
+      <div class="grid grid-cols-2 gap-2.5 mt-4 text-left">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+          <div class="flex items-center gap-1.5 text-sky-700 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0012 0C18 10.2 12 3.5 12 3.5z"/>
+            </svg>
+            Kelembapan
+          </div>
+          <p id="moistureVal" class="text-xl font-bold text-stone-900 mt-1">--%</p>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
-          <p class="text-[11px] font-bold uppercase text-slate-400">Status NPK</p>
-          <p id="npkVal" class="text-xs font-extrabold text-emerald-300 mt-1">N:-- P:-- K:--</p>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+          <div class="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15l3-4 4 3 3-6"/>
+            </svg>
+            Kesuburan NPK
+          </div>
+          <p id="npkVal" class="text-xs font-bold text-stone-800 mt-1.5 leading-snug">Menunggu...</p>
         </div>
       </div>
 
-      <p id="lastUpdate" class="text-xs text-slate-400 mt-3">Terakhir diperbarui: -</p>
+      <p id="lastUpdate" class="text-xs text-stone-400 mt-3">Terakhir diperbarui: -</p>
 
-      <!-- Action Buttons -->
-      <div class="grid grid-cols-2 gap-2 mt-4">
-        <button id="speakBtn" class="py-3 px-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow active:scale-95">
-          🔊 Bacakan Hasil
+      <!-- Big Friendly Action Buttons -->
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button id="speakBtn" class="smooth-all flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
+          </svg>
+          Bacakan
         </button>
-        <button id="saveLogBtn" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow active:scale-95">
-          💾 Simpan Petak
+        <button id="saveLogBtn" class="smooth-all flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+          Simpan Catatan
         </button>
       </div>
-    </div>
+    </section>
 
-    <!-- Step-by-Step Smart Action Plan -->
-    <div id="recCard" class="bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 space-y-2.5">
-      <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400">
-        Rencana Aksi Pro (Bertahap)
-      </h2>
-      <div id="stepPlan" class="space-y-2 text-xs text-slate-100 leading-relaxed">
-        <p>Menunggu pembacaan sensor...</p>
+    <!-- Guided Recommendation Card -->
+    <section id="recCard" class="smooth-all bg-white border-2 border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5 animate-card">
+      <div class="flex items-center gap-2 text-emerald-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h2 class="text-sm font-bold text-stone-900">Saran Langkah untuk Bapak/Ibu</h2>
       </div>
-      <div id="dolomiteBox" class="hidden mt-2 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs leading-relaxed">
-        <p class="font-extrabold text-amber-300 uppercase mb-0.5">Kalkulator Kapur Dolomit</p>
+      <div id="stepPlan" class="space-y-2 text-sm text-stone-700 leading-relaxed">
+        <p class="text-stone-500">Silakan nyalakan alat ukur atau tekan Mode Demo untuk melihat saran perawatan.</p>
+      </div>
+      <div id="dolomiteBox" class="hidden mt-2 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed">
+        <p class="font-bold text-amber-900 mb-0.5">Perkiraan Kebutuhan Kapur Dolomit</p>
         <p id="dolomiteText"></p>
       </div>
-    </div>
+    </section>
 
-    <!-- Quick Visual Symptom Checker -->
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-2">
-      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-        Cek Gejala Daun di Lapangan (1-Klik)
+    <!-- Simple Leaf Symptom Checker -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5 animate-card">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">
+        Jika Daun Tanaman Terlihat Tidak Sehat, Pilih Kondisinya:
       </h2>
       <div class="grid grid-cols-3 gap-2">
-        <button onclick="diagnoseSymptom('kuning')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
-          🍂 Kuning
+        <button onclick="diagnoseSymptom('kuning')" class="smooth-all py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-300 text-xs font-bold text-stone-800 active:scale-95">
+          Daun Menguning
         </button>
-        <button onclick="diagnoseSymptom('kerdil')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
-          🌱 Kerdil
+        <button onclick="diagnoseSymptom('kerdil')" class="smooth-all py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-300 text-xs font-bold text-stone-800 active:scale-95">
+          Tumbuh Kerdil
         </button>
-        <button onclick="diagnoseSymptom('layu')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
-          🥀 Layu
+        <button onclick="diagnoseSymptom('layu')" class="smooth-all py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-300 text-xs font-bold text-stone-800 active:scale-95">
+          Daun Layu
         </button>
       </div>
-      <p id="symptomResult" class="hidden text-xs bg-slate-800 border border-slate-600 rounded-xl p-3 text-amber-200 leading-relaxed"></p>
-    </div>
+      <p id="symptomResult" class="hidden text-xs bg-amber-50 border border-amber-200 rounded-xl p-3 text-stone-800 leading-relaxed"></p>
+    </section>
 
     <!-- Offline-First Multi-Plot Logbook -->
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4">
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm animate-card">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-bold text-slate-200">Logbook Petak (Offline-Ready)</h2>
-        <button id="clearLogBtn" class="text-xs font-semibold text-red-400 hover:underline">Hapus</button>
+        <h2 class="text-sm font-bold text-stone-800">Catatan Petak Tersimpan</h2>
+        <button id="clearLogBtn" class="text-xs font-semibold text-rose-600 hover:underline">Hapus Semua</button>
       </div>
-      <ul id="historyList" class="space-y-2 text-sm text-slate-300">
-        <li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>
+      <ul id="historyList" class="space-y-2 text-sm text-stone-700">
+        <li class="text-xs text-stone-400">Belum ada catatan yang disimpan.</li>
       </ul>
-    </div>
+    </section>
   </div>
 
   <script>
@@ -171,7 +214,7 @@
     let currentStatus = "-";
     let currentMoist = 60;
     let currentNpk = "N:Cukup P:Cukup K:Cukup";
-    let lastRecMessage = "Belum ada data pH tanah.";
+    let lastRecMessage = "Belum ada data pengukuran tanah.";
 
     const phEl = document.getElementById("phValue");
     const badgeEl = document.getElementById("statusBadge");
@@ -205,10 +248,8 @@
       let score = 100;
       if (ph < crop.min) score -= Math.min(45, (crop.min - ph) * 25);
       else if (ph > crop.max) score -= Math.min(45, (ph - crop.max) * 25);
-
       if (moist < 40) score -= 20;
       else if (moist > 85) score -= 15;
-
       if (npkStr.includes("Kurang")) score -= 20;
       return Math.max(10, Math.round(score));
     }
@@ -218,83 +259,83 @@
       const val = Number(ph);
       const score = computeHealthScore(val, currentMoist, currentNpk, crop);
 
-      healthScoreBadge.textContent = `Skor Kesehatan: ${score}/100`;
-      healthScoreBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold " +
-        (score >= 80 ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400" :
-         score >= 55 ? "bg-amber-500/20 text-amber-300 border border-amber-400" :
-                       "bg-red-500/20 text-red-300 border border-red-400");
+      healthScoreBadge.textContent = `Kesehatan: ${score}/100`;
+      healthScoreBadge.className = "px-3 py-1 rounded-full text-xs font-bold " +
+        (score >= 80 ? "bg-emerald-100 text-emerald-800" :
+         score >= 55 ? "bg-amber-100 text-amber-800" :
+                       "bg-rose-100 text-rose-800");
 
       if (val < crop.min - 0.5 || val > crop.max + 0.5) {
         warningBanner.classList.remove("hidden");
         warningText.textContent = val < crop.min - 0.5
-          ? `Tanah terlalu ASAM (${val.toFixed(1)}) untuk ${crop.name}. Akar sulit menyerap pupuk!`
-          : `Tanah terlalu BASA (${val.toFixed(1)}) untuk ${crop.name}. Risiko daun menguning & kerdil!`;
+          ? `Tanah terlalu asam (${val.toFixed(1)}) untuk ${crop.name}. Akar tanaman akan kesulitan menyerap pupuk.`
+          : `Tanah terlalu basa (${val.toFixed(1)}) untuk ${crop.name}. Tanaman berisiko tumbuh kerdil dan daunnya menguning.`;
       } else {
         warningBanner.classList.add("hidden");
       }
 
       const steps = [];
       if (val < crop.min) {
-        recCard.className = "bg-red-950/60 border-2 border-red-500 rounded-2xl p-4 space-y-2.5";
+        recCard.className = "smooth-all bg-white border-2 border-rose-300 rounded-2xl p-4 shadow-sm space-y-2.5";
         const areaM2 = getAreaM2();
         const kgDolomite = (Math.max(0.1, crop.min - val) * 0.2 * areaM2).toFixed(1);
-        steps.push(`<b>Hari 1:</b> Taburkan ± <b>${kgDolomite} kg kapur dolomit</b> merata di lahan ${areaM2} m², lalu aduk & siram.`);
-        steps.push(`<b>Hari 7–14:</b> Setelah pH naik mendekati ${crop.min}–${crop.max}, baru berikan pupuk susulan.`);
+        steps.push(`<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><strong>Langkah 1 (Hari ini):</strong> Taburkan sekitar <strong>${kgDolomite} kg kapur dolomit</strong> secara merata di lahan ${areaM2} m², lalu aduk dan siram secukupnya.</p>`);
+        steps.push(`<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><strong>Langkah 2 (7–14 hari lagi):</strong> Setelah pH naik ke ${crop.min}–${crop.max}, baru berikan pupuk susulan.</p>`);
         dolomiteBox.classList.remove("hidden");
-        dolomiteText.textContent = `Butuh ± ${kgDolomite} kg kapur dolomit (${areaM2} m²). Diamkan 7–14 hari sebelum memupuk.`;
-        lastRecMessage = `Tanah terlalu asam untuk ${crop.name}. Taburkan ${kgDolomite} kilogram kapur dolomit, diamkan 7 sampai 14 hari sebelum memupuk.`;
+        dolomiteText.textContent = `Untuk luas ${areaM2} m², siapkan ± ${kgDolomite} kg kapur dolomit. Diamkan 7–14 hari sebelum pemupukan.`;
+        lastRecMessage = `Tanah Bapak atau Ibu terlalu asam untuk ${crop.name}. Silakan taburkan sekitar ${kgDolomite} kilogram kapur dolomit, lalu diamkan 7 sampai 14 hari sebelum memupuk.`;
       } else if (val > crop.max) {
-        recCard.className = "bg-blue-950/60 border-2 border-blue-500 rounded-2xl p-4 space-y-2.5";
-        steps.push(`<b>Hari 1:</b> Tambahkan pupuk kompos/kandang matang agar pH turun ke ${crop.min}–${crop.max}.`);
-        steps.push(`<b>Hari 7:</b> Cek ulang pH sebelum memberi pupuk kimia.`);
+        recCard.className = "smooth-all bg-white border-2 border-sky-300 rounded-2xl p-4 shadow-sm space-y-2.5";
+        steps.push(`<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><strong>Langkah 1 (Hari ini):</strong> Tambahkan pupuk kompos atau pupuk kandang yang sudah matang agar pH turun perlahan ke ${crop.min}–${crop.max}.</p>`);
+        steps.push(`<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><strong>Langkah 2 (7 hari lagi):</strong> Ukur kembali pH tanah sebelum memberikan pupuk kimia.</p>`);
         dolomiteBox.classList.add("hidden");
-        lastRecMessage = `Tanah terlalu basa untuk ${crop.name}. Tambahkan pupuk kompos atau organik matang.`;
+        lastRecMessage = `Tanah terlalu basa untuk ${crop.name}. Silakan tambahkan pupuk kompos atau pupuk kandang yang sudah matang.`;
       } else {
-        recCard.className = "bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-4 space-y-2.5";
-        steps.push(`<b>Kondisi pH IDEAL</b> untuk ${crop.name} (${crop.min}–${crop.max}).`);
+        recCard.className = "smooth-all bg-white border-2 border-emerald-300 rounded-2xl p-4 shadow-sm space-y-2.5";
+        steps.push(`<p class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-emerald-900"><strong>Kondisi tanah sudah baik</strong> untuk ${crop.name} (${crop.min}–${crop.max}). Silakan lanjutkan pemupukan dan penyiraman seperti biasa.</p>`);
         dolomiteBox.classList.add("hidden");
-        lastRecMessage = `Kondisi tanah ideal untuk ${crop.name}.`;
+        lastRecMessage = `Kondisi tanah sudah baik dan sesuai untuk ${crop.name}. Silakan lanjutkan perawatan seperti biasa.`;
       }
 
       if (currentMoist < 40) {
-        steps.push(`<b>Air:</b> Tanah kering (${currentMoist}%). Segera lakukan penyiraman.`);
+        steps.push(`<p class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-amber-900"><strong>Penyiraman:</strong> Tanah agak kering (${currentMoist}%). Sebaiknya segera disiram.</p>`);
       } else if (currentMoist > 85) {
-        steps.push(`<b>Air:</b> Tanah terlalu becek (${currentMoist}%). Buka saluran pembuangan air agar akar tidak busuk.`);
+        steps.push(`<p class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-amber-900"><strong>Saluran Air:</strong> Tanah terlalu basah (${currentMoist}%). Buka saluran pembuangan air agar akar tidak membusuk.</p>`);
       }
 
       if (currentNpk.includes("Kurang")) {
-        steps.push(`<b>Pupuk:</b> Nutrisi NPK kurang. Siapkan pupuk Urea/NPK seimbang sesuai dosis anjuran.`);
+        steps.push(`<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><strong>Pemupukan:</strong> Unsur hara NPK masih kurang. Siapkan pupuk NPK seimbang sesuai takaran anjuran.</p>`);
       }
 
-      stepPlan.innerHTML = steps.map(s => `<p class="bg-slate-900/70 p-2 rounded-lg border border-slate-700/70">${s}</p>`).join("");
+      stepPlan.innerHTML = steps.join("");
     }
 
     window.diagnoseSymptom = function(sym) {
       symptomResult.classList.remove("hidden");
       if (sym === "kuning") {
         symptomResult.textContent = (currentPh !== null && currentPh < 5.8)
-          ? "Diagnosis: Daun menguning kemungkinan besar karena tanah ASAM menghambat penyerapan Nitrogen. Koreksi pH dulu dengan Dolomit sebelum tambah Urea."
-          : "Diagnosis: Daun menguning menandakan kekurangan Nitrogen (N) atau drainase kurang lancar. Cek saluran air & beri pupuk N secukupnya.";
+          ? "Saran: Daun menguning sering terjadi karena tanah asam membuat pupuk sulit diserap. Sebaiknya tabur kapur dolomit dulu sebelum menambah pupuk Urea."
+          : "Saran: Daun menguning menandakan tanaman kurang pupuk Nitrogen atau tanah terlalu tergenang. Periksa saluran air dan berikan pupuk secukupnya.";
       } else if (sym === "kerdil") {
-        symptomResult.textContent = "Diagnosis: Tanaman kerdil sering terjadi jika pH tidak ideal atau kekurangan Fosfor (P). Pastikan pH di rentang ideal lalu beri pupuk P/kompos.";
+        symptomResult.textContent = "Saran: Tanaman tumbuh kerdil biasanya karena pH belum pas atau kurang pupuk Fosfor. Pastikan pH sudah di angka ideal lalu beri kompos atau pupuk NPK.";
       } else {
         symptomResult.textContent = currentMoist > 80
-          ? "Diagnosis: Layu padahal tanah basah menandakan akar tergenang/busuk. Segera kurangi air!"
-          : "Diagnosis: Layu karena kekurangan air atau serangan jamur akar. Siram secukupnya di pagi/sore hari.";
+          ? "Saran: Tanaman layu padahal tanah sangat basah menandakan akar tergenang. Segera kurangi air di petak sawah atau kebun."
+          : "Saran: Tanaman layu karena kurang air. Lakukan penyiraman secukupnya pada pagi atau sore hari.";
       }
     };
 
     function renderLogbook() {
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (logs.length === 0) {
-        historyEl.innerHTML = `<li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>`;
+        historyEl.innerHTML = `<li class="text-xs text-stone-400">Belum ada catatan yang disimpan.</li>`;
         return;
       }
       historyEl.innerHTML = logs.map(item => `
-        <li class="flex justify-between items-center bg-slate-800 px-3 py-2.5 rounded-xl border border-slate-700">
+        <li class="flex justify-between items-center bg-stone-50 px-3.5 py-2.5 rounded-xl border border-stone-200">
           <div>
-            <p class="font-bold text-white">${item.plot} — pH ${item.ph} (${item.status})</p>
-            <p class="text-[11px] text-slate-400">${item.crop} • ${item.time}</p>
+            <p class="font-bold text-stone-900">${item.plot} — pH ${item.ph} (${item.status})</p>
+            <p class="text-[11px] text-stone-500">${item.crop} • ${item.time}</p>
           </div>
         </li>
       `).join("");
@@ -325,10 +366,10 @@
       phEl.textContent = currentPh.toFixed(1);
       badgeEl.textContent = status;
 
-      badgeEl.className = "px-4 py-1.5 rounded-full text-sm font-extrabold ";
-      if (status === "Asam") badgeEl.className += "bg-red-600 text-white border border-red-300";
-      else if (status === "Netral") badgeEl.className += "bg-emerald-600 text-white border border-emerald-300";
-      else badgeEl.className += "bg-blue-600 text-white border border-blue-300";
+      badgeEl.className = "smooth-all px-4 py-1.5 rounded-full text-sm font-bold ";
+      if (status === "Asam") badgeEl.className += "bg-rose-100 text-rose-800 border border-rose-300";
+      else if (status === "Netral") badgeEl.className += "bg-emerald-100 text-emerald-800 border border-emerald-300";
+      else badgeEl.className += "bg-sky-100 text-sky-800 border border-sky-300";
 
       moistureEl.textContent = `${currentMoist}%`;
       npkEl.textContent = currentNpk;
@@ -338,11 +379,11 @@
     }
 
     speakBtn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) return alert("Browser ini belum mendukung fitur suara.");
+      if (!("speechSynthesis" in window)) return alert("Perangkat ini belum mendukung fitur suara.");
       window.speechSynthesis.cancel();
       const text = currentPh !== null
-        ? `Nilai pH tanah saat ini ${currentPh.toFixed(1)}, status ${currentStatus}. ${lastRecMessage}`
-        : "Belum ada data pH tanah.";
+        ? `Nilai pH tanah saat ini ${currentPh.toFixed(1)}, kondisinya ${currentStatus}. ${lastRecMessage}`
+        : "Belum ada data pengukuran tanah.";
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "id-ID";
       const idVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("id"));
@@ -387,7 +428,7 @@
 
     demoBtn.addEventListener("click", () => {
       demoMode = !demoMode;
-      demoBtn.textContent = demoMode ? "Mode Demo: ON" : "Mode Demo: OFF";
+      demoBtn.textContent = demoMode ? "Mode Demo: Aktif" : "Mode Demo: Mati";
       if (demoMode) runDemoSample();
     });
 
