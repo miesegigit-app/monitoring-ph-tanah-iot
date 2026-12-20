@@ -8,7 +8,7 @@
 // GANTI DENGAN URL FIREBASE REALTIME DATABASE ANDA (tanpa garis miring di akhir)
 // Contoh: "https://soil-ph-demo-default-rtdb.asia-southeast1.firebasedatabase.app"
 // ==============================================================================
-const char* FIREBASE_DB_URL = "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com";
+const char* FIREBASE_DB_URL = "https://monitoring-ph-tanah-iot-default-rtdb.firebaseio.com";
 
 const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASS = "";
