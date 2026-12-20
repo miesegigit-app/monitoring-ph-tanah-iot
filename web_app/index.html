@@ -3,85 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitoring pH Tanah IoT</title>
+  <title>Monitoring pH Tanah Petani</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center p-4">
+<body class="bg-slate-950 text-white min-h-screen flex flex-col items-center p-4">
   <div class="w-full max-w-md space-y-4">
     <!-- Header -->
-    <header class="flex items-center justify-between pt-2">
+    <header class="flex items-center justify-between pt-1">
       <div>
-        <h1 class="text-xl font-bold tracking-tight">Soil pH Monitor</h1>
-        <p class="text-xs text-slate-400">Real-time IoT Dashboard</p>
+        <h1 class="text-xl font-extrabold tracking-tight text-white">Cek pH Tanah</h1>
+        <p class="text-xs text-slate-300">Panduan Cegah Gagal Panen</p>
       </div>
-      <button id="demoBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+      <button id="demoBtn" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 shadow">
         Mode Demo: OFF
       </button>
     </header>
 
+    <!-- Early Warning Banner -->
+    <div id="warningBanner" class="hidden rounded-2xl p-4 bg-red-600 border-2 border-yellow-300 text-white shadow-lg">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl leading-none">⚠️</span>
+        <div>
+          <p class="font-extrabold text-sm uppercase tracking-wide">Peringatan Dini: Bahaya Gagal Panen!</p>
+          <p id="warningText" class="text-xs font-medium text-yellow-100 mt-1"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crop Selector -->
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4">
+      <label for="cropSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+        Pilih Jenis Tanaman
+      </label>
+      <select id="cropSelect" class="w-full bg-slate-800 border-2 border-slate-600 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-emerald-400">
+        <option value="padi">Padi Sawah (Ideal: 5.5 – 6.5)</option>
+        <option value="cabai">Cabai (Ideal: 6.0 – 7.0)</option>
+        <option value="tomat">Tomat (Ideal: 6.0 – 6.8)</option>
+        <option value="jagung">Jagung (Ideal: 5.8 – 7.0)</option>
+        <option value="sayur">Sayuran Daun (Ideal: 6.0 – 7.0)</option>
+      </select>
+    </div>
+
     <!-- Main pH Card -->
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center shadow-xl">
-      <p class="text-xs uppercase tracking-widest text-slate-400 mb-2">Nilai pH Tanah</p>
-      <div id="phValue" class="text-6xl font-extrabold tabular-nums text-white my-2">--.-</div>
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 text-center shadow-xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-300 mb-1">Nilai pH Tanah Saat Ini</p>
+      <div id="phValue" class="text-6xl font-black tabular-nums text-white my-2">--.-</div>
       <div class="mt-3 flex justify-center">
-        <span id="statusBadge" class="px-4 py-1.5 rounded-full text-sm font-bold bg-slate-800 text-slate-300">
+        <span id="statusBadge" class="px-4 py-1.5 rounded-full text-sm font-extrabold bg-slate-800 text-slate-200 border border-slate-600">
           Menunggu Data...
         </span>
       </div>
-      <p id="lastUpdate" class="text-xs text-slate-500 mt-4">Terakhir diperbarui: -</p>
+      <p id="lastUpdate" class="text-xs text-slate-400 mt-4">Terakhir diperbarui: -</p>
+    </div>
+
+    <!-- Farmer Action Recommendation Card -->
+    <div id="recCard" class="bg-slate-900 border-2 border-slate-700 rounded-2xl p-4">
+      <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400 mb-1">
+        Rekomendasi Tindakan
+      </h2>
+      <p id="recText" class="text-sm font-medium text-slate-100 leading-relaxed">
+        Menunggu pembacaan sensor pH tanah...
+      </p>
     </div>
 
     <!-- History Card -->
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-      <h2 class="text-sm font-semibold text-slate-300 mb-3">Riwayat Pengukuran Terakhir</h2>
-      <ul id="historyList" class="space-y-2 text-sm text-slate-400">
-        <li class="text-xs text-slate-500">Belum ada riwayat pengukuran.</li>
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4">
+      <h2 class="text-sm font-bold text-slate-200 mb-3">Riwayat Pengukuran Terakhir</h2>
+      <ul id="historyList" class="space-y-2 text-sm text-slate-300">
+        <li class="text-xs text-slate-400">Belum ada riwayat pengukuran.</li>
       </ul>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // GANTI DENGAN URL FIREBASE REALTIME DATABASE ANDA
-    // =========================================================================
     const FIREBASE_DB_URL = "https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app";
 
+    const CROPS = {
+      padi:   { name: "Padi Sawah",   min: 5.5, max: 6.5 },
+      cabai:  { name: "Cabai",        min: 6.0, max: 7.0 },
+      tomat:  { name: "Tomat",        min: 6.0, max: 6.8 },
+      jagung: { name: "Jagung",       min: 5.8, max: 7.0 },
+      sayur:  { name: "Sayuran Daun", min: 6.0, max: 7.0 }
+    };
+
     let demoMode = false;
+    let currentPh = null;
     const history = [];
+
     const phEl = document.getElementById("phValue");
     const badgeEl = document.getElementById("statusBadge");
     const updateEl = document.getElementById("lastUpdate");
     const historyEl = document.getElementById("historyList");
     const demoBtn = document.getElementById("demoBtn");
+    const cropSelect = document.getElementById("cropSelect");
+    const warningBanner = document.getElementById("warningBanner");
+    const warningText = document.getElementById("warningText");
+    const recCard = document.getElementById("recCard");
+    const recText = document.getElementById("recText");
 
-    function updateUI(ph, status) {
-      phEl.textContent = Number(ph).toFixed(1);
-      badgeEl.textContent = status;
+    function evaluateCrop(ph) {
+      const crop = CROPS[cropSelect.value];
+      const val = Number(ph);
 
-      badgeEl.className = "px-4 py-1.5 rounded-full text-sm font-bold ";
-      if (status === "Asam") {
-        badgeEl.className += "bg-red-500/20 text-red-400 border border-red-500/40";
-      } else if (status === "Netral") {
-        badgeEl.className += "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+      // Early warning if > 0.5 outside ideal range
+      if (val < crop.min - 0.5) {
+        warningBanner.classList.remove("hidden");
+        warningText.textContent = `Tanah terlalu ASAM (${val.toFixed(1)}) untuk ${crop.name} (ideal ${crop.min}–${crop.max}). Akar sulit menyerap pupuk!`;
+      } else if (val > crop.max + 0.5) {
+        warningBanner.classList.remove("hidden");
+        warningText.textContent = `Tanah terlalu BASA (${val.toFixed(1)}) untuk ${crop.name} (ideal ${crop.min}–${crop.max}). Tanaman berisiko kerdil & daun menguning!`;
       } else {
-        badgeEl.className += "bg-blue-500/20 text-blue-400 border border-blue-500/40";
+        warningBanner.classList.add("hidden");
       }
 
-      const now = new Date().toLocaleTimeString("id-ID");
-      updateEl.textContent = "Terakhir diperbarui: " + now;
-
-      history.unshift({ ph: Number(ph).toFixed(1), status, time: now });
-      if (history.length > 6) history.pop();
-      historyEl.innerHTML = history.map(item => `
-        <li class="flex justify-between items-center bg-slate-800/60 px-3 py-2 rounded-xl">
-          <span class="font-semibold text-slate-200">pH ${item.ph} (${item.status})</span>
-          <span class="text-xs text-slate-400">${item.time}</span>
-        </li>
-      `).join("");
+      // Actionable farmer recommendation
+      if (val < crop.min) {
+        recCard.className = "bg-red-950/60 border-2 border-red-500 rounded-2xl p-4";
+        recText.textContent = `Tanah terlalu asam untuk ${crop.name}. Taburkan kapur pertanian (Dolomit) secukupnya, aduk dengan tanah, lalu siram air agar pH naik ke ${crop.min}–${crop.max}.`;
+      } else if (val > crop.max) {
+        recCard.className = "bg-blue-950/60 border-2 border-blue-500 rounded-2xl p-4";
+        recText.textContent = `Tanah terlalu basa untuk ${crop.name}. Tambahkan pupuk kompos/organik matang atau belerang (sulfur) pertanian untuk menurunkan pH ke ${crop.min}–${crop.max}.`;
+      } else {
+        recCard.className = "bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-4";
+        recText.textContent = `Kondisi tanah IDEAL untuk ${crop.name} (${crop.min}–${crop.max}). Lanjutkan pemupukan dan penyiraman rutin.`;
+      }
     }
 
+    function updateUI(ph, status, addToHistory = true) {
+      currentPh = Number(ph);
+      phEl.textContent = currentPh.toFixed(1);
+      badgeEl.textContent = status;
+
+      badgeEl.className = "px-4 py-1.5 rounded-full text-sm font-extrabold ";
+      if (status === "Asam") {
+        badgeEl.className += "bg-red-600 text-white border border-red-300";
+      } else if (status === "Netral") {
+        badgeEl.className += "bg-emerald-600 text-white border border-emerald-300";
+      } else {
+        badgeEl.className += "bg-blue-600 text-white border border-blue-300";
+      }
+
+      evaluateCrop(currentPh);
+
+      if (addToHistory) {
+        const now = new Date().toLocaleTimeString("id-ID");
+        updateEl.textContent = "Terakhir diperbarui: " + now;
+        history.unshift({ ph: currentPh.toFixed(1), status, time: now });
+        if (history.length > 5) history.pop();
+        historyEl.innerHTML = history.map(item => `
+          <li class="flex justify-between items-center bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+            <span class="font-bold text-white">pH ${item.ph} (${item.status})</span>
+            <span class="text-xs text-slate-300">${item.time}</span>
+          </li>
+        `).join("");
+      }
+    }
+
+    cropSelect.addEventListener("change", () => {
+      if (currentPh !== null) evaluateCrop(currentPh);
+    });
+
     async function fetchFirebase() {
-      if (demoMode || FIREBASE_DB_URL.includes("YOUR_PROJECT_ID")) return;
+      if (demoMode) return;
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
         const data = await res.json();
@@ -112,6 +195,8 @@
         fetchFirebase();
       }
     }, 3000);
+
+    fetchFirebase();
   </script>
 </body>
 </html>
