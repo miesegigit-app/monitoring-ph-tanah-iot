@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring pH Tanah IoT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center p-4">
+  <div class="w-full max-w-md space-y-4">
+    <!-- Header -->
+    <header class="flex items-center justify-between pt-2">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Soil pH Monitor</h1>
+        <p class="text-xs text-slate-400">Real-time IoT Dashboard</p>
+      </div>
+      <button id="demoBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+        Mode Demo: OFF
+      </button>
+    </header>
+
+    <!-- Main pH Card -->
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center shadow-xl">
+      <p class="text-xs uppercase tracking-widest text-slate-400 mb-2">Nilai pH Tanah</p>
+      <div id="phValue" class="text-6xl font-extrabold tabular-nums text-white my-2">--.-</div>
+      <div class="mt-3 flex justify-center">
+        <span id="statusBadge" class="px-4 py-1.5 rounded-full text-sm font-bold bg-slate-800 text-slate-300">
+          Menunggu Data...
+        </span>
+      </div>
+      <p id="lastUpdate" class="text-xs text-slate-500 mt-4">Terakhir diperbarui: -</p>
+    </div>
+
+    <!-- History Card -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+      <h2 class="text-sm font-semibold text-slate-300 mb-3">Riwayat Pengukuran Terakhir</h2>
+      <ul id="historyList" class="space-y-2 text-sm text-slate-400">
+        <li class="text-xs text-slate-500">Belum ada riwayat pengukuran.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GANTI DENGAN URL FIREBASE REALTIME DATABASE ANDA
+    // =========================================================================
+    const FIREBASE_DB_URL = "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com";
+
+    let demoMode = false;
+    const history = [];
+    const phEl = document.getElementById("phValue");
+    const badgeEl = document.getElementById("statusBadge");
+    const updateEl = document.getElementById("lastUpdate");
+    const historyEl = document.getElementById("historyList");
+    const demoBtn = document.getElementById("demoBtn");
+
+    function updateUI(ph, status) {
+      phEl.textContent = Number(ph).toFixed(1);
+      badgeEl.textContent = status;
+
+      badgeEl.className = "px-4 py-1.5 rounded-full text-sm font-bold ";
+      if (status === "Asam") {
+        badgeEl.className += "bg-red-500/20 text-red-400 border border-red-500/40";
+      } else if (status === "Netral") {
+        badgeEl.className += "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+      } else {
+        badgeEl.className += "bg-blue-500/20 text-blue-400 border border-blue-500/40";
+      }
+
+      const now = new Date().toLocaleTimeString("id-ID");
+      updateEl.textContent = "Terakhir diperbarui: " + now;
+
+      history.unshift({ ph: Number(ph).toFixed(1), status, time: now });
+      if (history.length > 6) history.pop();
+      historyEl.innerHTML = history.map(item => `
+        <li class="flex justify-between items-center bg-slate-800/60 px-3 py-2 rounded-xl">
+          <span class="font-semibold text-slate-200">pH ${item.ph} (${item.status})</span>
+          <span class="text-xs text-slate-400">${item.time}</span>
+        </li>
+      `).join("");
+    }
+
+    async function fetchFirebase() {
+      if (demoMode || FIREBASE_DB_URL.includes("YOUR_PROJECT_ID")) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
+        const data = await res.json();
+        if (data && data.ph !== undefined) {
+          updateUI(data.ph, data.status);
+        }
+      } catch (err) {
+        console.error("Gagal mengambil data Firebase:", err);
+      }
+    }
+
+    demoBtn.addEventListener("click", () => {
+      demoMode = !demoMode;
+      demoBtn.textContent = demoMode ? "Mode Demo: ON" : "Mode Demo: OFF";
+      if (demoMode) {
+        const samplePh = (Math.random() * 6 + 4).toFixed(1);
+        const st = samplePh < 6.5 ? "Asam" : (samplePh <= 7.5 ? "Netral" : "Basa");
+        updateUI(samplePh, st);
+      }
+    });
+
+    setInterval(() => {
+      if (demoMode) {
+        const samplePh = (Math.random() * 6 + 4).toFixed(1);
+        const st = samplePh < 6.5 ? "Asam" : (samplePh <= 7.5 ? "Netral" : "Basa");
+        updateUI(samplePh, st);
+      } else {
+        fetchFirebase();
+      }
+    }, 3000);
+  </script>
+</body>
+</html>
