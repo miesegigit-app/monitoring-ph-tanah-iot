@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pendamping Petani — Cek pH & Nutrisi Tanah</title>
+  <title>Asisten Tani Pro — Cek pH & Kesehatan Tanah</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-white min-h-screen flex flex-col items-center p-4 pb-10">
@@ -11,8 +11,8 @@
     <!-- Header -->
     <header class="flex items-center justify-between pt-1">
       <div>
-        <h1 class="text-xl font-extrabold tracking-tight text-white">Cek pH Tanah</h1>
-        <p class="text-xs text-slate-300">Pendamping Petani Cegah Gagal Panen</p>
+        <h1 class="text-xl font-extrabold tracking-tight text-white">Asisten Tani Pro</h1>
+        <p class="text-xs text-slate-300">Panduan Cerdas Cegah Gagal Panen</p>
       </div>
       <button id="demoBtn" class="px-3 py-2 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 shadow active:scale-95">
         Mode Demo: OFF
@@ -69,11 +69,16 @@
       </div>
     </div>
 
-    <!-- Main pH Card -->
+    <!-- Main pH & Soil Health Score Card -->
     <div class="bg-slate-900 border border-slate-700 rounded-3xl p-5 text-center shadow-xl">
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-300">Nilai pH Tanah Saat Ini</p>
-      <div id="phValue" class="text-6xl font-black tabular-nums text-white my-2">--.-</div>
-      <div class="flex justify-center">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-slate-300">pH Tanah</span>
+        <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-600">
+          Skor Kesehatan: --/100
+        </span>
+      </div>
+      <div id="phValue" class="text-6xl font-black tabular-nums text-white my-1">--.-</div>
+      <div class="flex justify-center mt-2">
         <span id="statusBadge" class="px-4 py-1.5 rounded-full text-sm font-extrabold bg-slate-800 text-slate-200 border border-slate-600">
           Menunggu Data...
         </span>
@@ -82,18 +87,18 @@
       <!-- Supporting Indicators: Moisture & NPK -->
       <div class="grid grid-cols-2 gap-2 mt-4 text-left">
         <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
-          <p class="text-[11px] font-bold uppercase text-slate-400">Kelembapan Tanah</p>
+          <p class="text-[11px] font-bold uppercase text-slate-400">Kelembapan</p>
           <p id="moistureVal" class="text-lg font-extrabold text-cyan-300 mt-0.5">--%</p>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
           <p class="text-[11px] font-bold uppercase text-slate-400">Status NPK</p>
-          <p id="npkVal" class="text-sm font-extrabold text-emerald-300 mt-1">N:-- P:-- K:--</p>
+          <p id="npkVal" class="text-xs font-extrabold text-emerald-300 mt-1">N:-- P:-- K:--</p>
         </div>
       </div>
 
       <p id="lastUpdate" class="text-xs text-slate-400 mt-3">Terakhir diperbarui: -</p>
 
-      <!-- Action Buttons (One-handed friendly) -->
+      <!-- Action Buttons -->
       <div class="grid grid-cols-2 gap-2 mt-4">
         <button id="speakBtn" class="py-3 px-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow active:scale-95">
           🔊 Bacakan Hasil
@@ -104,18 +109,37 @@
       </div>
     </div>
 
-    <!-- Farmer Action Recommendation & Dolomite Calculator -->
-    <div id="recCard" class="bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 space-y-2">
+    <!-- Step-by-Step Smart Action Plan -->
+    <div id="recCard" class="bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 space-y-2.5">
       <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400">
-        Rekomendasi Tindakan
+        Rencana Aksi Pro (Bertahap)
       </h2>
-      <p id="recText" class="text-sm font-medium text-slate-100 leading-relaxed">
-        Menunggu pembacaan sensor pH tanah...
-      </p>
+      <div id="stepPlan" class="space-y-2 text-xs text-slate-100 leading-relaxed">
+        <p>Menunggu pembacaan sensor...</p>
+      </div>
       <div id="dolomiteBox" class="hidden mt-2 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs leading-relaxed">
         <p class="font-extrabold text-amber-300 uppercase mb-0.5">Kalkulator Kapur Dolomit</p>
         <p id="dolomiteText"></p>
       </div>
+    </div>
+
+    <!-- Quick Visual Symptom Checker -->
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-2">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+        Cek Gejala Daun di Lapangan (1-Klik)
+      </h2>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="diagnoseSymptom('kuning')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
+          🍂 Kuning
+        </button>
+        <button onclick="diagnoseSymptom('kerdil')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
+          🌱 Kerdil
+        </button>
+        <button onclick="diagnoseSymptom('layu')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">
+          🥀 Layu
+        </button>
+      </div>
+      <p id="symptomResult" class="hidden text-xs bg-slate-800 border border-slate-600 rounded-xl p-3 text-amber-200 leading-relaxed"></p>
     </div>
 
     <!-- Offline-First Multi-Plot Logbook -->
@@ -145,10 +169,13 @@
     let demoMode = false;
     let currentPh = null;
     let currentStatus = "-";
+    let currentMoist = 60;
+    let currentNpk = "N:Cukup P:Cukup K:Cukup";
     let lastRecMessage = "Belum ada data pH tanah.";
 
     const phEl = document.getElementById("phValue");
     const badgeEl = document.getElementById("statusBadge");
+    const healthScoreBadge = document.getElementById("healthScoreBadge");
     const moistureEl = document.getElementById("moistureVal");
     const npkEl = document.getElementById("npkVal");
     const updateEl = document.getElementById("lastUpdate");
@@ -161,9 +188,10 @@
     const warningBanner = document.getElementById("warningBanner");
     const warningText = document.getElementById("warningText");
     const recCard = document.getElementById("recCard");
-    const recText = document.getElementById("recText");
+    const stepPlan = document.getElementById("stepPlan");
     const dolomiteBox = document.getElementById("dolomiteBox");
     const dolomiteText = document.getElementById("dolomiteText");
+    const symptomResult = document.getElementById("symptomResult");
     const speakBtn = document.getElementById("speakBtn");
     const saveLogBtn = document.getElementById("saveLogBtn");
     const clearLogBtn = document.getElementById("clearLogBtn");
@@ -173,45 +201,88 @@
       return unitSelect.value === "tumbak" ? val * 14 : val;
     }
 
+    function computeHealthScore(ph, moist, npkStr, crop) {
+      let score = 100;
+      if (ph < crop.min) score -= Math.min(45, (crop.min - ph) * 25);
+      else if (ph > crop.max) score -= Math.min(45, (ph - crop.max) * 25);
+
+      if (moist < 40) score -= 20;
+      else if (moist > 85) score -= 15;
+
+      if (npkStr.includes("Kurang")) score -= 20;
+      return Math.max(10, Math.round(score));
+    }
+
     function evaluateCrop(ph) {
       const crop = CROPS[cropSelect.value];
       const val = Number(ph);
+      const score = computeHealthScore(val, currentMoist, currentNpk, crop);
 
-      if (val < crop.min - 0.5) {
+      healthScoreBadge.textContent = `Skor Kesehatan: ${score}/100`;
+      healthScoreBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold " +
+        (score >= 80 ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400" :
+         score >= 55 ? "bg-amber-500/20 text-amber-300 border border-amber-400" :
+                       "bg-red-500/20 text-red-300 border border-red-400");
+
+      if (val < crop.min - 0.5 || val > crop.max + 0.5) {
         warningBanner.classList.remove("hidden");
-        warningText.textContent = `Tanah terlalu ASAM (${val.toFixed(1)}) untuk ${crop.name} (ideal ${crop.min}–${crop.max}). Akar sulit menyerap pupuk!`;
-      } else if (val > crop.max + 0.5) {
-        warningBanner.classList.remove("hidden");
-        warningText.textContent = `Tanah terlalu BASA (${val.toFixed(1)}) untuk ${crop.name} (ideal ${crop.min}–${crop.max}). Tanaman berisiko kerdil & daun menguning!`;
+        warningText.textContent = val < crop.min - 0.5
+          ? `Tanah terlalu ASAM (${val.toFixed(1)}) untuk ${crop.name}. Akar sulit menyerap pupuk!`
+          : `Tanah terlalu BASA (${val.toFixed(1)}) untuk ${crop.name}. Risiko daun menguning & kerdil!`;
       } else {
         warningBanner.classList.add("hidden");
       }
 
+      const steps = [];
       if (val < crop.min) {
-        recCard.className = "bg-red-950/60 border-2 border-red-500 rounded-2xl p-4 space-y-2";
-        const msg = `Tanah terlalu asam untuk ${crop.name}. Taburkan kapur pertanian (Dolomit), aduk rata, lalu siram air agar pH naik ke ${crop.min} sampai ${crop.max}.`;
-        recText.textContent = msg;
-        lastRecMessage = msg;
-
-        const deficit = Math.max(0.1, crop.min - val);
+        recCard.className = "bg-red-950/60 border-2 border-red-500 rounded-2xl p-4 space-y-2.5";
         const areaM2 = getAreaM2();
-        const kgDolomite = (deficit * 0.2 * areaM2).toFixed(1);
+        const kgDolomite = (Math.max(0.1, crop.min - val) * 0.2 * areaM2).toFixed(1);
+        steps.push(`<b>Hari 1:</b> Taburkan ± <b>${kgDolomite} kg kapur dolomit</b> merata di lahan ${areaM2} m², lalu aduk & siram.`);
+        steps.push(`<b>Hari 7–14:</b> Setelah pH naik mendekati ${crop.min}–${crop.max}, baru berikan pupuk susulan.`);
         dolomiteBox.classList.remove("hidden");
-        dolomiteText.textContent = `Perkiraan butuh ± ${kgDolomite} kg kapur dolomit untuk luas ${areaM2} m². Diamkan 7–14 hari sebelum pemupukan berikutnya.`;
+        dolomiteText.textContent = `Butuh ± ${kgDolomite} kg kapur dolomit (${areaM2} m²). Diamkan 7–14 hari sebelum memupuk.`;
+        lastRecMessage = `Tanah terlalu asam untuk ${crop.name}. Taburkan ${kgDolomite} kilogram kapur dolomit, diamkan 7 sampai 14 hari sebelum memupuk.`;
       } else if (val > crop.max) {
-        recCard.className = "bg-blue-950/60 border-2 border-blue-500 rounded-2xl p-4 space-y-2";
-        const msg = `Tanah terlalu basa untuk ${crop.name}. Tambahkan pupuk kompos atau organik matang untuk menurunkan pH ke ${crop.min} sampai ${crop.max}.`;
-        recText.textContent = msg;
-        lastRecMessage = msg;
+        recCard.className = "bg-blue-950/60 border-2 border-blue-500 rounded-2xl p-4 space-y-2.5";
+        steps.push(`<b>Hari 1:</b> Tambahkan pupuk kompos/kandang matang agar pH turun ke ${crop.min}–${crop.max}.`);
+        steps.push(`<b>Hari 7:</b> Cek ulang pH sebelum memberi pupuk kimia.`);
         dolomiteBox.classList.add("hidden");
+        lastRecMessage = `Tanah terlalu basa untuk ${crop.name}. Tambahkan pupuk kompos atau organik matang.`;
       } else {
-        recCard.className = "bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-4 space-y-2";
-        const msg = `Kondisi tanah IDEAL untuk ${crop.name}. Lanjutkan pemupukan dan penyiraman rutin.`;
-        recText.textContent = msg;
-        lastRecMessage = msg;
+        recCard.className = "bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-4 space-y-2.5";
+        steps.push(`<b>Kondisi pH IDEAL</b> untuk ${crop.name} (${crop.min}–${crop.max}).`);
         dolomiteBox.classList.add("hidden");
+        lastRecMessage = `Kondisi tanah ideal untuk ${crop.name}.`;
       }
+
+      if (currentMoist < 40) {
+        steps.push(`<b>Air:</b> Tanah kering (${currentMoist}%). Segera lakukan penyiraman.`);
+      } else if (currentMoist > 85) {
+        steps.push(`<b>Air:</b> Tanah terlalu becek (${currentMoist}%). Buka saluran pembuangan air agar akar tidak busuk.`);
+      }
+
+      if (currentNpk.includes("Kurang")) {
+        steps.push(`<b>Pupuk:</b> Nutrisi NPK kurang. Siapkan pupuk Urea/NPK seimbang sesuai dosis anjuran.`);
+      }
+
+      stepPlan.innerHTML = steps.map(s => `<p class="bg-slate-900/70 p-2 rounded-lg border border-slate-700/70">${s}</p>`).join("");
     }
+
+    window.diagnoseSymptom = function(sym) {
+      symptomResult.classList.remove("hidden");
+      if (sym === "kuning") {
+        symptomResult.textContent = (currentPh !== null && currentPh < 5.8)
+          ? "Diagnosis: Daun menguning kemungkinan besar karena tanah ASAM menghambat penyerapan Nitrogen. Koreksi pH dulu dengan Dolomit sebelum tambah Urea."
+          : "Diagnosis: Daun menguning menandakan kekurangan Nitrogen (N) atau drainase kurang lancar. Cek saluran air & beri pupuk N secukupnya.";
+      } else if (sym === "kerdil") {
+        symptomResult.textContent = "Diagnosis: Tanaman kerdil sering terjadi jika pH tidak ideal atau kekurangan Fosfor (P). Pastikan pH di rentang ideal lalu beri pupuk P/kompos.";
+      } else {
+        symptomResult.textContent = currentMoist > 80
+          ? "Diagnosis: Layu padahal tanah basah menandakan akar tergenang/busuk. Segera kurangi air!"
+          : "Diagnosis: Layu karena kekurangan air atau serangan jamur akar. Siram secukupnya di pagi/sore hari.";
+      }
+    };
 
     function renderLogbook() {
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -248,38 +319,33 @@
     function updateUI(ph, status, moisture = null, npk = null) {
       currentPh = Number(ph);
       currentStatus = status;
+      if (moisture !== null) currentMoist = Number(moisture);
+      if (npk !== null) currentNpk = npk;
+
       phEl.textContent = currentPh.toFixed(1);
       badgeEl.textContent = status;
 
       badgeEl.className = "px-4 py-1.5 rounded-full text-sm font-extrabold ";
-      if (status === "Asam") {
-        badgeEl.className += "bg-red-600 text-white border border-red-300";
-      } else if (status === "Netral") {
-        badgeEl.className += "bg-emerald-600 text-white border border-emerald-300";
-      } else {
-        badgeEl.className += "bg-blue-600 text-white border border-blue-300";
-      }
+      if (status === "Asam") badgeEl.className += "bg-red-600 text-white border border-red-300";
+      else if (status === "Netral") badgeEl.className += "bg-emerald-600 text-white border border-emerald-300";
+      else badgeEl.className += "bg-blue-600 text-white border border-blue-300";
 
-      moistureEl.textContent = moisture !== null ? `${moisture}%` : "62%";
-      npkEl.textContent = npk || "N:Cukup P:Cukup K:Cukup";
+      moistureEl.textContent = `${currentMoist}%`;
+      npkEl.textContent = currentNpk;
 
       evaluateCrop(currentPh);
       updateEl.textContent = "Terakhir diperbarui: " + new Date().toLocaleTimeString("id-ID");
     }
 
     speakBtn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        alert("Browser ini belum mendukung fitur suara.");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return alert("Browser ini belum mendukung fitur suara.");
       window.speechSynthesis.cancel();
       const text = currentPh !== null
         ? `Nilai pH tanah saat ini ${currentPh.toFixed(1)}, status ${currentStatus}. ${lastRecMessage}`
         : "Belum ada data pH tanah.";
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "id-ID";
-      const voices = window.speechSynthesis.getVoices();
-      const idVoice = voices.find(v => v.lang.toLowerCase().startsWith("id"));
+      const idVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("id"));
       if (idVoice) utter.voice = idVoice;
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
@@ -303,7 +369,7 @@
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
         const data = await res.json();
         if (data && data.ph !== undefined) {
-          updateUI(data.ph, data.status, data.moisture ?? null, data.npk ?? null);
+          updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null);
         }
       } catch (err) {
         console.error("Gagal mengambil data Firebase:", err);
@@ -313,7 +379,7 @@
     function runDemoSample() {
       const samplePh = (Math.random() * 6 + 4).toFixed(1);
       const st = samplePh < 6.5 ? "Asam" : (samplePh <= 7.5 ? "Netral" : "Basa");
-      const moist = Math.floor(Math.random() * 35 + 45);
+      const moist = Math.floor(Math.random() * 45 + 35);
       const levels = ["Kurang", "Cukup", "Tinggi"];
       const npk = `N:${levels[Math.floor(Math.random()*3)]} P:${levels[Math.floor(Math.random()*3)]} K:${levels[Math.floor(Math.random()*3)]}`;
       updateUI(samplePh, st, moist, npk);
