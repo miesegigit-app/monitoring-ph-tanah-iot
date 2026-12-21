@@ -170,7 +170,20 @@ export default function App() {
               </div>
             </div>
 
-            <button onClick={() => switchScreen('rekomendasi')} className="w-full py-3 rounded-2xl bg-emerald-900 text-white font-bold text-xs">Lihat Rekomendasi Pupuk & Tanaman</button>
+            <div className="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+              <p className="text-xs font-bold text-slate-800">Kandungan NPK</p>
+              {([['Nitrogen (N)', data.n || 'Cukup', 'bg-emerald-500'], ['Fosfor (P)', data.p || 'Sedang', 'bg-amber-400'], ['Kalium (K)', data.k || 'Tinggi', 'bg-emerald-600']] as const).map(([label, val, barColor]) => {
+                const w = val === 'Tinggi' ? '82%' : val === 'Kurang' ? '28%' : '60%';
+                return (
+                  <div key={label}>
+                    <div className="flex justify-between text-[11px] mb-1"><span className="font-medium text-slate-600">{label}</span><span className="font-bold text-slate-800">{val}</span></div>
+                    <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden"><div className={`h-full ${barColor} rounded-full transition-all duration-500`} style={{ width: w }} /></div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <button onClick={() => switchScreen('rekomendasi')} className="w-full py-3 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition-all">Lihat Rekomendasi Pupuk & Tanaman</button>
           </main>
         )}
 
