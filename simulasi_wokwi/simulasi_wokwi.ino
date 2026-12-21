@@ -394,7 +394,7 @@ void loop() {
       while (digitalRead(PIN_BTN_PWR) == LOW) delay(20); // Tunggu lepas klik pertama
       unsigned long wait2 = millis();
       bool secondPress = false;
-      while (millis() - wait2 < 600) {
+      while (millis() - wait2 < 1200) {
         if (digitalRead(PIN_BTN_PWR) == LOW) { secondPress = true; break; }
         delay(20);
       }
@@ -402,10 +402,10 @@ void loop() {
         showBatteryCheck();
       } else {
         unsigned long holdStart = millis();
-        while (digitalRead(PIN_BTN_PWR) == LOW && (millis() - holdStart < 1200)) {
+        while (digitalRead(PIN_BTN_PWR) == LOW && (millis() - holdStart < 800)) {
           delay(20);
         }
-        if (millis() - holdStart >= 1200) {
+        if (millis() - holdStart >= 800) {
           dronePowerSequence(!deviceOn);
           while (digitalRead(PIN_BTN_PWR) == LOW) delay(20);
         }
