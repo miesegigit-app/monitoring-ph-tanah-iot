@@ -207,6 +207,7 @@ void measureAndSend(bool withBeep) {
 
   int kelembapan = map(analogRead(PIN_MOIST), 0, 4095, 0, 100);
   int rawNpk = analogRead(PIN_NPK);
+  int ec = map(rawNpk, 0, 4095, 50, 450);
   const char* nVal = mapNPK(rawNpk);
   const char* pVal = mapNPK(constrain(rawNpk + 200, 0, 4095));
   const char* kVal = mapNPK(constrain(rawNpk - 200, 0, 4095));
@@ -242,6 +243,7 @@ void measureAndSend(bool withBeep) {
                    ",\"suhu\":" + String(suhu, 1) +
                    ",\"kelembapan\":" + String(kelembapan) +
                    ",\"moisture\":" + String(kelembapan) +
+                   ",\"ec\":" + String(ec) +
                    ",\"n\":\"" + String(nVal) + "\"" +
                    ",\"p\":\"" + String(pVal) + "\"" +
                    ",\"k\":\"" + String(kVal) + "\"" +
