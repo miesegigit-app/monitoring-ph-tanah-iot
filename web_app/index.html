@@ -48,16 +48,22 @@
         </div>
       </div>
 
-      <!-- Crop Selector (Compact) -->
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-        <label for="cropSelect" class="block text-xs font-medium text-slate-500 mb-1">Tanaman yang sedang ditanam</label>
-        <select id="cropSelect" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
-          <option value="padi">Padi Sawah (Ideal pH 5.5 – 6.5)</option>
-          <option value="cabai">Cabai (Ideal pH 6.0 – 6.8)</option>
-          <option value="tomat">Tomat (Ideal pH 6.0 – 6.8)</option>
-          <option value="jagung">Jagung (Ideal pH 5.8 – 7.0)</option>
-          <option value="sayur">Sayuran Daun (Ideal pH 6.0 – 7.0)</option>
-        </select>
+      <!-- Custom Crop Dropdown -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm relative">
+        <label class="block text-xs font-medium text-slate-500 mb-1.5">Tanaman yang sedang ditanam</label>
+        <input type="hidden" id="cropSelect" value="padi" />
+        <button type="button" id="cropDropdownBtn" onclick="toggleCustomDropdown('cropMenu')"
+          class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-all">
+          <span id="cropDropdownLabel">Padi Sawah (Ideal pH 5.5 – 6.5)</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+        </button>
+        <div id="cropMenu" class="hidden animate-fade absolute left-3.5 right-3.5 top-[76px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+          <button type="button" onclick="selectCustomCrop('padi', 'Padi Sawah (Ideal pH 5.5 – 6.5)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Padi Sawah (Ideal pH 5.5 – 6.5)</button>
+          <button type="button" onclick="selectCustomCrop('cabai', 'Cabai (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Cabai (Ideal pH 6.0 – 6.8)</button>
+          <button type="button" onclick="selectCustomCrop('tomat', 'Tomat (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Tomat (Ideal pH 6.0 – 6.8)</button>
+          <button type="button" onclick="selectCustomCrop('jagung', 'Jagung (Ideal pH 5.8 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Jagung (Ideal pH 5.8 – 7.0)</button>
+          <button type="button" onclick="selectCustomCrop('sayur', 'Sayuran Daun (Ideal pH 6.0 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Sayuran Daun (Ideal pH 6.0 – 7.0)</button>
+        </div>
       </div>
 
       <!-- Main pH Card -->
@@ -205,13 +211,19 @@
           </div>
           <div>
             <label for="areaInput" class="block text-xs font-medium text-slate-600 mb-1">Luas Lahan</label>
-            <div class="flex gap-1">
+            <div class="flex gap-1 relative">
               <input id="areaInput" type="number" min="1" value="100"
                 class="w-full bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-              <select id="unitSelect" class="bg-stone-50 border border-stone-300 rounded-xl px-2 py-2 text-xs font-semibold text-slate-700">
-                <option value="m2">m²</option>
-                <option value="tumbak">Tumbak</option>
-              </select>
+              <input type="hidden" id="unitSelect" value="m2" />
+              <button type="button" onclick="toggleCustomDropdown('unitMenu')"
+                class="flex items-center gap-1 bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 shrink-0">
+                <span id="unitDropdownLabel">m²</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+              </button>
+              <div id="unitMenu" class="hidden animate-fade absolute right-0 top-11 z-40 w-28 bg-white border border-stone-200 rounded-xl shadow-xl overflow-hidden divide-y divide-stone-100">
+                <button type="button" onclick="selectCustomUnit('m2', 'm²')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">m²</button>
+                <button type="button" onclick="selectCustomUnit('tumbak', 'Tumbak')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tumbak</button>
+              </div>
             </div>
           </div>
         </div>
@@ -263,6 +275,27 @@
 
   <script>
     lucide.createIcons();
+
+    window.toggleCustomDropdown = function(menuId) {
+      ["cropMenu", "unitMenu"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== menuId ? true : !el.classList.contains("hidden"));
+      });
+    };
+
+    window.selectCustomCrop = function(val, label) {
+      document.getElementById("cropSelect").value = val;
+      document.getElementById("cropDropdownLabel").textContent = label;
+      document.getElementById("cropMenu").classList.add("hidden");
+      if (currentPh !== null) evaluateCrop(currentPh);
+    };
+
+    window.selectCustomUnit = function(val, label) {
+      document.getElementById("unitSelect").value = val;
+      document.getElementById("unitDropdownLabel").textContent = label;
+      document.getElementById("unitMenu").classList.add("hidden");
+      if (currentPh !== null) evaluateCrop(currentPh);
+    };
 
     window.switchTab = function(tab) {
       ["ukur", "daun", "catatan"].forEach(t => {
