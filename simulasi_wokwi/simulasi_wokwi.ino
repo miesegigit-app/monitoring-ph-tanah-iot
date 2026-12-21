@@ -337,13 +337,24 @@ void loop() {
   if (digitalRead(PIN_BTN_PETAK) == LOW) {
     delay(50);
     if (digitalRead(PIN_BTN_PETAK) == LOW) {
-      petakIdx = (petakIdx + 1) % petakCount;
-      beep(1, 50);
-      syncLahanFromFirebase();
-  flushOfflineQueue();
-  measureAndSend(false);
-      lastSend = millis();
-      while (digitalRead(PIN_BTN_PETAK) == LOW) delay(20);
+      unsigned long t0 = millis();
+      while (digitalRead(PIN_BTN_PETAK) == LOW && (millis() - t0 < 3000)) {
+        delay(50);
+      }
+      if (millis() - t0 >= 3000) {
+        buzzerEnabled = !buzzerEnabled;
+        display.clearDisplay();
+        display.setCursor(10, 26);
+        display.println(buzzerEnabled ? F("Buzzer: AKTIF") : F("Buzzer: SENYAP"));
+        display.display();
+        if (buzzerEnabled) beep(1, 100);
+        delay(800);
+        measureAndSend(false);
+      } else {
+        petakIdx = (petakIdx + 1) % petakCount;
+        beep(1, 50);
+        measureAndSend(false);
+      }
     }
   }
 
@@ -367,10 +378,7 @@ void loop() {
         ESP.restart();
       } else {
         calibratePH7();
-        syncLahanFromFirebase();
-  flushOfflineQueue();
-  measureAndSend(false);
-        lastSend = millis();
+        measureAndSend(false);
       }
     }
   }
@@ -379,15 +387,7 @@ void loop() {
     delay(50);
     if (digitalRead(PIN_BTN_UKUR) == LOW) {
       measureAndSend(true);
-      lastSend = millis();
       while (digitalRead(PIN_BTN_UKUR) == LOW) delay(20);
     }
-  }
-
-  if (millis() - lastSend >= 3000) {
-    syncLahanFromFirebase();
-  flushOfflineQueue();
-  measureAndSend(false);
-    lastSend = millis();
   }
 }
