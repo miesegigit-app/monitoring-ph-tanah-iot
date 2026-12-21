@@ -133,6 +133,21 @@
             <span>Simpan Catatan</span>
           </button>
         </div>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
+        </div>
       </section>
 
       <!-- Saran Perawatan -->
@@ -150,6 +165,21 @@
             <span>Perkiraan Kebutuhan Kapur Dolomit</span>
           </div>
           <p id="dolomiteText"></p>
+        </div>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
         </div>
       </section>
     </main>
@@ -194,6 +224,21 @@
         </div>
 
         <div id="symptomResult" class="hidden animate-fade text-xs bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-slate-700 leading-relaxed"></div>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -213,6 +258,21 @@
         </div>
         <div id="plotConfigList" class="flex flex-wrap gap-2"></div>
         <p id="syncPlotStatus" class="text-[11px] text-slate-400">Daftar petak otomatis dikirim ke Firebase agar bisa di-download alat.</p>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
+        </div>
       </section>
 
       <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
@@ -244,6 +304,21 @@
             </div>
           </div>
         </div>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
+        </div>
       </section>
 
       <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
@@ -256,6 +331,21 @@
         </div>
         <div id="plotSummaryList" class="space-y-2 text-xs text-slate-600">
           <p class="text-slate-400">Belum ada data tersimpan dari alat. Tekan tombol UKUR di alat untuk menyimpan.</p>
+        </div>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
         </div>
       </section>
 
@@ -270,6 +360,21 @@
         <ul id="historyList" class="space-y-2 text-sm text-slate-600">
           <li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>
         </ul>
+        <div class="relative pt-1">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
+          <input type="hidden" id="soilTypeSelect" value="lempung" />
+          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
+            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
+            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
+            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -294,10 +399,17 @@
     lucide.createIcons();
 
     window.toggleCustomDropdown = function(menuId) {
-      ["cropMenu", "phaseMenu", "unitMenu"].forEach(id => {
+      ["cropMenu", "phaseMenu", "unitMenu", "soilMenu"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", id !== menuId ? true : !el.classList.contains("hidden"));
       });
+    };
+
+    window.selectCustomSoil = function(val, label) {
+      document.getElementById("soilTypeSelect").value = val;
+      document.getElementById("soilDropdownLabel").textContent = label;
+      document.getElementById("soilMenu").classList.add("hidden");
+      if (currentPh !== null) evaluateCrop(currentPh);
     };
 
     window.selectCustomPhase = function(val, label) {
@@ -414,8 +526,10 @@
 
       const steps = [];
       if (val < crop.min) {
+        const soilFactors = { pasir: 0.7, lempung: 1.0, liat: 1.3, gambut: 1.6 };
+        const soilFactor = soilFactors[document.getElementById("soilTypeSelect").value] || 1.0;
         const areaM2 = getAreaM2();
-        const kgDolomite = (Math.max(0.1, crop.min - val) * 0.2 * areaM2).toFixed(1);
+        const kgDolomite = (Math.max(0.1, crop.min - val) * 0.2 * soilFactor * areaM2).toFixed(1);
         steps.push(`<b>Langkah 1 (Hari Ini):</b> Taburkan sekitar <b>${kgDolomite} kg kapur dolomit</b> secara merata di lahan ${areaM2} m², lalu aduk dan siram.`);
         steps.push(`<b>Langkah 2 (7–14 Hari Lagi):</b> Setelah tanah kembali normal (${crop.min}–${crop.max}), silakan lanjutkan pemupukan.`);
         dolomiteBox.classList.remove("hidden");
