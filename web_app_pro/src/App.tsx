@@ -4,10 +4,19 @@ import { calculateDolomiteKg, getCropMatches } from './data/crops';
 import { fetchHistoryReadings, fetchLatestReading, saveLahanConfig, SoilReading } from './services/firebase';
 
 type Screen = 'beranda' | 'analisis' | 'rekomendasi' | 'riwayat';
+type Lang = 'id' | 'jv' | 'su';
 const ORDER: Screen[] = ['beranda', 'analisis', 'rekomendasi', 'riwayat'];
+
+const I18N: Record<Lang, { greet: string; checkBtn: string; score: string }> = {
+  id: { greet: 'Halo, Pak Tani', checkBtn: 'Mulai Cek Tanah', score: 'Skor Kesehatan Tanah' },
+  jv: { greet: 'Sugeng Rawuh, Pak Tani', checkBtn: 'Wiwiwiti Nliti Lemah', score: 'Skor Kesehatan Lemah' },
+  su: { greet: 'Wilujeng Sumping, Pak Tani', checkBtn: 'Mimitian Mariksa Taneuh', score: 'Skor Kasehatan Taneuh' },
+};
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('beranda');
+  const [lang, setLang] = useState<Lang>('id');
+  const [deviceId, setDeviceId] = useState('SAHABAT-001');
   const [dirClass, setDirClass] = useState<'morph-right' | 'morph-left'>('morph-right');
   const [demoMode, setDemoMode] = useState(false);
   const [online, setOnline] = useState(false);
@@ -89,12 +98,19 @@ export default function App() {
                 <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center"><Sprout className="w-5 h-5" /></div>
                 <div>
                   <h1 className="text-base font-extrabold text-emerald-900">Sahabat Tani Pro</h1>
-                  <p className="text-[11px] text-slate-500">Halo, Pak Tani</p>
+                  <p className="text-[11px] text-slate-500">{I18N[lang].greet} • {deviceId}</p>
                 </div>
               </div>
-              <button onClick={() => { setDemoMode(!demoMode); setOnline(!demoMode); }} className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-stone-200">
-                {demoMode ? 'Demo: Aktif' : 'Demo: Mati'}
-              </button>
+              <div className="flex items-center gap-1.5">
+                <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="px-2 py-1 rounded-full text-[11px] font-bold bg-white border border-stone-200">
+                  <option value="id">ID</option>
+                  <option value="jv">Jawa</option>
+                  <option value="su">Sunda</option>
+                </select>
+                <button onClick={() => { setDemoMode(!demoMode); setOnline(!demoMode); }} className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-stone-200">
+                  {demoMode ? 'Demo: Aktif' : 'Demo: Mati'}
+                </button>
+              </div>
             </header>
 
             <div onClick={() => switchScreen('analisis')} className="cursor-pointer bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
@@ -181,6 +197,13 @@ export default function App() {
 
         {screen === 'riwayat' && (
           <main key="riwayat" className={`space-y-3.5 ${dirClass}`}>
+            <div className="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center justify-between text-xs">
+              <span className="font-bold text-slate-700">ID Perangkat:</span>
+              <select value={deviceId} onChange={(e) => setDeviceId(e.target.value)} className="border rounded-lg px-2 py-1 font-bold">
+                <option value="SAHABAT-001">SAHABAT-001</option>
+                <option value="SAHABAT-002">SAHABAT-002</option>
+              </select>
+            </div>
             <div className="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-2">
               <div className="flex gap-2">
                 <input value={newPlot} onChange={(e) => setNewPlot(e.target.value)} placeholder="Tambah petak..." className="flex-1 border rounded-xl px-3 py-1.5 text-xs" />
@@ -188,9 +211,19 @@ export default function App() {
               </div>
               <div className="flex flex-wrap gap-1.5">{lahanList.map((n) => <span key={n} className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-semibold">{n}</span>)}</div>
             </div>
-            <div className="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-1.5 text-xs">
-              {Object.entries(historySummary).map(([n, g]) => <div key={n} className="flex justify-between bg-stone-50 px-3 py-2 rounded-xl"><span className="font-bold">{n} ({g.count}x)</span><span className="font-bold text-emerald-700">Rata² pH {(g.sum / g.count).toFixed(1)}</span></div>)}
+            <div className="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-2 text-xs">
+              <p className="font-bold text-slate-800">Grafik Tren pH per Petak</p>
+              {Object.entries(historySummary).map(([n, g]) => {
+                const avg = g.sum / g.count;
+                return (
+                  <div key={n} className="space-y-1">
+                    <div className="flex justify-between"><span className="font-bold">{n} ({g.count}x)</span><span className="font-bold text-emerald-700">Rata² pH {avg.toFixed(1)}</span></div>
+                    <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden"><div className="h-full bg-emerald-500 rounded-full" style={{ width: `${Math.min(100, (avg / 14) * 100)}%` }} /></div>
+                  </div>
+                );
+              })}
             </div>
+            <button onClick={() => window.print()} className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Cetak Laporan PDF</button>
           </main>
         )}
         <div className="h-16 shrink-0" />
