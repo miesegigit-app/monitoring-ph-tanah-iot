@@ -230,12 +230,67 @@
         <div id="cropMatchList" class="grid grid-cols-3 gap-2"></div>
       </div>
 
+      <!-- Pengaturan Lahan & Fase Umur (Presisi Dolomit & Pupuk) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+        <p class="text-xs font-bold text-slate-800">Pengaturan Lahan & Fase Tanaman</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-slate-500 mb-0.5">Luas Lahan</label>
+            <div class="flex gap-1">
+              <input id="areaInput" type="number" min="1" value="100" onchange="updateUI(currentData)"
+                class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800" />
+              <select id="unitSelect" onchange="updateUI(currentData)" class="bg-stone-50 border border-stone-300 rounded-lg px-1.5 py-1 text-[11px] font-bold">
+                <option value="m2">m²</option>
+                <option value="tumbak">Tumbak</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-500 mb-0.5">Tekstur Tanah</label>
+            <select id="soilTypeSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+              <option value="pasir">Berpasir (0.7×)</option>
+              <option value="lempung" selected>Lempung (1.0×)</option>
+              <option value="liat">Liat (1.3×)</option>
+              <option value="gambut">Gambut (1.6×)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-500 mb-0.5">Fase / Umur Tanaman</label>
+          <select id="phaseSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+            <option value="pratanam">Pra-Tanam / Olah Tanah</option>
+            <option value="vegetatif" selected>Pertumbuhan Awal / Vegetatif (0–35 HST)</option>
+            <option value="generatif">Berbunga & Berbuah (> 35 HST)</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Panduan Pemupukan & Dolomit -->
       <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
         <p class="text-xs font-bold text-slate-800">Panduan Pemupukan & Perawatan</p>
         <div id="stepPlan" class="space-y-2 text-xs text-slate-700 leading-relaxed">
           <p class="text-slate-400">Menunggu data sensor...</p>
         </div>
+      </div>
+
+      <!-- Cek Gejala Daun (SVG) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <p class="text-xs font-bold text-slate-800">Cek Gejala Daun di Lapangan</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-amber-50">
+            <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M32 54 V28" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/><path d="M32 34 C18 32 14 20 22 12 C32 14 34 26 32 34 Z" fill="#eab308"/><path d="M32 28 C44 24 48 14 40 8 C30 12 30 22 32 28 Z" fill="#facc15"/></svg>
+            <span class="text-[10px] font-bold mt-1">Menguning</span>
+          </button>
+          <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50">
+            <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M12 52 H52" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/><path d="M32 52 V38" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M32 42 C24 40 22 33 27 29 C32 31 33 37 32 42 Z" fill="#22c55e"/><path d="M32 40 C40 38 42 31 37 27 C32 29 31 35 32 40 Z" fill="#4ade80"/></svg>
+            <span class="text-[10px] font-bold mt-1">Kerdil</span>
+          </button>
+          <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-rose-50">
+            <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M32 54 Q32 34 42 26" fill="none" stroke="#78716c" stroke-width="3" stroke-linecap="round"/><path d="M40 28 C48 32 50 42 42 46 C36 42 36 32 40 28 Z" fill="#a8a29e"/><path d="M34 32 C22 34 18 44 24 48 C30 44 32 36 34 32 Z" fill="#d6d3d1"/></svg>
+            <span class="text-[10px] font-bold mt-1">Layu</span>
+          </button>
+        </div>
+        <p id="symptomResult" class="hidden text-[11px] bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-slate-700"></p>
       </div>
 
       <button id="saveLogBtn" class="w-full py-3 rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-xs shadow-sm hover:bg-emerald-50 active:scale-95 transition-all">
@@ -406,14 +461,38 @@
         </div>
       `).join("");
 
-      // Action plan
+      // Action plan with Dolomite Calculator + Soil Texture + Growth Phase
+      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
+      const unitVal = document.getElementById("unitSelect")?.value || "m2";
+      const areaM2 = unitVal === "tumbak" ? areaVal * 14 : areaVal;
+      const soilFactors = { pasir: 0.7, lempung: 1.0, liat: 1.3, gambut: 1.6 };
+      const soilFactor = soilFactors[document.getElementById("soilTypeSelect")?.value || "lempung"] || 1.0;
+      const phase = document.getElementById("phaseSelect")?.value || "vegetatif";
+
       const steps = [];
-      if (ph < 6.0) steps.push(`<div class="bg-rose-50 p-2.5 rounded-xl border border-rose-200"><b>Kapur Dolomit:</b> Tanah asam (${ph.toFixed(1)}). Taburkan kapur dolomit & diamkan 7–14 hari sebelum memupuk.</div>`);
-      else if (ph > 7.2) steps.push(`<div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200"><b>Kompos Organik:</b> Tanah basa (${ph.toFixed(1)}). Tambahkan kompos matang untuk menetralkan tanah.</div>`);
-      else steps.push(`<div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"><b>pH Ideal (${ph.toFixed(1)}):</b> Lanjutkan pemupukan Urea / NPK Phonska sesuai jadwal tanam.</div>`);
-      steps.push(`<div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><b>Tips Perawatan:</b> Tambahkan kompos organik 1 ton/Ha untuk menjaga mikroba baik.</div>`);
+      if (ph < 6.0) {
+        const kgDol = (Math.max(0.1, 6.0 - ph) * 0.2 * soilFactor * areaM2).toFixed(1);
+        steps.push(`<div class="bg-rose-50 p-2.5 rounded-xl border border-rose-200"><b>Kapur Dolomit:</b> Tanah asam (${ph.toFixed(1)}). Taburkan ± <b>${kgDol} kg dolomit</b> untuk ${areaM2} m² & diamkan 7–14 hari sebelum memupuk.</div>`);
+      } else if (ph > 7.2) {
+        steps.push(`<div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200"><b>Kompos Organik:</b> Tanah basa (${ph.toFixed(1)}). Tambahkan kompos matang untuk menetralkan tanah.</div>`);
+      } else {
+        steps.push(`<div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"><b>pH Ideal (${ph.toFixed(1)}):</b> Lanjutkan pemupukan sesuai fase tanaman.</div>`);
+      }
+
+      if (phase === "pratanam") steps.push(`<div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><b>Fase Pra-Tanam:</b> Waktu terbaik menabur kapur & pupuk kandang dasar sebelum bibit ditanam.</div>`);
+      else if (phase === "vegetatif") steps.push(`<div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><b>Fase Vegetatif:</b> Utamakan pupuk tinggi <b>Nitrogen (Urea)</b> untuk akar, batang, dan daun.</div>`);
+      else steps.push(`<div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><b>Fase Generatif:</b> Kurangi Nitrogen, utamakan <b>Fosfor (P) & Kalium (K)</b> agar buah/bulir berisi.</div>`);
+
       document.getElementById("stepPlan").innerHTML = steps.join("");
     }
+
+    window.diagnoseSymptom = function(sym) {
+      const el = document.getElementById("symptomResult");
+      el.classList.remove("hidden");
+      if (sym === "kuning") el.textContent = currentData.ph < 5.8 ? "Saran: Daun menguning karena tanah asam menghambat pupuk. Taburkan dolomit dulu." : "Saran: Daun menguning tanda kurang Nitrogen (N) atau drainase tergenang.";
+      else if (sym === "kerdil") el.textContent = "Saran: Tanaman kerdil karena pH belum ideal atau kurang Fosfor (P). Tambahkan kompos/pupuk akar.";
+      else el.textContent = currentData.kelembapan > 80 ? "Saran: Layu padahal tanah basah menandakan akar tergenang. Kurangi air!" : "Saran: Layu karena kurang air. Siram secukupnya pagi/sore.";
+    };
 
     async function fetchFirebase() {
       if (demoMode) return;
