@@ -75,6 +75,13 @@
       "attrs": { "color": "yellow", "label": "PETAK" }
     },
     {
+      "type": "wokwi-pushbutton",
+      "id": "btn_pwr",
+      "top": -170,
+      "left": -230,
+      "attrs": { "color": "white", "label": "POWER" }
+    },
+    {
       "type": "wokwi-led",
       "id": "led_red",
       "top": 70,
@@ -154,6 +161,9 @@
 
     [ "btn_petak:1.l", "esp:19", "yellow", [ "v0" ] ],
     [ "btn_petak:2.l", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "btn_pwr:1.l", "esp:33", "white", [ "v0" ] ],
+    [ "btn_pwr:2.l", "esp:GND.1", "black", [ "v0" ] ],
 
     [ "bz1:1", "esp:18", "yellow", [ "v0" ] ],
     [ "bz1:2", "esp:GND.1", "black", [ "v0" ] ],

@@ -38,6 +38,7 @@ const int PIN_DS18B20   = 15;
 const int PIN_BTN_UKUR  = 4;
 const int PIN_BTN_KAL   = 5;
 const int PIN_BTN_PETAK = 19;
+const int PIN_BTN_PWR   = 33;
 const int PIN_BUZZER    = 18;
 const int PIN_LED_RED   = 25;
 const int PIN_LED_GREEN = 26;
@@ -59,6 +60,7 @@ BluetoothSerial SerialBT;
 
 float calOffset = 0.0;
 bool buzzerEnabled = true;
+bool deviceOn = true;
 
 const char* DEFAULT_PETAK[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
 String petakList[10];
@@ -286,6 +288,7 @@ void setup() {
   pinMode(PIN_BTN_UKUR, INPUT_PULLUP);
   pinMode(PIN_BTN_KAL, INPUT_PULLUP);
   pinMode(PIN_BTN_PETAK, INPUT_PULLUP);
+  pinMode(PIN_BTN_PWR, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
   pinMode(PIN_LED_RED, OUTPUT);
   pinMode(PIN_LED_GREEN, OUTPUT);
@@ -333,7 +336,84 @@ void setup() {
   measureAndSend(false);
 }
 
+void showBatteryCheck() {
+  int batt = 85; // Simulasi 85% baterai
+  digitalWrite(PIN_LED_RED, HIGH);
+  digitalWrite(PIN_LED_GREEN, HIGH);
+  digitalWrite(PIN_LED_BLUE, HIGH);
+  display.ssd1306_command(SSD1306_DISPLAYON);
+  display.clearDisplay();
+  display.setCursor(15, 22);
+  display.printf("Baterai: %d%%\n", batt);
+  display.display();
+  delay(1500);
+  digitalWrite(PIN_LED_RED, LOW);
+  digitalWrite(PIN_LED_GREEN, LOW);
+  digitalWrite(PIN_LED_BLUE, LOW);
+  if (!deviceOn) {
+    display.ssd1306_command(SSD1306_DISPLAYOFF);
+  } else {
+    measureAndSend(false);
+  }
+}
+
+void dronePowerSequence(bool turnOn) {
+  if (turnOn) {
+    display.ssd1306_command(SSD1306_DISPLAYON);
+    display.clearDisplay();
+    display.setCursor(20, 26);
+    display.println(F("Menyalakan..."));
+    display.display();
+    digitalWrite(PIN_LED_RED, HIGH);   beep(1, 60); delay(250);
+    digitalWrite(PIN_LED_GREEN, HIGH); beep(1, 60); delay(250);
+    digitalWrite(PIN_LED_BLUE, HIGH);  beep(1, 120); delay(300);
+    deviceOn = true;
+    measureAndSend(false);
+  } else {
+    display.clearDisplay();
+    display.setCursor(20, 26);
+    display.println(F("Mematikan..."));
+    display.display();
+    digitalWrite(PIN_LED_RED, HIGH);
+    digitalWrite(PIN_LED_GREEN, HIGH);
+    digitalWrite(PIN_LED_BLUE, HIGH);
+    delay(200);
+    digitalWrite(PIN_LED_BLUE, LOW);  beep(1, 60); delay(250);
+    digitalWrite(PIN_LED_GREEN, LOW); beep(1, 60); delay(250);
+    digitalWrite(PIN_LED_RED, LOW);   beep(1, 120); delay(250);
+    display.ssd1306_command(SSD1306_DISPLAYOFF);
+    deviceOn = false;
+  }
+}
+
 void loop() {
+  // Tombol POWER gaya Drone (Tekan 1x = Cek Baterai; Tekan 1x + Tahan = ON/OFF)
+  if (digitalRead(PIN_BTN_PWR) == LOW) {
+    delay(50);
+    if (digitalRead(PIN_BTN_PWR) == LOW) {
+      while (digitalRead(PIN_BTN_PWR) == LOW) delay(20); // Tunggu lepas klik pertama
+      unsigned long wait2 = millis();
+      bool secondPress = false;
+      while (millis() - wait2 < 600) {
+        if (digitalRead(PIN_BTN_PWR) == LOW) { secondPress = true; break; }
+        delay(20);
+      }
+      if (!secondPress) {
+        showBatteryCheck();
+      } else {
+        unsigned long holdStart = millis();
+        while (digitalRead(PIN_BTN_PWR) == LOW && (millis() - holdStart < 1200)) {
+          delay(20);
+        }
+        if (millis() - holdStart >= 1200) {
+          dronePowerSequence(!deviceOn);
+          while (digitalRead(PIN_BTN_PWR) == LOW) delay(20);
+        }
+      }
+    }
+  }
+
+  if (!deviceOn) return;
   if (digitalRead(PIN_BTN_PETAK) == LOW) {
     delay(50);
     if (digitalRead(PIN_BTN_PETAK) == LOW) {
