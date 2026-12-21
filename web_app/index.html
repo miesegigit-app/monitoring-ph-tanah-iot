@@ -145,7 +145,13 @@
             <span id="moistBadge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] md:text-xs font-bold bg-sky-100 text-sky-700">-</span>
           </div>
           <svg viewBox="0 0 36 44" class="w-8 h-10 md:w-11 md:h-14 shrink-0">
-            <path d="M18 4 C18 4 6 19 6 28 A12 12 0 0 0 30 28 C30 19 18 4 18 4 Z" fill="#38bdf8"/>
+            <defs>
+              <clipPath id="dropClip">
+                <path d="M18 4 C18 4 6 19 6 28 A12 12 0 0 0 30 28 C30 19 18 4 18 4 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M18 4 C18 4 6 19 6 28 A12 12 0 0 0 30 28 C30 19 18 4 18 4 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect id="moistFill" x="0" y="16" width="36" height="28" fill="#38bdf8" clip-path="url(#dropClip)" style="transition: all 0.5s ease-out;"/>
             <path d="M13 28 A5 5 0 0 0 18 33" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
@@ -419,7 +425,12 @@
       const tNorm = Math.max(0, Math.min(50, suhu)) / 50;
       const mH = 4 + tNorm * 24;
       const mY = 34 - mH;
-      const tempMercury = document.getElementById("tempMercury");
+      const moistFill = document.getElementById("moistFill");
+      if (moistFill) {
+        const mFillH = (Math.max(0, Math.min(100, moist)) / 100) * 36;
+        moistFill.setAttribute("y", (40 - mFillH).toFixed(1));
+        moistFill.setAttribute("height", mFillH.toFixed(1));
+      }
       if (tempMercury) {
         tempMercury.setAttribute("y", mY.toFixed(1));
         tempMercury.setAttribute("height", mH.toFixed(1));
