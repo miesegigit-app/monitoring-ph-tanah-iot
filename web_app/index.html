@@ -48,21 +48,38 @@
         </div>
       </div>
 
-      <!-- Custom Crop Dropdown -->
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm relative">
-        <label class="block text-xs font-medium text-slate-500 mb-1.5">Tanaman yang sedang ditanam</label>
-        <input type="hidden" id="cropSelect" value="padi" />
-        <button type="button" id="cropDropdownBtn" onclick="toggleCustomDropdown('cropMenu')"
-          class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-all">
-          <span id="cropDropdownLabel">Padi Sawah (Ideal pH 5.5 – 6.5)</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-        </button>
-        <div id="cropMenu" class="hidden animate-fade absolute left-3.5 right-3.5 top-[76px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-          <button type="button" onclick="selectCustomCrop('padi', 'Padi Sawah (Ideal pH 5.5 – 6.5)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Padi Sawah (Ideal pH 5.5 – 6.5)</button>
-          <button type="button" onclick="selectCustomCrop('cabai', 'Cabai (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Cabai (Ideal pH 6.0 – 6.8)</button>
-          <button type="button" onclick="selectCustomCrop('tomat', 'Tomat (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Tomat (Ideal pH 6.0 – 6.8)</button>
-          <button type="button" onclick="selectCustomCrop('jagung', 'Jagung (Ideal pH 5.8 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Jagung (Ideal pH 5.8 – 7.0)</button>
-          <button type="button" onclick="selectCustomCrop('sayur', 'Sayuran Daun (Ideal pH 6.0 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Sayuran Daun (Ideal pH 6.0 – 7.0)</button>
+      <!-- Custom Crop & Phase Dropdowns -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+        <div class="relative">
+          <label class="block text-xs font-medium text-slate-500 mb-1">Tanaman yang sedang ditanam</label>
+          <input type="hidden" id="cropSelect" value="padi" />
+          <button type="button" id="cropDropdownBtn" onclick="toggleCustomDropdown('cropMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-all">
+            <span id="cropDropdownLabel">Padi Sawah (Ideal pH 5.5 – 6.5)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="cropMenu" class="hidden animate-fade absolute left-0 right-0 top-[68px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomCrop('padi', 'Padi Sawah (Ideal pH 5.5 – 6.5)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Padi Sawah (Ideal pH 5.5 – 6.5)</button>
+            <button type="button" onclick="selectCustomCrop('cabai', 'Cabai (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Cabai (Ideal pH 6.0 – 6.8)</button>
+            <button type="button" onclick="selectCustomCrop('tomat', 'Tomat (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Tomat (Ideal pH 6.0 – 6.8)</button>
+            <button type="button" onclick="selectCustomCrop('jagung', 'Jagung (Ideal pH 5.8 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Jagung (Ideal pH 5.8 – 7.0)</button>
+            <button type="button" onclick="selectCustomCrop('sayur', 'Sayuran Daun (Ideal pH 6.0 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Sayuran Daun (Ideal pH 6.0 – 7.0)</button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <label class="block text-xs font-medium text-slate-500 mb-1">Umur / Fase Tanaman</label>
+          <input type="hidden" id="phaseSelect" value="vegetatif" />
+          <button type="button" onclick="toggleCustomDropdown('phaseMenu')"
+            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-all">
+            <span id="phaseDropdownLabel">Pertumbuhan Awal / Vegetatif (0–30 HST)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+          </button>
+          <div id="phaseMenu" class="hidden animate-fade absolute left-0 right-0 top-[68px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
+            <button type="button" onclick="selectCustomPhase('pratanam', 'Pra-Tanam / Olah Tanah')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pra-Tanam / Olah Tanah</button>
+            <button type="button" onclick="selectCustomPhase('vegetatif', 'Pertumbuhan Awal / Vegetatif (0–30 HST)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pertumbuhan Awal / Vegetatif (0–30 HST)</button>
+            <button type="button" onclick="selectCustomPhase('generatif', 'Berbunga & Berbuah (> 30 HST)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Berbunga & Berbuah (> 30 HST)</button>
+          </div>
         </div>
       </div>
 
@@ -277,10 +294,17 @@
     lucide.createIcons();
 
     window.toggleCustomDropdown = function(menuId) {
-      ["cropMenu", "unitMenu"].forEach(id => {
+      ["cropMenu", "phaseMenu", "unitMenu"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", id !== menuId ? true : !el.classList.contains("hidden"));
       });
+    };
+
+    window.selectCustomPhase = function(val, label) {
+      document.getElementById("phaseSelect").value = val;
+      document.getElementById("phaseDropdownLabel").textContent = label;
+      document.getElementById("phaseMenu").classList.add("hidden");
+      if (currentPh !== null) evaluateCrop(currentPh);
     };
 
     window.selectCustomCrop = function(val, label) {
@@ -412,6 +436,15 @@
         steps.push(`<b>Pengairan:</b> Tanah terlihat kering (${currentMoist}%). Sebaiknya segera disiram.`);
       } else if (currentMoist > 85) {
         steps.push(`<b>Pengairan:</b> Tanah terlalu basah (${currentMoist}%). Pastikan saluran air lancar agar akar tidak membusuk.`);
+      }
+
+      const phase = document.getElementById("phaseSelect").value;
+      if (phase === "pratanam") {
+        steps.push(`<b>Fase Pra-Tanam:</b> Waktu terbaik menabur kapur dolomit & pupuk kandang/kompos dasar sebelum bibit ditanam.`);
+      } else if (phase === "vegetatif") {
+        steps.push(`<b>Fase Vegetatif (0–30 HST):</b> Fokuskan pupuk tinggi <b>Nitrogen (N / Urea)</b> untuk memperkuat akar, batang, dan daun.`);
+      } else {
+        steps.push(`<b>Fase Berbunga & Berbuah (> 30 HST):</b> Kurangi Nitrogen, utamakan pupuk tinggi <b>Fosfor (P) & Kalium (K)</b> agar bunga tidak rontok dan buah/bulir berisi.`);
       }
 
       if (currentNpk.includes("Kurang")) {
