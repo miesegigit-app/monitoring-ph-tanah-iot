@@ -339,8 +339,8 @@
     </main>
   </div>
 
-  <!-- Bottom Navigation Bar (Centered pill on Desktop/TV) -->
-  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
+  <!-- Bottom Navigation Bar (Static below content on Desktop so it never overlaps) -->
+  <nav class="fixed bottom-0 inset-x-0 md:static md:mt-4 md:mx-auto md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
     <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
       <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
