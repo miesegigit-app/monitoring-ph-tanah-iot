@@ -11,743 +11,359 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade { animation: fadeSlide 0.35s ease-out; }
+    .animate-fade { animation: fadeSlide 0.25s ease-out; }
   </style>
 </head>
-<body class="bg-stone-50 text-slate-800 h-screen overflow-hidden flex flex-col items-center p-2.5 pb-16 antialiased">
-  <div class="w-full max-w-md h-full flex flex-col justify-between gap-2 overflow-hidden">
+<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 pb-24 antialiased">
+  <div class="w-full max-w-md space-y-4">
 
-    <!-- Header (Blue Theme matching 8-in-1 Reference UI) -->
-    <header class="bg-blue-600 text-white rounded-3xl p-4 shadow-md space-y-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-lg font-bold leading-tight">Sahabat Tani — Data Monitoring</h1>
-          <p class="text-[11px] text-blue-100 flex items-center gap-1.5 mt-0.5">
-            <span id="connDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-            <span id="connText">Menunggu Alat...</span>
-            <span>•</span>
-            <span id="lastUpdate">-</span>
-          </p>
+    <!-- ==================== SCREEN 1: BERANDA ==================== -->
+    <main id="screen-beranda" class="space-y-4 animate-fade">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="sprout" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold text-emerald-900 leading-tight">Sahabat Tani</h1>
+            <p class="text-[11px] text-slate-500">Halo, Pak Tani</p>
+          </div>
         </div>
-        <button id="demoBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white transition-all">
+        <button id="demoBtn" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-stone-200 text-slate-600 shadow-sm hover:bg-stone-100">
           Demo: Mati
         </button>
-      </div>
-      <div class="grid grid-cols-4 gap-2 pt-1 border-t border-white/15 text-center text-[11px] font-semibold">
-        <button onclick="fetchFirebase()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl hover:bg-white/10">
-          <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>Refresh</span>
-        </button>
-        <button id="speakBtn" class="flex flex-col items-center gap-0.5 py-1 rounded-xl hover:bg-white/10">
-          <i data-lucide="volume-2" class="w-4 h-4"></i><span>Suara</span>
-        </button>
-        <button onclick="exportCSV()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl hover:bg-white/10">
-          <i data-lucide="download" class="w-4 h-4"></i><span>Unduh</span>
-        </button>
-        <button onclick="switchTab('catatan')" class="flex flex-col items-center gap-0.5 py-1 rounded-xl hover:bg-white/10">
-          <i data-lucide="history" class="w-4 h-4"></i><span>Riwayat</span>
-        </button>
-      </div>
-    </header>
+      </header>
 
-    <!-- TAB 1: UKUR (Fokus Utama - No Scroll) -->
-    <main id="tab-ukur" class="flex-1 flex flex-col justify-between gap-2 overflow-hidden animate-fade">
-      <!-- Early Warning Banner -->
-      <div id="warningBanner" class="hidden rounded-xl px-3 py-2 bg-rose-50 border border-rose-200 text-rose-900 text-[11px] font-semibold flex items-center gap-2">
-        <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0"></i>
-        <span id="warningText" class="truncate"></span>
+      <!-- Sensor Connection Card -->
+      <div onclick="switchScreen('analisis')" class="cursor-pointer bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="radio" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="connText" class="text-xs font-bold text-slate-800">Menunggu Alat...</p>
+            <p class="text-[11px] text-slate-500">Wi-Fi Firebase • <span id="lastUpdate">-</span></p>
+          </div>
+        </div>
+        <span id="connDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
       </div>
 
-      <!-- Custom Crop & Phase Dropdowns (Side-by-Side Compact) -->
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-white border border-stone-200 rounded-xl p-2 shadow-sm relative">
-          <label class="block text-[10px] font-medium text-slate-500 mb-0.5">Tanaman</label>
-          <input type="hidden" id="cropSelect" value="padi" />
-          <button type="button" id="cropDropdownBtn" onclick="toggleCustomDropdown('cropMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-800">
-            <span id="cropDropdownLabel" class="truncate">Padi Sawah</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+      <!-- Hero Green Card -->
+      <div class="bg-gradient-to-br from-emerald-800 to-emerald-600 text-white rounded-3xl p-5 shadow-md space-y-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Mulai Cek Tanah</h2>
+          <p class="text-xs text-emerald-100 mt-0.5">Uji pH, Kelembapan & Nutrisi NPK secara Real-time</p>
+        </div>
+        <button onclick="switchScreen('analisis')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow active:scale-95 transition-all">
+          Mulai Cek Tanah
+        </button>
+      </div>
+
+      <!-- Fitur Utama (4 Icons) -->
+      <div>
+        <h3 class="text-xs font-bold text-slate-700 mb-2.5">Fitur Utama</h3>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <button onclick="switchScreen('analisis')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
+            <i data-lucide="gauge" class="w-5 h-5 text-emerald-700"></i>
+            <span class="text-[10px] font-semibold text-slate-700">Uji Sensor</span>
           </button>
-          <div id="cropMenu" class="hidden animate-fade absolute left-0 w-64 top-[54px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden">
-            <div class="flex gap-1 p-1.5 bg-stone-50 border-b border-stone-200 overflow-x-auto">
-              <button type="button" onclick="filterCropCategory('pangan', event)" class="crop-cat-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white shrink-0" data-cat="pangan">Pangan</button>
-              <button type="button" onclick="filterCropCategory('horti', event)" class="crop-cat-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="horti">Horti</button>
-              <button type="button" onclick="filterCropCategory('sayur', event)" class="crop-cat-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="sayur">Sayur</button>
-              <button type="button" onclick="filterCropCategory('kebun', event)" class="crop-cat-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="kebun">Kebun</button>
+          <button onclick="switchScreen('riwayat')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-700"></i>
+            <span class="text-[10px] font-semibold text-slate-700">Riwayat</span>
+          </button>
+          <button onclick="switchScreen('rekomendasi')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
+            <i data-lucide="award" class="w-5 h-5 text-emerald-700"></i>
+            <span class="text-[10px] font-semibold text-slate-700">Rekomendasi</span>
+          </button>
+          <button id="speakBtn" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
+            <i data-lucide="volume-2" class="w-5 h-5 text-emerald-700"></i>
+            <span class="text-[10px] font-semibold text-slate-700">Suara</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lahan Terakhir -->
+      <div>
+        <h3 class="text-xs font-bold text-slate-700 mb-2">Lahan Terakhir</h3>
+        <div id="recentPlots" class="space-y-2">
+          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-800">Petak Utara — Padi Sawah</p>
+              <p class="text-[11px] text-slate-500">Menunggu pembacaan terbaru</p>
             </div>
-            <div id="cropOptionsList" class="divide-y divide-stone-100 max-h-48 overflow-y-auto"></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </div>
         </div>
+      </div>
+    </main>
 
-        <div class="bg-white border border-stone-200 rounded-xl p-2 shadow-sm relative">
-          <label class="block text-[10px] font-medium text-slate-500 mb-0.5">Fase Umur</label>
-          <input type="hidden" id="phaseSelect" value="vegetatif" />
-          <button type="button" onclick="toggleCustomDropdown('phaseMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-800">
-            <span id="phaseDropdownLabel" class="truncate">Vegetatif (0–40 HST)</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
-          </button>
-          <div id="phaseMenu" class="hidden animate-fade absolute right-0 w-64 top-[54px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" id="phaseOptPra" onclick="selectCustomPhase('pratanam', this.textContent)" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 hover:bg-emerald-50">Pra-Tanam / Olah Tanah</button>
-            <button type="button" id="phaseOptVeg" onclick="selectCustomPhase('vegetatif', this.textContent)" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 hover:bg-emerald-50">Pertumbuhan Awal / Vegetatif (0–30 HST)</button>
-            <button type="button" id="phaseOptGen" onclick="selectCustomPhase('generatif', this.textContent)" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 hover:bg-emerald-50">Berbunga & Berbuah (> 30 HST)</button>
+    <!-- ==================== SCREEN 2: HASIL ANALISIS TANAH ==================== -->
+    <main id="screen-analisis" class="hidden space-y-3.5 animate-fade">
+      <div class="flex items-center gap-2 pt-1">
+        <button onclick="switchScreen('beranda')" class="p-1.5 rounded-xl bg-white border border-stone-200 text-slate-600">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">Hasil Analisis Tanah</h2>
+          <p id="activePlotSub" class="text-[11px] text-slate-500">Petak Utara</p>
+        </div>
+      </div>
+
+      <!-- Skor Kesehatan Tanah Banner -->
+      <div class="bg-gradient-to-r from-emerald-800 to-emerald-600 text-white rounded-3xl p-4 shadow-md">
+        <p class="text-xs font-semibold text-emerald-100">Skor Kesehatan Tanah</p>
+        <div class="flex items-baseline gap-2.5 mt-1">
+          <span id="healthScoreVal" class="text-4xl font-black">--</span>
+          <span class="text-sm text-emerald-200 font-bold">/100</span>
+          <span id="healthLabel" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">Menunggu</span>
+        </div>
+        <p id="healthDesc" class="text-[11px] text-emerald-100 mt-1.5">Menunggu data sensor dari alat...</p>
+      </div>
+
+      <!-- 2x2 Sensor Cards -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+          <p class="text-[11px] text-slate-500 font-medium">pH Tanah</p>
+          <p id="phValue" class="text-2xl font-black text-slate-900 mt-1">--.-</p>
+          <span id="statusBadge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-slate-600">-</span>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+          <p class="text-[11px] text-slate-500 font-medium">Kelembapan</p>
+          <p id="moistureVal" class="text-2xl font-black text-slate-900 mt-1">--%</p>
+          <span id="moistBadge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700">-</span>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+          <p class="text-[11px] text-slate-500 font-medium">Suhu Tanah</p>
+          <p id="tempVal" class="text-2xl font-black text-slate-900 mt-1">-- °C</p>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Normal</span>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+          <p class="text-[11px] text-slate-500 font-medium">Konduktivitas / EC</p>
+          <p id="ecVal" class="text-2xl font-black text-slate-900 mt-1">-- <span class="text-xs font-semibold">µS</span></p>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Optimal</span>
+        </div>
+      </div>
+
+      <!-- Kandungan NPK Progress Bars -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <p class="text-xs font-bold text-slate-800">Kandungan NPK</p>
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="font-medium text-slate-600">Nitrogen (N)</span>
+            <span id="nLabel" class="font-bold text-emerald-700">Cukup</span>
+          </div>
+          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="nBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 65%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="font-medium text-slate-600">Fosfor (P)</span>
+            <span id="pLabel" class="font-bold text-amber-600">Sedang</span>
+          </div>
+          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="pBar" class="h-full bg-amber-400 rounded-full transition-all" style="width: 50%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="font-medium text-slate-600">Kalium (K)</span>
+            <span id="kLabel" class="font-bold text-emerald-700">Tinggi</span>
+          </div>
+          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="kBar" class="h-full bg-emerald-600 rounded-full transition-all" style="width: 78%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Main pH Card -->
-      <!-- 8-in-1 Sensor Grid (2x4 Cards) -->
-      <section class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 text-slate-600">Menunggu Data...</span>
-          <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-200 text-slate-700">Kesehatan: --/100</span>
-        </div>
+      <button onclick="switchScreen('rekomendasi')" class="w-full py-3 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs shadow-md active:scale-95 transition-all">
+        Lihat Rekomendasi Pupuk & Tanaman
+      </button>
+    </main>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Suhu Tanah</p>
-            <p id="tempVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">°C</span></p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Kelembapan</p>
-            <p id="moistureVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">%</span></p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Soil EC</p>
-            <p id="ecVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">µS/cm</span></p>
-          </div>
-          <div class="bg-white border border-blue-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Soil pH</p>
-            <p id="phValue" class="text-2xl font-extrabold text-blue-700 mt-1">--.-</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Nitrogen (N)</p>
-            <p id="nVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Fosfor (P)</p>
-            <p id="pVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Kalium (K)</p>
-            <p id="kVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500">Salinitas</p>
-            <p id="salVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">mg/L</span></p>
-          </div>
+    <!-- ==================== SCREEN 3: REKOMENDASI & PANDUAN ==================== -->
+    <main id="screen-rekomendasi" class="hidden space-y-3.5 animate-fade">
+      <div class="flex items-center gap-2 pt-1">
+        <button onclick="switchScreen('analisis')" class="p-1.5 rounded-xl bg-white border border-stone-200 text-slate-600">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">Rekomendasi & Panduan</h2>
+          <p class="text-[11px] text-slate-500">Berdasarkan pH, Kelembapan & NPK</p>
         </div>
+      </div>
 
-        <!-- Circular SAVE Button -->
-        <div class="flex justify-center pt-1">
-          <button id="saveLogBtn" class="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg flex flex-col items-center justify-center active:scale-95 transition-all">
-            <i data-lucide="save" class="w-5 h-5"></i>
-            <span class="text-[10px] font-bold mt-0.5">SAVE</span>
-          </button>
-        </div>
-      </section>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
+      <!-- Rekomendasi Tanaman Cocok -->
+      <div>
+        <p class="text-xs font-bold text-slate-700 mb-2">Rekomendasi Tanaman Cocok</p>
+        <div id="cropMatchList" class="grid grid-cols-3 gap-2"></div>
+      </div>
 
-      <!-- Saran Perawatan -->
-      <section id="recCard" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
-        <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-          <span>Saran Perawatan Untuk Anda</span>
-        </div>
+      <!-- Panduan Pemupukan & Dolomit -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <p class="text-xs font-bold text-slate-800">Panduan Pemupukan & Perawatan</p>
         <div id="stepPlan" class="space-y-2 text-xs text-slate-700 leading-relaxed">
-          <p class="text-slate-500">Silakan nyalakan alat ukur di lahan untuk mendapatkan panduan perawatan.</p>
+          <p class="text-slate-400">Menunggu data sensor...</p>
         </div>
-        <div id="dolomiteBox" class="hidden animate-fade mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-          <div class="flex items-center gap-1.5 font-bold text-amber-800 mb-0.5">
-            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-            <span>Perkiraan Kebutuhan Kapur Dolomit</span>
-          </div>
-          <p id="dolomiteText"></p>
-        </div>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
+      </div>
+
+      <button id="saveLogBtn" class="w-full py-3 rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-xs shadow-sm hover:bg-emerald-50 active:scale-95 transition-all">
+        Simpan ke Riwayat Lahan
+      </button>
     </main>
 
-    <!-- TAB 2: PERIKSA DAUN -->
-    <main id="tab-daun" class="hidden space-y-4 animate-fade">
-      <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-          <i data-lucide="scan-search" class="w-4 h-4 text-emerald-600"></i>
-          <span>Periksa Kondisi Daun</span>
-        </div>
-        <p class="text-xs text-slate-500 leading-relaxed">Sentuh gambar yang paling mirip dengan kondisi tanaman Anda di sawah untuk mendapatkan saran cepat.</p>
+    <!-- ==================== SCREEN 4: RIWAYAT & PETAK ==================== -->
+    <main id="screen-riwayat" class="hidden space-y-3.5 animate-fade">
+      <div class="flex items-center justify-between pt-1">
+        <h2 class="text-sm font-extrabold text-slate-900">Riwayat & Kelola Petak</h2>
+        <button id="clearLogBtn" class="text-xs font-semibold text-rose-600 hover:underline">Bersihkan</button>
+      </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
-          <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-all active:scale-95">
-            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
-              <path d="M32 54 V28" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/>
-              <path d="M32 34 C18 32 14 20 22 12 C32 14 34 26 32 34 Z" fill="#eab308"/>
-              <path d="M32 28 C44 24 48 14 40 8 C30 12 30 22 32 28 Z" fill="#facc15"/>
-            </svg>
-            <span class="text-xs font-semibold text-slate-700">Menguning</span>
-          </button>
-
-          <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 transition-all active:scale-95">
-            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
-              <path d="M12 52 H52" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/>
-              <path d="M32 52 V38" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-              <path d="M32 42 C24 40 22 33 27 29 C32 31 33 37 32 42 Z" fill="#22c55e"/>
-              <path d="M32 40 C40 38 42 31 37 27 C32 29 31 35 32 40 Z" fill="#4ade80"/>
-            </svg>
-            <span class="text-xs font-semibold text-slate-700">Kerdil</span>
-          </button>
-
-          <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 hover:bg-rose-50 border border-stone-200 hover:border-rose-300 transition-all active:scale-95">
-            <svg viewBox="0 0 64 64" class="w-14 h-14 mb-2">
-              <path d="M32 54 Q32 34 42 26" fill="none" stroke="#78716c" stroke-width="3" stroke-linecap="round"/>
-              <path d="M40 28 C48 32 50 42 42 46 C36 42 36 32 40 28 Z" fill="#a8a29e"/>
-              <path d="M34 32 C22 34 18 44 24 48 C30 44 32 36 34 32 Z" fill="#d6d3d1"/>
-            </svg>
-            <span class="text-xs font-semibold text-slate-700">Layu</span>
-          </button>
-        </div>
-
-        <div id="symptomResult" class="hidden animate-fade text-xs bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-slate-700 leading-relaxed"></div>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- TAB 3: CATATAN & LAHAN -->
-    <main id="tab-catatan" class="hidden space-y-4 animate-fade">
-      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
-          <i data-lucide="map-pin" class="w-4 h-4"></i>
-          <span>Kelola Daftar Petak (Sinkron ke Alat)</span>
-        </div>
+      <!-- Kelola Daftar Petak (Sinkron ke Alat) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <p class="text-xs font-bold text-emerald-800">Kelola Daftar Petak (Sinkron ke Alat)</p>
         <div class="flex gap-2">
-          <input id="newPlotName" type="text" placeholder="Tambah nama petak baru..."
-            class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-          <button onclick="addPlotToConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-            + Tambah
-          </button>
+          <input id="newPlotName" type="text" placeholder="Tambah petak baru..."
+            class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800" />
+          <button onclick="addPlotToConfig()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">+ Tambah</button>
         </div>
-        <div id="plotConfigList" class="flex flex-wrap gap-2"></div>
-        <p id="syncPlotStatus" class="text-[11px] text-slate-400">Daftar petak otomatis dikirim ke Firebase agar bisa di-download alat.</p>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
+        <div id="plotConfigList" class="flex flex-wrap gap-1.5"></div>
+      </div>
 
-      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
-          <i data-lucide="map-pin" class="w-4 h-4"></i>
-          <span>Pengaturan Petak & Luas Lahan</span>
+      <!-- Laporan Kalkulasi per Petak -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <div class="flex justify-between items-center">
+          <p class="text-xs font-bold text-slate-800">Laporan per Petak (Dari Alat)</p>
+          <button onclick="fetchFirebaseHistory()" class="text-[11px] font-semibold text-emerald-700 hover:underline">Muat Ulang</button>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label for="plotInput" class="block text-xs font-medium text-slate-600 mb-1">Nama Petak</label>
-            <input id="plotInput" type="text" value="Petak Utara" placeholder="Misal: Petak Utara"
-              class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label for="areaInput" class="block text-xs font-medium text-slate-600 mb-1">Luas Lahan</label>
-            <div class="flex gap-1 relative">
-              <input id="areaInput" type="number" min="1" value="100"
-                class="w-full bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-              <input type="hidden" id="unitSelect" value="m2" />
-              <button type="button" onclick="toggleCustomDropdown('unitMenu')"
-                class="flex items-center gap-1 bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 shrink-0">
-                <span id="unitDropdownLabel">m²</span>
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
-              </button>
-              <div id="unitMenu" class="hidden animate-fade absolute right-0 top-11 z-40 w-28 bg-white border border-stone-200 rounded-xl shadow-xl overflow-hidden divide-y divide-stone-100">
-                <button type="button" onclick="selectCustomUnit('m2', 'm²')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">m²</button>
-                <button type="button" onclick="selectCustomUnit('tumbak', 'Tumbak')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tumbak</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
+        <div id="plotSummaryList" class="space-y-1.5 text-xs text-slate-600"></div>
+      </div>
 
-      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-600"></i>
-            <span>Laporan Kalkulasi per Petak (Dari Alat)</span>
-          </div>
-          <button onclick="fetchFirebaseHistory()" class="text-xs font-semibold text-emerald-600 hover:underline">Muat Ulang</button>
-        </div>
-        <div id="plotSummaryList" class="space-y-2 text-xs text-slate-600">
-          <p class="text-slate-400">Belum ada data tersimpan dari alat. Tekan tombol UKUR di alat untuk menyimpan.</p>
-        </div>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
-            <span>Riwayat Catatan Lahan</span>
-          </div>
-          <button id="clearLogBtn" class="text-xs font-medium text-rose-600 hover:underline">Bersihkan</button>
-        </div>
-        <ul id="historyList" class="space-y-2 text-sm text-slate-600">
-          <li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>
-        </ul>
-        <div class="relative pt-1">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
-          <input type="hidden" id="soilTypeSelect" value="lempung" />
-          <button type="button" onclick="toggleCustomDropdown('soilMenu')"
-            class="w-full flex items-center justify-between bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 transition-all">
-            <span id="soilDropdownLabel">Tanah Lempung / Normal (1.0×)</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
-          </button>
-          <div id="soilMenu" class="hidden animate-fade absolute left-0 right-0 top-[64px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomSoil('pasir', 'Tanah Berpasir (0.7× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Berpasir (0.7× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('lempung', 'Tanah Lempung / Normal (1.0×)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Lempung / Normal (1.0×)</button>
-            <button type="button" onclick="selectCustomSoil('liat', 'Tanah Liat / Berat (1.3× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Liat / Berat (1.3× Kapur)</button>
-            <button type="button" onclick="selectCustomSoil('gambut', 'Tanah Gambut / Organik (1.6× Kapur)')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Tanah Gambut / Organik (1.6× Kapur)</button>
-          </div>
-        </div>
-      </section>
+      <!-- Catatan Tersimpan -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <p class="text-xs font-bold text-slate-800">Catatan Tersimpan di HP</p>
+        <ul id="historyList" class="space-y-1.5 text-xs text-slate-600"></ul>
+      </div>
     </main>
   </div>
 
   <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
-    <button onclick="switchTab('ukur')" id="nav-ukur" class="flex flex-col items-center gap-1 text-emerald-600 font-bold text-[11px]">
-      <i data-lucide="gauge" class="w-5 h-5"></i>
-      <span>Ukur</span>
+    <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
+      <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
-    <button onclick="switchTab('daun')" id="nav-daun" class="flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]">
-      <i data-lucide="scan-search" class="w-5 h-5"></i>
-      <span>Periksa Daun</span>
+    <button onclick="switchScreen('analisis')" id="nav-analisis" class="flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="bar-chart-2" class="w-5 h-5"></i><span>Analisis</span>
     </button>
-    <button onclick="switchTab('catatan')" id="nav-catatan" class="flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]">
-      <i data-lucide="book-open" class="w-5 h-5"></i>
-      <span>Catatan</span>
+    <button onclick="switchScreen('rekomendasi')" id="nav-rekomendasi" class="flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="award" class="w-5 h-5"></i><span>Rekomendasi</span>
+    </button>
+    <button onclick="switchScreen('riwayat')" id="nav-riwayat" class="flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="calendar-days" class="w-5 h-5"></i><span>Riwayat</span>
     </button>
   </nav>
 
   <script>
     lucide.createIcons();
 
-    window.toggleCustomDropdown = function(menuId) {
-      ["cropMenu", "phaseMenu", "unitMenu", "soilMenu"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("hidden", id !== menuId ? true : !el.classList.contains("hidden"));
-      });
-    };
-
-    window.selectCustomSoil = function(val, label) {
-      document.getElementById("soilTypeSelect").value = val;
-      document.getElementById("soilDropdownLabel").textContent = label;
-      document.getElementById("soilMenu").classList.add("hidden");
-      if (currentPh !== null) evaluateCrop(currentPh);
-    };
-
-    window.selectCustomPhase = function(val, label) {
-      document.getElementById("phaseSelect").value = val;
-      document.getElementById("phaseDropdownLabel").textContent = label;
-      document.getElementById("phaseMenu").classList.add("hidden");
-      if (currentPh !== null) evaluateCrop(currentPh);
-    };
-
-    window.selectCustomCrop = function(val, label) {
-      document.getElementById("cropSelect").value = val;
-      document.getElementById("cropDropdownLabel").textContent = label;
-      document.getElementById("cropMenu").classList.add("hidden");
-      updatePhaseLabelsForCrop(val);
-      if (currentPh !== null) evaluateCrop(currentPh);
-    };
-
-    window.selectCustomUnit = function(val, label) {
-      document.getElementById("unitSelect").value = val;
-      document.getElementById("unitDropdownLabel").textContent = label;
-      document.getElementById("unitMenu").classList.add("hidden");
-      if (currentPh !== null) evaluateCrop(currentPh);
-    };
-
-    window.switchTab = function(tab) {
-      ["ukur", "daun", "catatan"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        const nav = document.getElementById("nav-" + t);
-        nav.className = t === tab
-          ? "flex flex-col items-center gap-1 text-emerald-600 font-bold text-[11px]"
-          : "flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px]";
-      });
-    };
-
     const FIREBASE_DB_URL = "https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const STORAGE_KEY = "soil_ph_logbook_v2";
+    const STORAGE_KEY = "soil_ph_logbook_v3";
 
-    const CROPS = {
-      padi:     { cat: "pangan", name: "Padi Sawah",     min: 5.5, max: 6.5, veg: "0–40 HST",  gen: "> 40 HST" },
-      jagung:   { cat: "pangan", name: "Jagung",         min: 5.8, max: 7.0, veg: "0–45 HST",  gen: "> 45 HST" },
-      kedelai:  { cat: "pangan", name: "Kedelai",        min: 6.0, max: 6.8, veg: "0–30 HST",  gen: "> 30 HST" },
-      singkong: { cat: "pangan", name: "Singkong",       min: 5.5, max: 6.5, veg: "0–90 HST",  gen: "> 90 HST" },
-      cabai:    { cat: "horti",  name: "Cabai",          min: 6.0, max: 6.8, veg: "0–35 HST",  gen: "> 35 HST" },
-      tomat:    { cat: "horti",  name: "Tomat",          min: 6.0, max: 6.8, veg: "0–30 HST",  gen: "> 30 HST" },
-      bawang:   { cat: "horti",  name: "Bawang Merah",   min: 5.6, max: 6.5, veg: "0–25 HST",  gen: "> 25 HST" },
-      terong:   { cat: "horti",  name: "Terong",         min: 5.8, max: 6.8, veg: "0–35 HST",  gen: "> 35 HST" },
-      kangkung: { cat: "sayur",  name: "Kangkung/Bayam", min: 6.0, max: 7.0, veg: "0–15 HST",  gen: "> 15 HST (Siap Panen)" },
-      sawi:     { cat: "sayur",  name: "Sawi / Pakcoy",  min: 6.0, max: 7.0, veg: "0–20 HST",  gen: "> 20 HST (Siap Panen)" },
-      kubis:    { cat: "sayur",  name: "Kubis / Kol",    min: 6.0, max: 6.8, veg: "0–40 HST",  gen: "> 40 HST" },
-      melon:    { cat: "kebun",  name: "Semangka/Melon", min: 6.0, max: 6.8, veg: "0–25 HST",  gen: "> 25 HST" },
-      kopi:     { cat: "kebun",  name: "Kopi",           min: 5.5, max: 6.5, veg: "0–2 Tahun", gen: "> 2 Tahun (Produktif)" },
-      sawit:    { cat: "kebun",  name: "Kelapa Sawit",   min: 4.5, max: 6.0, veg: "0–3 Tahun", gen: "> 3 Tahun (Produktif)" }
-    };
-
-    window.filterCropCategory = function(cat, ev) {
-      if (ev) ev.stopPropagation();
-      document.querySelectorAll(".crop-cat-btn").forEach(btn => {
-        const active = btn.dataset.cat === cat;
-        btn.className = active
-          ? "crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0"
-          : "crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0";
-      });
-      const list = document.getElementById("cropOptionsList");
-      if (!list) return;
-      list.innerHTML = Object.entries(CROPS)
-        .filter(([, c]) => c.cat === cat)
-        .map(([key, c]) => {
-          const label = `${c.name} (Ideal pH ${c.min} – ${c.max})`;
-          return `<button type="button" onclick="selectCustomCrop('${key}', '${label}')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">${label}</button>`;
-        }).join("");
-    };
-
-    function updatePhaseLabelsForCrop(cropKey) {
-      const c = CROPS[cropKey];
-      if (!c) return;
-      const vegText = `Pertumbuhan Awal / Vegetatif (${c.veg})`;
-      const genText = `Berbunga / Berbuah (${c.gen})`;
-      document.getElementById("phaseOptVeg").textContent = vegText;
-      document.getElementById("phaseOptGen").textContent = genText;
-      const curPhase = document.getElementById("phaseSelect").value;
-      if (curPhase === "vegetatif") document.getElementById("phaseDropdownLabel").textContent = vegText;
-      if (curPhase === "generatif") document.getElementById("phaseDropdownLabel").textContent = genText;
-    }
+    const CROPS = [
+      { name: "Padi Sawah", min: 5.5, max: 6.5 },
+      { name: "Cabai Merah", min: 6.0, max: 6.8 },
+      { name: "Jagung", min: 5.8, max: 7.0 },
+      { name: "Tomat", min: 6.0, max: 6.8 },
+      { name: "Sayuran Daun", min: 6.0, max: 7.0 }
+    ];
 
     let demoMode = false;
-    let currentPh = null;
-    let currentStatus = "-";
-    let currentMoist = 60;
-    let currentNpk = "N:Cukup P:Cukup K:Cukup";
-    let lastRecMessage = "Belum ada data dari alat ukur.";
+    let currentData = { ph: 6.5, status: "Netral", suhu: 27.4, kelembapan: 68, ec: 120, n: "Cukup", p: "Sedang", k: "Tinggi", petak: "Petak Utara" };
     let lastPayloadJson = "";
     let lastDataTime = 0;
+    let lahanList = ["Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"];
 
-    const connDot = document.getElementById("connDot");
-    const connText = document.getElementById("connText");
-
-    const phEl = document.getElementById("phValue");
-    const badgeEl = document.getElementById("statusBadge");
-    const healthScoreBadge = document.getElementById("healthScoreBadge");
-    const moistureEl = document.getElementById("moistureVal");
-    const npkEl = document.getElementById("npkVal");
-    const updateEl = document.getElementById("lastUpdate");
-    const historyEl = document.getElementById("historyList");
-    const demoBtn = document.getElementById("demoBtn");
-    const cropSelect = document.getElementById("cropSelect");
-    const plotInput = document.getElementById("plotInput");
-    const areaInput = document.getElementById("areaInput");
-    const unitSelect = document.getElementById("unitSelect");
-    const warningBanner = document.getElementById("warningBanner");
-    const warningText = document.getElementById("warningText");
-    const recCard = document.getElementById("recCard");
-    const stepPlan = document.getElementById("stepPlan");
-    const dolomiteBox = document.getElementById("dolomiteBox");
-    const dolomiteText = document.getElementById("dolomiteText");
-    const symptomResult = document.getElementById("symptomResult");
-    const speakBtn = document.getElementById("speakBtn");
-    const saveLogBtn = document.getElementById("saveLogBtn");
-    const clearLogBtn = document.getElementById("clearLogBtn");
-
-    function getAreaM2() {
-      const val = Math.max(1, Number(areaInput.value) || 100);
-      return unitSelect.value === "tumbak" ? val * 14 : val;
-    }
-
-    function computeHealthScore(ph, moist, npkStr, crop) {
-      let score = 100;
-      if (ph < crop.min) score -= Math.min(45, (crop.min - ph) * 25);
-      else if (ph > crop.max) score -= Math.min(45, (ph - crop.max) * 25);
-      if (moist < 40) score -= 20;
-      else if (moist > 85) score -= 15;
-      if (npkStr.includes("Kurang")) score -= 20;
-      return Math.max(10, Math.round(score));
-    }
-
-    function evaluateCrop(ph) {
-      const crop = CROPS[cropSelect.value];
-      const val = Number(ph);
-      const score = computeHealthScore(val, currentMoist, currentNpk, crop);
-
-      healthScoreBadge.textContent = `Kesehatan: ${score}/100`;
-      healthScoreBadge.className = "px-3 py-1 rounded-full text-xs font-semibold " +
-        (score >= 80 ? "bg-emerald-100 text-emerald-800" :
-         score >= 55 ? "bg-amber-100 text-amber-800" :
-                       "bg-rose-100 text-rose-800");
-
-      if (val < crop.min - 0.5 || val > crop.max + 0.5) {
-        warningBanner.classList.remove("hidden");
-        warningText.textContent = val < crop.min - 0.5
-          ? `Tanah terlalu asam (${val.toFixed(1)}) untuk ${crop.name}. Akar tanaman akan kesulitan menyerap pupuk.`
-          : `Tanah terlalu basa (${val.toFixed(1)}) untuk ${crop.name}. Tanaman berisiko tumbuh lambat dan daun menguning.`;
-      } else {
-        warningBanner.classList.add("hidden");
-      }
-
-      const steps = [];
-      if (val < crop.min) {
-        const soilFactors = { pasir: 0.7, lempung: 1.0, liat: 1.3, gambut: 1.6 };
-        const soilFactor = soilFactors[document.getElementById("soilTypeSelect").value] || 1.0;
-        const areaM2 = getAreaM2();
-        const kgDolomite = (Math.max(0.1, crop.min - val) * 0.2 * soilFactor * areaM2).toFixed(1);
-        steps.push(`<b>Langkah 1 (Hari Ini):</b> Taburkan sekitar <b>${kgDolomite} kg kapur dolomit</b> secara merata di lahan ${areaM2} m², lalu aduk dan siram.`);
-        steps.push(`<b>Langkah 2 (7–14 Hari Lagi):</b> Setelah tanah kembali normal (${crop.min}–${crop.max}), silakan lanjutkan pemupukan.`);
-        dolomiteBox.classList.remove("hidden");
-        dolomiteText.textContent = `Untuk luas ${areaM2} m², siapkan sekitar ${kgDolomite} kg kapur dolomit. Beri jeda 7–14 hari sebelum memupuk.`;
-        lastRecMessage = `Tanah agak asam untuk ${crop.name}. Sebaiknya taburkan ${kgDolomite} kilogram kapur dolomit, lalu tunggu 7 sampai 14 hari sebelum memberi pupuk.`;
-      } else if (val > crop.max) {
-        steps.push(`<b>Langkah 1 (Hari Ini):</b> Tambahkan pupuk kompos atau pupuk kandang yang sudah matang agar tanah lebih seimbang.`);
-        steps.push(`<b>Langkah 2 (7 Hari Lagi):</b> Ukur ulang tanah sebelum menabur pupuk kimia.`);
-        dolomiteBox.classList.add("hidden");
-        lastRecMessage = `Tanah agak basa untuk ${crop.name}. Tambahkan pupuk kompos atau pupuk kandang matang.`;
-      } else {
-        steps.push(`<b>Kabar Baik:</b> Tanah Anda sudah sangat cocok untuk <b>${crop.name}</b>. Lanjutkan perawatan dan penyiraman seperti biasa.`);
-        dolomiteBox.classList.add("hidden");
-        lastRecMessage = `Kabar baik, kondisi tanah sudah sangat cocok untuk ${crop.name}.`;
-      }
-
-      if (currentMoist < 40) {
-        steps.push(`<b>Pengairan:</b> Tanah terlihat kering (${currentMoist}%). Sebaiknya segera disiram.`);
-      } else if (currentMoist > 85) {
-        steps.push(`<b>Pengairan:</b> Tanah terlalu basah (${currentMoist}%). Pastikan saluran air lancar agar akar tidak membusuk.`);
-      }
-
-      const phase = document.getElementById("phaseSelect").value;
-      if (phase === "pratanam") {
-        steps.push(`<b>Fase Pra-Tanam:</b> Waktu terbaik menabur kapur dolomit & pupuk kandang/kompos dasar sebelum bibit ditanam.`);
-      } else if (phase === "vegetatif") {
-        steps.push(`<b>Fase Vegetatif (0–30 HST):</b> Fokuskan pupuk tinggi <b>Nitrogen (N / Urea)</b> untuk memperkuat akar, batang, dan daun.`);
-      } else {
-        steps.push(`<b>Fase Berbunga & Berbuah (> 30 HST):</b> Kurangi Nitrogen, utamakan pupuk tinggi <b>Fosfor (P) & Kalium (K)</b> agar bunga tidak rontok dan buah/bulir berisi.`);
-      }
-
-      if (currentNpk.includes("Kurang")) {
-        steps.push(`<b>Pemupukan:</b> Unsur hara masih kurang. Siapkan pupuk susulan sesuai takaran.`);
-      }
-
-      stepPlan.innerHTML = steps.map(s => `<p class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">${s}</p>`).join("");
-    }
-
-    window.diagnoseSymptom = function(sym) {
-      symptomResult.classList.remove("hidden");
-      if (sym === "kuning") {
-        symptomResult.textContent = (currentPh !== null && currentPh < 5.8)
-          ? "Saran: Daun menguning sering terjadi karena tanah terlalu asam sehingga pupuk tidak terserap. Taburkan kapur dolomit terlebih dahulu sebelum menambah pupuk Urea."
-          : "Saran: Daun menguning biasanya menandakan tanaman kurang pupuk Nitrogen atau tanah terlalu tergenang. Periksa saluran air dan berikan pupuk secukupnya.";
-      } else if (sym === "kerdil") {
-        symptomResult.textContent = "Saran: Tanaman tumbuh lambat biasanya karena pH tanah belum pas atau kurang pupuk akar. Pastikan pH sudah ideal lalu tambahkan kompos.";
-      } else {
-        symptomResult.textContent = currentMoist > 80
-          ? "Saran: Tanaman layu padahal tanah sangat basah menandakan akar tergenang. Segera kurangi air di petak Anda."
-          : "Saran: Tanaman layu karena kekurangan air. Lakukan penyiraman secukupnya pada pagi atau sore hari.";
-      }
-    };
-
-    function renderLogbook() {
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (logs.length === 0) {
-        historyEl.innerHTML = `<li class="text-xs text-slate-400">Belum ada catatan tersimpan.</li>`;
-        return;
-      }
-      historyEl.innerHTML = logs.map(item => `
-        <li class="flex justify-between items-center bg-stone-50 px-3 py-2.5 rounded-xl border border-stone-200">
-          <div>
-            <p class="font-semibold text-slate-800">${item.plot} — pH ${item.ph} (${item.status})</p>
-            <p class="text-[11px] text-slate-500">${item.crop} • ${item.time}</p>
-          </div>
-        </li>
-      `).join("");
-    }
-
-    function saveCurrentToLogbook() {
-      if (currentPh === null) return;
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      const now = new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-      logs.unshift({
-        plot: plotInput.value.trim() || "Petak Utama",
-        crop: CROPS[cropSelect.value].name,
-        ph: currentPh.toFixed(1),
-        status: currentStatus,
-        time: now
+    window.switchScreen = function(name) {
+      ["beranda", "analisis", "rekomendasi", "riwayat"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+        const nav = document.getElementById("nav-" + s);
+        nav.className = s === name
+          ? "flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]"
+          : "flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]";
       });
-      if (logs.length > 15) logs.pop();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      filterCropCategory("pangan");
-    updatePhaseLabelsForCrop("padi");
-    renderLogbook();
-    }
-
-    function updateUI(ph, status, moisture = null, npk = null, extra = {}) {
-      currentPh = Number(ph);
-      currentStatus = status;
-      if (moisture !== null) currentMoist = Number(moisture);
-      if (npk !== null) currentNpk = npk;
-
-      phEl.textContent = currentPh.toFixed(2);
-      badgeEl.textContent = status;
-
-      badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold transition-colors duration-300 ";
-      if (status === "Asam") badgeEl.className += "bg-rose-100 text-rose-800 border border-rose-200";
-      else if (status === "Netral") badgeEl.className += "bg-emerald-100 text-emerald-800 border border-emerald-200";
-      else badgeEl.className += "bg-sky-100 text-sky-800 border border-sky-200";
-
-      const tempEl = document.getElementById("tempVal");
-      const ecEl = document.getElementById("ecVal");
-      const nEl = document.getElementById("nVal");
-      const pEl = document.getElementById("pVal");
-      const kEl = document.getElementById("kVal");
-      const salEl = document.getElementById("salVal");
-
-      if (tempEl) tempEl.innerHTML = `${extra.suhu ?? "27.5"} <span class="text-xs font-semibold text-slate-400">°C</span>`;
-      moistureEl.innerHTML = `${currentMoist} <span class="text-xs font-semibold text-slate-400">%</span>`;
-      if (ecEl) ecEl.innerHTML = `${extra.ec ?? 85} <span class="text-xs font-semibold text-slate-400">µS/cm</span>`;
-      if (nEl) nEl.textContent = extra.n ?? (extra.n_mg ? `${extra.n_mg} mg/kg` : "Cukup");
-      if (pEl) pEl.textContent = extra.p ?? (extra.p_mg ? `${extra.p_mg} mg/kg` : "Cukup");
-      if (kEl) kEl.textContent = extra.k ?? (extra.k_mg ? `${extra.k_mg} mg/kg` : "Cukup");
-      if (salEl) salEl.innerHTML = `${extra.sal ?? 50} <span class="text-xs font-semibold text-slate-400">mg/L</span>`;
-
-      evaluateCrop(currentPh);
-      updateEl.textContent = new Date().toLocaleTimeString("id-ID");
-    }
-
-    window.exportCSV = function() {
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (logs.length === 0) return alert("Belum ada catatan tersimpan.");
-      const csv = "Petak,Tanaman,pH,Status,Waktu\n" + logs.map(l => `"${l.plot}","${l.crop}",${l.ph},"${l.status}","${l.time}"`).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "catatan_sahabat_tani.csv";
-      a.click();
     };
-
-    speakBtn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) return alert("Browser ini belum mendukung fitur suara.");
-      window.speechSynthesis.cancel();
-      const text = currentPh !== null
-        ? `Nilai pH tanah saat ini ${currentPh.toFixed(1)}, kondisinya ${currentStatus}. ${lastRecMessage}`
-        : "Belum ada data dari alat ukur.";
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "id-ID";
-      const idVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("id"));
-      if (idVoice) utter.voice = idVoice;
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
-    });
-
-    saveLogBtn.addEventListener("click", saveCurrentToLogbook);
-    clearLogBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      filterCropCategory("pangan");
-    updatePhaseLabelsForCrop("padi");
-    renderLogbook();
-    });
-
-    [cropSelect, areaInput, unitSelect].forEach(el => {
-      el.addEventListener("change", () => {
-        if (currentPh !== null) evaluateCrop(currentPh);
-      });
-    });
 
     function setConnState(online) {
+      const dot = document.getElementById("connDot");
+      const txt = document.getElementById("connText");
       if (online) {
-        connDot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-        connText.textContent = demoMode ? "Mode Contoh Aktif" : "Terhubung ke Alat";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
+        txt.textContent = demoMode ? "Mode Contoh Aktif" : "Sensor Tanah Terhubung";
       } else {
-        connDot.className = "w-2 h-2 rounded-full bg-rose-500";
-        connText.textContent = "Alat Tidak Terhubung";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        txt.textContent = "Alat Tidak Terhubung";
       }
+    }
+
+    function updateUI(d) {
+      currentData = { ...currentData, ...d };
+      const ph = Number(currentData.ph);
+      const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 65);
+      const suhu = Number(currentData.suhu ?? 27.4);
+
+      document.getElementById("activePlotSub").textContent = currentData.petak || "Petak Utara";
+      document.getElementById("phValue").textContent = ph.toFixed(1);
+      document.getElementById("statusBadge").textContent = currentData.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa");
+      document.getElementById("moistureVal").textContent = `${moist}%`;
+      document.getElementById("moistBadge").textContent = moist < 40 ? "Kering" : moist > 80 ? "Basah" : "Cukup Basah";
+      document.getElementById("tempVal").textContent = `${suhu.toFixed(1)} °C`;
+      document.getElementById("ecVal").innerHTML = `${currentData.ec ?? 120} <span class="text-xs font-semibold">µS</span>`;
+      document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("id-ID");
+
+      // NPK bars
+      const mapPct = v => v === "Tinggi" ? 82 : v === "Kurang" ? 28 : 60;
+      const nStr = currentData.n || "Cukup", pStr = currentData.p || "Sedang", kStr = currentData.k || "Tinggi";
+      document.getElementById("nLabel").textContent = nStr;
+      document.getElementById("pLabel").textContent = pStr;
+      document.getElementById("kLabel").textContent = kStr;
+      document.getElementById("nBar").style.width = mapPct(nStr) + "%";
+      document.getElementById("pBar").style.width = mapPct(pStr) + "%";
+      document.getElementById("kBar").style.width = mapPct(kStr) + "%";
+
+      // Health score
+      let score = 95 - Math.abs(ph - 6.5) * 15;
+      if (moist < 40 || moist > 85) score -= 12;
+      if (nStr === "Kurang") score -= 15;
+      score = Math.max(15, Math.min(98, Math.round(score)));
+      document.getElementById("healthScoreVal").textContent = score;
+      document.getElementById("healthLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 55 ? "Cukup Baik" : "Perlu Perawatan";
+      document.getElementById("healthDesc").textContent = score >= 80 ? "Kondisi tanah sangat ideal untuk ditanami" : "Periksa saran pemupukan & kapur dolomit";
+
+      // Crop recommendations
+      const matches = CROPS.map(c => {
+        const diff = ph < c.min ? c.min - ph : ph > c.max ? ph - c.max : 0;
+        const pct = Math.max(40, Math.round(98 - diff * 22));
+        return { ...c, pct };
+      }).sort((a, b) => b.pct - a.pct).slice(0, 3);
+
+      document.getElementById("cropMatchList").innerHTML = matches.map((c, idx) => `
+        <div class="bg-white border ${idx === 0 ? "border-emerald-500" : "border-stone-200"} rounded-2xl p-2.5 text-center shadow-sm">
+          <p class="text-xs font-bold text-slate-800">${c.name}</p>
+          <p class="text-[11px] font-bold text-emerald-700 mt-1">${c.pct}% Cocok</p>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+            ${idx === 0 ? "Prioritas" : "Alternatif"}
+          </span>
+        </div>
+      `).join("");
+
+      // Action plan
+      const steps = [];
+      if (ph < 6.0) steps.push(`<div class="bg-rose-50 p-2.5 rounded-xl border border-rose-200"><b>Kapur Dolomit:</b> Tanah asam (${ph.toFixed(1)}). Taburkan kapur dolomit & diamkan 7–14 hari sebelum memupuk.</div>`);
+      else if (ph > 7.2) steps.push(`<div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200"><b>Kompos Organik:</b> Tanah basa (${ph.toFixed(1)}). Tambahkan kompos matang untuk menetralkan tanah.</div>`);
+      else steps.push(`<div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"><b>pH Ideal (${ph.toFixed(1)}):</b> Lanjutkan pemupukan Urea / NPK Phonska sesuai jadwal tanam.</div>`);
+      steps.push(`<div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><b>Tips Perawatan:</b> Tambahkan kompos organik 1 ton/Ha untuk menjaga mikroba baik.</div>`);
+      document.getElementById("stepPlan").innerHTML = steps.join("");
     }
 
     async function fetchFirebase() {
@@ -756,141 +372,108 @@
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
         const data = await res.json();
         if (data && data.ph !== undefined) {
-          const jsonStr = JSON.stringify(data);
-          if (jsonStr !== lastPayloadJson) {
-            lastPayloadJson = jsonStr;
+          const j = JSON.stringify(data);
+          if (j !== lastPayloadJson) {
+            lastPayloadJson = j;
             lastDataTime = Date.now();
             setConnState(true);
-            updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null, data);
+            updateUI(data);
           } else if (Date.now() - lastDataTime > 10000) {
             setConnState(false);
           }
-        } else {
-          setConnState(false);
-        }
-      } catch (err) {
-        setConnState(false);
-      }
+        } else setConnState(false);
+      } catch (e) { setConnState(false); }
     }
 
-    function runDemoSample() {
-      const samplePh = (Math.random() * 6 + 4).toFixed(1);
-      const st = samplePh < 6.5 ? "Asam" : (samplePh <= 7.5 ? "Netral" : "Basa");
-      const moist = Math.floor(Math.random() * 45 + 35);
-      const levels = ["Kurang", "Cukup", "Tinggi"];
-      const npk = `N:${levels[Math.floor(Math.random()*3)]} P:${levels[Math.floor(Math.random()*3)]} K:${levels[Math.floor(Math.random()*3)]}`;
-      updateUI(samplePh, st, moist, npk);
-    }
-
-    demoBtn.addEventListener("click", () => {
+    document.getElementById("demoBtn").addEventListener("click", () => {
       demoMode = !demoMode;
-      demoBtn.textContent = demoMode ? "Mode Contoh: Aktif" : "Mode Contoh: Mati";
-      if (demoMode) runDemoSample();
+      document.getElementById("demoBtn").textContent = demoMode ? "Demo: Aktif" : "Demo: Mati";
+      setConnState(demoMode);
+      if (demoMode) updateUI({ ph: (Math.random() * 4 + 4.5).toFixed(1), kelembapan: Math.floor(Math.random() * 40 + 40), suhu: 27.4 });
     });
 
-    setInterval(() => {
-      if (demoMode) runDemoSample();
-      else fetchFirebase();
-    }, 1000);
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`Nilai pH tanah saat ini ${Number(currentData.ph).toFixed(1)}, kelembapan ${currentData.kelembapan} persen.`);
+      u.lang = "id-ID";
+      const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith("id"));
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    });
 
-    window.fetchFirebaseHistory = async function() {
-      const box = document.getElementById("plotSummaryList");
-      if (!box) return;
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/history.json`);
-        const data = await res.json();
-        if (!data) {
-          box.innerHTML = `<p class="text-slate-400">Belum ada data tersimpan dari alat.</p>`;
-          return;
-        }
-        const groups = {};
-        Object.values(data).forEach(item => {
-          const p = item.petak || "Petak Utama";
-          if (!groups[p]) groups[p] = { sumPh: 0, count: 0, lastStatus: item.status };
-          groups[p].sumPh += Number(item.ph);
-          groups[p].count += 1;
-          groups[p].lastStatus = item.status;
-        });
-        box.innerHTML = Object.entries(groups).map(([name, g]) => {
-          const avg = (g.sumPh / g.count).toFixed(1);
-          return `
-            <div class="flex justify-between items-center bg-stone-50 px-3 py-2.5 rounded-xl border border-stone-200">
-              <div>
-                <p class="font-bold text-slate-800">${name}</p>
-                <p class="text-[11px] text-slate-500">${g.count}x pengukuran • Status terakhir: ${g.lastStatus}</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${avg}</span>
-            </div>
-          `;
-        }).join("");
-      } catch (e) {
-        console.error(e);
-      }
-    };
+    document.getElementById("saveLogBtn").addEventListener("click", () => {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      logs.unshift({ plot: currentData.petak || "Petak Utara", ph: Number(currentData.ph).toFixed(1), time: new Date().toLocaleTimeString("id-ID") });
+      if (logs.length > 15) logs.pop();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      renderLogbook();
+      alert("Berhasil disimpan ke Riwayat!");
+    });
 
-    let lahanList = ["Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"];
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderLogbook();
+    });
+
+    function renderLogbook() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      document.getElementById("historyList").innerHTML = logs.length
+        ? logs.map(l => `<li class="flex justify-between bg-stone-50 px-3 py-2 rounded-xl border border-stone-200"><span class="font-bold">${l.plot} — pH ${l.ph}</span><span class="text-slate-400">${l.time}</span></li>`).join("")
+        : `<li class="text-slate-400">Belum ada catatan tersimpan.</li>`;
+    }
 
     function renderPlotConfig() {
-      const box = document.getElementById("plotConfigList");
-      if (!box) return;
-      box.innerHTML = lahanList.map((name, idx) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-100 border border-stone-200 text-xs font-semibold text-slate-700">
-          <span>${name}</span>
-          ${lahanList.length > 1 ? `<button onclick="removePlotFromConfig(${idx})" class="text-rose-500 hover:text-rose-700 font-bold">×</button>` : ""}
+      document.getElementById("plotConfigList").innerHTML = lahanList.map((name, idx) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 border border-stone-200 text-[11px] font-semibold">
+          ${name} ${lahanList.length > 1 ? `<button onclick="removePlot(${idx})" class="text-rose-500 font-bold">×</button>` : ""}
         </span>
       `).join("");
     }
 
-    async function syncLahanToFirebase() {
-      const st = document.getElementById("syncPlotStatus");
-      try {
-        await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(lahanList)
-        });
-        if (st) st.textContent = "Tersinkron ke Firebase! Alat akan otomatis mengunduh daftar petak ini.";
-      } catch (e) {
-        if (st) st.textContent = "Gagal sinkron ke Firebase.";
-      }
-    }
-
-    window.addPlotToConfig = function() {
+    window.addPlotToConfig = async function() {
       const inp = document.getElementById("newPlotName");
       const val = inp.value.trim();
       if (!val || lahanList.includes(val)) return;
       lahanList.push(val);
       inp.value = "";
       renderPlotConfig();
-      syncLahanToFirebase();
+      await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
     };
 
-    window.removePlotFromConfig = function(idx) {
-      if (lahanList.length <= 1) return;
+    window.removePlot = async function(idx) {
       lahanList.splice(idx, 1);
       renderPlotConfig();
-      syncLahanToFirebase();
+      await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
     };
 
-    async function loadLahanFromFirebase() {
+    window.fetchFirebaseHistory = async function() {
+      const box = document.getElementById("plotSummaryList");
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`);
+        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/history.json`);
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          lahanList = data;
-        } else {
-          await syncLahanToFirebase();
-        }
+        if (!data) { box.innerHTML = `<p class="text-slate-400">Belum ada data dari alat.</p>`; return; }
+        const groups = {};
+        Object.values(data).forEach(item => {
+          const p = item.petak || "Petak Utama";
+          if (!groups[p]) groups[p] = { sum: 0, count: 0 };
+          groups[p].sum += Number(item.ph);
+          groups[p].count += 1;
+        });
+        box.innerHTML = Object.entries(groups).map(([n, g]) => `
+          <div class="flex justify-between items-center bg-stone-50 px-3 py-2 rounded-xl border border-stone-200">
+            <span class="font-bold text-slate-800">${n} (${g.count}x)</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${(g.sum/g.count).toFixed(1)}</span>
+          </div>
+        `).join("");
       } catch (e) {}
-      renderPlotConfig();
-    }
+    };
 
-    filterCropCategory("pangan");
-    updatePhaseLabelsForCrop("padi");
+    setInterval(() => { if (!demoMode) fetchFirebase(); }, 1500);
     renderLogbook();
+    renderPlotConfig();
     fetchFirebase();
     fetchFirebaseHistory();
-    loadLahanFromFirebase();
   </script>
 </body>
 </html>
