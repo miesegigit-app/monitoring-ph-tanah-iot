@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="440" viewBox="0 0 260 440">
+  <!-- Green Side Bumpers -->
+  <rect x="8" y="10" width="244" height="395" rx="34" fill="#43824C" stroke="#2B5731" stroke-width="3"/>
+  <!-- Center Dark Grey Body -->
+  <rect x="26" y="10" width="208" height="395" rx="24" fill="#3D464F" stroke="#23292F" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="130" y="34" text-anchor="middle" fill="#CFD8E2" font-family="Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="1">SAHABAT TANI</text>
+  <text x="130" y="50" text-anchor="middle" fill="#94A3B8" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1.5">SOIL TESTER</text>
+
+  <!-- OLED Bezel -->
+  <rect x="48" y="62" width="164" height="96" rx="8" fill="#23292F" stroke="#181C20" stroke-width="2"/>
+
+  <!-- LED Labels -->
+  <text x="150" y="176" text-anchor="middle" fill="#FCA5A5" font-family="Arial, sans-serif" font-size="8" font-weight="bold">ASAM</text>
+  <text x="182" y="176" text-anchor="middle" fill="#86EFAC" font-family="Arial, sans-serif" font-size="8" font-weight="bold">IDEAL</text>
+  <text x="214" y="176" text-anchor="middle" fill="#93C5FD" font-family="Arial, sans-serif" font-size="8" font-weight="bold">BASA</text>
+
+  <!-- Buzzer Grille Dots -->
+  <g fill="#181C20">
+    <circle cx="182" cy="222" r="2.2"/>
+    <circle cx="172" cy="222" r="2.2"/>
+    <circle cx="192" cy="222" r="2.2"/>
+    <circle cx="177" cy="213" r="2.2"/>
+    <circle cx="187" cy="213" r="2.2"/>
+    <circle cx="177" cy="231" r="2.2"/>
+    <circle cx="187" cy="231" r="2.2"/>
+  </g>
+
+  <!-- 4 Button Labels -->
+  <text x="92" y="198" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="9" font-weight="bold">POWER</text>
+  <text x="92" y="253" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="9" font-weight="bold">UKUR / MEASURE</text>
+  <text x="92" y="308" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="9" font-weight="bold">KAL / CALIBRATE</text>
+  <text x="92" y="363" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="9" font-weight="bold">PETAK / PLOT</text>
+
+  <!-- Bottom PG7 Cable Gland -->
+  <rect x="112" y="405" width="36" height="16" rx="3" fill="#181C20" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="118" y="421" width="24" height="12" rx="2" fill="#23292F"/>
+  <line x1="130" y1="433" x2="130" y2="440" stroke="#0F172A" stroke-width="5"/>
+</svg>

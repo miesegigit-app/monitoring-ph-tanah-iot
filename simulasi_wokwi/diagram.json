@@ -3,104 +3,105 @@
   "author": "Antigravity",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-casing", "id": "casing_bg", "top": -220, "left": -280, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -80, "left": 80, "attrs": {} },
     {
       "type": "board-ssd1306",
       "id": "oled",
-      "top": -220,
-      "left": -20,
+      "top": -155,
+      "left": -215,
       "attrs": { "i2cAddress": "0x3c" }
     },
     {
       "type": "wokwi-buzzer",
       "id": "bz1",
       "top": -10,
-      "left": -120,
+      "left": -130,
       "attrs": { "volume": "0.5" }
     },
     {
       "type": "wokwi-ds18b20",
       "id": "temp1",
-      "top": -10,
-      "left": 280,
+      "top": 270,
+      "left": -270,
       "attrs": {}
     },
     {
       "type": "wokwi-microsd-card",
       "id": "sd1",
-      "top": 90,
-      "left": 270,
+      "top": 120,
+      "left": 80,
       "attrs": {}
     },
     {
       "type": "wokwi-potentiometer",
       "id": "pot_ph",
-      "top": -220,
-      "left": 160,
+      "top": 270,
+      "left": -210,
       "attrs": { "value": "2048", "label": "pH Tanah" }
     },
     {
       "type": "wokwi-potentiometer",
       "id": "pot_moist",
-      "top": -220,
-      "left": 260,
+      "top": 270,
+      "left": -120,
       "attrs": { "value": "2500", "label": "Kelembapan" }
     },
     {
       "type": "wokwi-potentiometer",
       "id": "pot_npk",
-      "top": -220,
-      "left": 360,
+      "top": 270,
+      "left": -30,
       "attrs": { "value": "2048", "label": "NPK" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btn_pwr",
-      "top": -120,
-      "left": -250,
-      "attrs": { "color": "white", "label": "POWER" }
+      "top": -50,
+      "left": -245,
+      "attrs": { "color": "white", "label": "" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btn_ukur",
-      "top": -40,
-      "left": -250,
-      "attrs": { "color": "green", "label": "UKUR" }
+      "top": 5,
+      "left": -245,
+      "attrs": { "color": "green", "label": "" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btn_kal",
-      "top": 40,
-      "left": -250,
-      "attrs": { "color": "blue", "label": "KAL pH7" }
+      "top": 60,
+      "left": -245,
+      "attrs": { "color": "blue", "label": "" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btn_petak",
-      "top": 120,
-      "left": -250,
-      "attrs": { "color": "yellow", "label": "PETAK" }
+      "top": 115,
+      "left": -245,
+      "attrs": { "color": "yellow", "label": "" }
     },
     {
       "type": "wokwi-led",
       "id": "led_red",
-      "top": -110,
-      "left": -160,
-      "attrs": { "color": "red", "label": "ASAM" }
+      "top": -55,
+      "left": -145,
+      "attrs": { "color": "red", "label": "" }
     },
     {
       "type": "wokwi-led",
       "id": "led_green",
-      "top": -110,
-      "left": -120,
-      "attrs": { "color": "green", "label": "IDEAL" }
+      "top": -55,
+      "left": -115,
+      "attrs": { "color": "green", "label": "" }
     },
     {
       "type": "wokwi-led",
       "id": "led_blue",
-      "top": -110,
-      "left": -80,
-      "attrs": { "color": "blue", "label": "BASA" }
+      "top": -55,
+      "left": -85,
+      "attrs": { "color": "blue", "label": "" }
     },
     {
       "type": "wokwi-resistor",

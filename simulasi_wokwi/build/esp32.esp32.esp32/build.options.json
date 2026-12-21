@@ -3,7 +3,7 @@
   "compiler.optimization_flags": "-Os",
   "customBuildProperties": "",
   "fqbn": "esp32:esp32:esp32",
-  "hardwareFolders": "C:\\Users\\user\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\4.0.0,C:\\Users\\user\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\4.0.0",
+  "hardwareFolders": "D:\\Arduino15\\packages\\esp32\\hardware\\esp32\\4.0.0,D:\\Arduino15\\packages\\esp32\\hardware\\esp32\\4.0.0",
   "otherLibrariesFolders": "C:\\Users\\user\\Documents\\Arduino\\libraries",
-  "sketchLocation": "C:\\Users\\user\\Desktop\\monitoring_ph_tanah_iot\\simulasi_wokwi"
+  "sketchLocation": "D:\\monitoring_ph_tanah_iot\\simulasi_wokwi"
 }
