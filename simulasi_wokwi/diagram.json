@@ -26,6 +26,13 @@
       "attrs": {}
     },
     {
+      "type": "wokwi-microsd-card",
+      "id": "sd1",
+      "top": 90,
+      "left": 270,
+      "attrs": {}
+    },
+    {
       "type": "wokwi-potentiometer",
       "id": "pot_ph",
       "top": -220,
@@ -131,6 +138,13 @@
     [ "temp1:VCC", "esp:3V3", "red", [ "v0" ] ],
     [ "temp1:GND", "esp:GND.1", "black", [ "v0" ] ],
     [ "temp1:DQ", "esp:15", "orange", [ "v0" ] ],
+
+    [ "sd1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "sd1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sd1:CS", "esp:13", "brown", [ "v0" ] ],
+    [ "sd1:SCK", "esp:14", "white", [ "v0" ] ],
+    [ "sd1:MOSI", "esp:23", "pink", [ "v0" ] ],
+    [ "sd1:MISO", "esp:12", "gray", [ "v0" ] ],
 
     [ "btn_ukur:1.l", "esp:4", "orange", [ "v0" ] ],
     [ "btn_ukur:2.l", "esp:GND.1", "black", [ "v0" ] ],

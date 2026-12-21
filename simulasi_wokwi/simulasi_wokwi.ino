@@ -15,6 +15,8 @@
 #include <Adafruit_SSD1306.h>
 #include <OneWire.h>
 #include <DallasTemperature.h>
+#include <SPI.h>
+#include <SD.h>
 
 // ==============================================================================
 // URL FIREBASE REALTIME DATABASE
@@ -41,6 +43,14 @@ const int PIN_LED_RED   = 25;
 const int PIN_LED_GREEN = 26;
 const int PIN_LED_BLUE  = 27;
 
+// MicroSD SPI Pins (HSPI)
+const int SD_SCK  = 14;
+const int SD_MISO = 12;
+const int SD_MOSI = 23;
+const int SD_CS   = 13;
+SPIClass spiSD(HSPI);
+bool sdReady = false;
+
 OneWire oneWire(PIN_DS18B20);
 DallasTemperature sensors(&oneWire);
 #if USE_BLUETOOTH
@@ -50,9 +60,97 @@ BluetoothSerial SerialBT;
 float calOffset = 0.0;
 unsigned long lastSend = 0;
 
-const char* PETAK_LIST[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
-const int PETAK_COUNT = 5;
+const char* DEFAULT_PETAK[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
+String petakList[10];
+int petakCount = 0;
 int petakIdx = 0;
+
+void loadPetakFromSD() {
+  petakCount = 0;
+  if (sdReady && SD.exists("/lahan.txt")) {
+    File f = SD.open("/lahan.txt", FILE_READ);
+    while (f.available() && petakCount < 10) {
+      String line = f.readStringUntil('\n');
+      line.trim();
+      if (line.length() > 0) petakList[petakCount++] = line;
+    }
+    f.close();
+  }
+  if (petakCount == 0) {
+    for (int i = 0; i < 5; i++) petakList[i] = DEFAULT_PETAK[i];
+    petakCount = 5;
+  }
+}
+
+void syncLahanFromFirebase() {
+  if (WiFi.status() != WL_CONNECTED) return;
+  WiFiClientSecure client;
+  client.setInsecure();
+  HTTPClient http;
+  String url = String(FIREBASE_DB_URL) + "/soil_ph/config/lahan.json";
+  http.begin(client, url);
+  int code = http.GET();
+  if (code == 200) {
+    String body = http.getString();
+    body.trim();
+    if (body != "null" && body.startsWith("[")) {
+      body.replace("[", ""); body.replace("]", ""); body.replace("\"", "");
+      if (sdReady) {
+        SD.remove("/lahan.txt");
+        File f = SD.open("/lahan.txt", FILE_WRITE);
+        int start = 0;
+        while (start < body.length()) {
+          int comma = body.indexOf(',', start);
+          String item = (comma == -1) ? body.substring(start) : body.substring(start, comma);
+          item.trim();
+          if (item.length() > 0 && f) f.println(item);
+          if (comma == -1) break;
+          start = comma + 1;
+        }
+        if (f) f.close();
+        loadPetakFromSD();
+      }
+    }
+  }
+  http.end();
+}
+
+void saveOfflineQueue(const String& payload) {
+  if (!sdReady) return;
+  File f = SD.open("/queue.txt", FILE_APPEND);
+  if (f) {
+    f.println(payload);
+    f.close();
+    Serial.println(F("Disimpan ke MicroSD (/queue.txt)"));
+  }
+}
+
+void flushOfflineQueue() {
+  if (!sdReady || WiFi.status() != WL_CONNECTED || !SD.exists("/queue.txt")) return;
+  File f = SD.open("/queue.txt", FILE_READ);
+  if (!f) return;
+  WiFiClientSecure client;
+  client.setInsecure();
+  HTTPClient http;
+  String histUrl = String(FIREBASE_DB_URL) + "/soil_ph/history.json";
+  bool allOk = true;
+  while (f.available()) {
+    String line = f.readStringUntil('\n');
+    line.trim();
+    if (line.length() > 0) {
+      http.begin(client, histUrl);
+      http.addHeader("Content-Type", "application/json");
+      int code = http.POST(line);
+      http.end();
+      if (code < 200 || code >= 300) { allOk = false; break; }
+    }
+  }
+  f.close();
+  if (allOk) {
+    SD.remove("/queue.txt");
+    Serial.println(F("Antrean MicroSD berhasil dikirim ke Firebase!"));
+  }
+}
 
 void beep(int count, int ms = 80) {
   for (int i = 0; i < count; i++) {
@@ -123,7 +221,7 @@ void measureAndSend(bool withBeep) {
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
   display.setCursor(0, 0);
-  display.printf("[%s]\n", PETAK_LIST[petakIdx]);
+  display.printf("[%s]\n", petakList[petakIdx].c_str());
   display.drawLine(0, 10, 127, 10, SSD1306_WHITE);
   display.setCursor(0, 14);
   display.printf("pH: %.1f (%s)\n", ph, status);
@@ -136,7 +234,7 @@ void measureAndSend(bool withBeep) {
   display.display();
 
   String npkSummary = "N:" + String(nVal) + " P:" + String(pVal) + " K:" + String(kVal);
-  String payload = "{\"petak\":\"" + String(PETAK_LIST[petakIdx]) + "\"" +
+  String payload = "{\"petak\":\"" + petakList[petakIdx] + "\"" +
                    ",\"ph\":" + String(ph, 2) +
                    ",\"suhu\":" + String(suhu, 1) +
                    ",\"kelembapan\":" + String(kelembapan) +
@@ -165,13 +263,17 @@ void measureAndSend(bool withBeep) {
 
     // Jika tombol UKUR ditekan, simpan juga ke riwayat laporan (/soil_ph/history.json)
     if (withBeep) {
+      flushOfflineQueue();
       String histUrl = String(FIREBASE_DB_URL) + "/soil_ph/history.json";
       http.begin(client, histUrl);
       http.addHeader("Content-Type", "application/json");
       int hCode = http.POST(payload);
       Serial.printf("Firebase POST history -> %d\n", hCode);
       http.end();
+      if (hCode < 200 || hCode >= 300) saveOfflineQueue(payload);
     }
+  } else if (withBeep) {
+    saveOfflineQueue(payload);
   }
 }
 
@@ -190,6 +292,11 @@ void setup() {
 
   Wire.begin(21, 22);
   sensors.begin();
+
+  spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  sdReady = SD.begin(SD_CS, spiSD);
+  Serial.println(sdReady ? F("MicroSD: OK") : F("MicroSD: Tidak terdeteksi"));
+  loadPetakFromSD();
 
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     Serial.println(F("SSD1306 gagal"));
@@ -220,6 +327,8 @@ void setup() {
     tries++;
   }
 #endif
+  syncLahanFromFirebase();
+  flushOfflineQueue();
   measureAndSend(false);
 }
 
@@ -227,9 +336,11 @@ void loop() {
   if (digitalRead(PIN_BTN_PETAK) == LOW) {
     delay(50);
     if (digitalRead(PIN_BTN_PETAK) == LOW) {
-      petakIdx = (petakIdx + 1) % PETAK_COUNT;
+      petakIdx = (petakIdx + 1) % petakCount;
       beep(1, 50);
-      measureAndSend(false);
+      syncLahanFromFirebase();
+  flushOfflineQueue();
+  measureAndSend(false);
       lastSend = millis();
       while (digitalRead(PIN_BTN_PETAK) == LOW) delay(20);
     }
@@ -255,7 +366,9 @@ void loop() {
         ESP.restart();
       } else {
         calibratePH7();
-        measureAndSend(false);
+        syncLahanFromFirebase();
+  flushOfflineQueue();
+  measureAndSend(false);
         lastSend = millis();
       }
     }
@@ -271,7 +384,9 @@ void loop() {
   }
 
   if (millis() - lastSend >= 3000) {
-    measureAndSend(false);
+    syncLahanFromFirebase();
+  flushOfflineQueue();
+  measureAndSend(false);
     lastSend = millis();
   }
 }
