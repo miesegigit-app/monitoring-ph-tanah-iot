@@ -1,8 +1,12 @@
-#define USE_BLUETOOTH 0  // 0 = Simulasi Wokwi (Wi-Fi), 1 = ESP32 Asli (Wi-Fi + Bluetooth)
+#define USE_BLUETOOTH    0  // 0 = Simulasi Wokwi (Wi-Fi), 1 = ESP32 Asli (Wi-Fi + Bluetooth)
+#define USE_WIFI_MANAGER 0  // 0 = Simulasi Wokwi (Wokwi-GUEST), 1 = ESP32 Asli (Captive Portal)
 
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
+#if USE_WIFI_MANAGER
+#include <WiFiManager.h>
+#endif
 #if USE_BLUETOOTH
 #include <BluetoothSerial.h>
 #endif
@@ -199,12 +203,23 @@ void setup() {
   display.println(F("Menghubungkan WiFi..."));
   display.display();
 
+#if USE_WIFI_MANAGER
+  WiFiManager wm;
+  display.clearDisplay();
+  display.setCursor(4, 18);
+  display.println(F("WiFi: SahabatTani-Setup"));
+  display.setCursor(4, 34);
+  display.println(F("Atur lewat HP jika baru"));
+  display.display();
+  wm.autoConnect("SahabatTani-Setup");
+#else
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   int tries = 0;
   while (WiFi.status() != WL_CONNECTED && tries < 20) {
     delay(300);
     tries++;
   }
+#endif
   measureAndSend(false);
 }
 
@@ -223,10 +238,26 @@ void loop() {
   if (digitalRead(PIN_BTN_KAL) == LOW) {
     delay(50);
     if (digitalRead(PIN_BTN_KAL) == LOW) {
-      calibratePH7();
-      measureAndSend(false);
-      lastSend = millis();
-      while (digitalRead(PIN_BTN_KAL) == LOW) delay(20);
+      unsigned long t0 = millis();
+      while (digitalRead(PIN_BTN_KAL) == LOW && (millis() - t0 < 5000)) {
+        delay(50);
+      }
+      if (millis() - t0 >= 5000) {
+        display.clearDisplay();
+        display.setCursor(10, 26);
+        display.println(F("Reset WiFi..."));
+        display.display();
+        beep(2, 120);
+#if USE_WIFI_MANAGER
+        WiFiManager wm;
+        wm.resetSettings();
+#endif
+        ESP.restart();
+      } else {
+        calibratePH7();
+        measureAndSend(false);
+        lastSend = millis();
+      }
     }
   }
 
