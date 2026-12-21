@@ -14,8 +14,8 @@
     .animate-fade { animation: fadeSlide 0.25s ease-out; }
   </style>
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 pb-24 antialiased">
-  <div class="w-full max-w-md space-y-4">
+<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-8 pb-24 antialiased">
+  <div class="w-full max-w-md md:max-w-4xl lg:max-w-6xl space-y-4">
 
     <!-- ==================== SCREEN 1: BERANDA ==================== -->
     <main id="screen-beranda" class="space-y-4 animate-fade">
@@ -121,8 +121,8 @@
         <p id="healthDesc" class="text-[11px] text-emerald-100 mt-1.5">Menunggu data sensor dari alat...</p>
       </div>
 
-      <!-- 2x2 Sensor Cards with Matching Visual Gauges & Icons -->
-      <div class="grid grid-cols-2 gap-2.5">
+      <!-- 2x2 Sensor Cards with Matching Visual Gauges & Icons (4-col on Desktop/TV) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-4">
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
           <div>
             <p class="text-[11px] text-slate-500 font-medium">pH Tanah</p>
@@ -333,8 +333,8 @@
     </main>
   </div>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
+  <!-- Bottom Navigation Bar (Centered pill on Desktop/TV) -->
+  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
     <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
       <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
