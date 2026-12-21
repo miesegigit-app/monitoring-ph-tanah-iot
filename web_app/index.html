@@ -7,11 +7,22 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes morphFromRight {
+      from { opacity: 0; transform: translateX(28px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
-    .animate-fade { animation: fadeSlide 0.25s ease-out; }
+    @keyframes morphFromLeft {
+      from { opacity: 0; transform: translateX(-28px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .morph-right > * {
+      opacity: 0;
+      animation: morphFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .morph-left > * {
+      opacity: 0;
+      animation: morphFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-8 pb-32 md:pb-28 antialiased">
@@ -376,13 +387,31 @@
     let lastDataTime = 0;
     let lahanList = ["Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"];
 
+    const SCREEN_ORDER = ["beranda", "analisis", "rekomendasi", "riwayat"];
+    let currentScreenIdx = 0;
+
     window.switchScreen = function(name) {
-      ["beranda", "analisis", "rekomendasi", "riwayat"].forEach(s => {
-        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      const newIdx = SCREEN_ORDER.indexOf(name);
+      const dirClass = newIdx >= currentScreenIdx ? "morph-right" : "morph-left";
+      currentScreenIdx = newIdx;
+
+      SCREEN_ORDER.forEach(s => {
+        const el = document.getElementById("screen-" + s);
+        el.classList.remove("morph-right", "morph-left");
+        if (s === name) {
+          el.classList.remove("hidden");
+          void el.offsetWidth; // trigger reflow for smooth replay
+          Array.from(el.children).forEach((child, i) => {
+            child.style.animationDelay = `${i * 45}ms`;
+          });
+          el.classList.add(dirClass);
+        } else {
+          el.classList.add("hidden");
+        }
         const nav = document.getElementById("nav-" + s);
         nav.className = s === name
-          ? "flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]"
-          : "flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]";
+          ? "flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px] transition-all"
+          : "flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px] transition-all";
       });
     };
 
