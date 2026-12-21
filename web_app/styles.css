@@ -1,0 +1,19 @@
+@keyframes morphFromRight {
+  from { opacity: 0; transform: translateX(28px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes morphFromLeft {
+  from { opacity: 0; transform: translateX(-28px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.morph-right > * {
+  opacity: 0;
+  animation: morphFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.morph-left > * {
+  opacity: 0;
+  animation: morphFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

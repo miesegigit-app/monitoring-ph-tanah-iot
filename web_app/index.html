@@ -6,24 +6,7 @@
   <title>Sahabat Tani — Asisten Kesehatan Tanah</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    @keyframes morphFromRight {
-      from { opacity: 0; transform: translateX(28px) scale(0.97); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
-    }
-    @keyframes morphFromLeft {
-      from { opacity: 0; transform: translateX(-28px) scale(0.97); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
-    }
-    .morph-right > * {
-      opacity: 0;
-      animation: morphFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .morph-left > * {
-      opacity: 0;
-      animation: morphFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-8 pb-32 md:pb-28 antialiased">
   <div class="w-full max-w-md md:max-w-4xl lg:max-w-6xl space-y-4">
