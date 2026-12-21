@@ -1,26 +1,32 @@
 # Panduan Penggunaan Alat & Aplikasi Sahabat Tani
 
-Dokumen ini dibuat sebagai panduan singkat dan mudah dipahami untuk pengguna baru dalam mengoperasikan alat cek kesehatan tanah **Sahabat Tani** di lapangan maupun melalui simulasi.
+Dokumen ini adalah panduan lengkap dan siap cetak untuk pengguna baru dalam mengoperasikan alat cek kesehatan tanah **Sahabat Tani** di lapangan maupun melalui simulasi.
 
 ---
 
 ## 1. Mengenal Bagian Alat
-- **Layar OLED**: Menampilkan angka **pH**, **Suhu Tanah (°C)**, **Kelembapan (%)**, **Status NPK**, dan status **Wi-Fi**.
+- **Layar OLED**: Menampilkan **Nama Petak Aktif** di baris paling atas, angka **pH**, **Suhu Tanah (°C)**, **Kelembapan (%)**, **Status NPK**, dan status **Wi-Fi**.
 - **Lampu Indikator (LED)**:
   - **Merah**: Tanah **Asam** (`pH < 6.5`) — perlu kapur dolomit.
   - **Hijau**: Tanah **Ideal / Netral** (`pH 6.5 – 7.5`) — siap tanam/pupuk.
   - **Biru**: Tanah **Basa** (`pH > 7.5`) — perlu kompos/organik.
-- **Tombol Hijau (`UKUR`)**: Tekan untuk langsung membaca kondisi tanah dan mengirim data ke HP (alat juga membaca otomatis setiap 3 detik).
-- **Tombol Biru (`KAL pH7`)**: Tekan untuk kalibrasi titik netral (`pH 7.0`) jika pembacaan dirasa bergeser.
-- **Suara Buzzer**: Bunyi 1x saat pengukuran selesai, atau 2x jika tanah terlalu asam/kritis (`pH < 5.0`).
+- **Tombol Hijau (`UKUR`)**:
+  - **Tekan singkat**: Mengukur kondisi tanah saat itu juga, menyalakan LED/Buzzer, dan mengirim data ke Firebase (atau menyimpannya ke MicroSD `/queue.txt` jika sedang tidak ada sinyal).
+- **Tombol Kuning (`PETAK`)**:
+  - **Tekan singkat**: Berpindah ke petak lahan berikutnya (*Petak Utara, Selatan, Timur, Barat, Tengah*, atau daftar petak yang diatur dari HP).
+  - **Tahan 3 detik**: Mengaktifkan / membisukan suara **Buzzer** (`Buzzer: AKTIF` / `Buzzer: SENYAP`).
+- **Tombol Biru (`KAL pH7`)**:
+  - **Tekan singkat**: Kalibrasi titik netral (`pH 7.0`) — celupkan sensor ke air bersih/netral terlebih dahulu (seperti tombol *Tare* pada timbangan).
+  - **Tahan 5 detik**: **Reset Wi-Fi** untuk menghapus Wi-Fi lama dan mengatur Wi-Fi baru lewat HP.
+- **Slot MicroSD**: Menyimpan daftar petak (`/lahan.txt`) dan antrean data *offline* (`/queue.txt`) saat di sawah tidak ada sinyal.
 
 ---
 
-## 2. Cara Menggunakan di Lapangan
-1. Nyalakan alat (atau nyalakan **Hotspot HP** jika ingin mengirim data ke aplikasi web).
-2. Tancapkan probe sensor ke tanah yang agak lembap (hindari tanah yang terlalu kering/berbatu).
-3. Tunggu hingga tulisan `WiFi: OK` muncul di layar OLED.
-4. Tekan tombol **UKUR**, lalu lihat hasilnya di layar OLED atau langsung dari HP Anda.
+## 2. Setup Pertama Kali & Reset Wi-Fi (Tanpa Coding)
+1. Nyalakan alat. Jika belum mengenal Wi-Fi, alat memancarkan Wi-Fi bernama **`SahabatTani-Setup`**.
+2. Buka **Pengaturan Wi-Fi di HP**, sambungkan ke `SahabatTani-Setup`.
+3. Halaman pengaturan akan muncul di HP—pilih Wi-Fi/Hotspot yang tersedia, masukkan password, lalu klik **Simpan**.
+4. Jika suatu saat lupa password atau ganti hotspot, cukup **tahan tombol biru (`KAL pH7`) selama 5 detik** hingga layar menampilkan `Reset WiFi...`.
 
 ---
 
@@ -28,17 +34,18 @@ Dokumen ini dibuat sebagai panduan singkat dan mudah dipahami untuk pengguna bar
 Buka alamat aplikasi di browser HP:
 **https://miesegigit-app.github.io/monitoring-ph-tanah-iot/web_app/**
 
-Aplikasi dibagi menjadi **3 Menu Utama** di bagian bawah layar:
+Aplikasi memiliki **3 Menu Utama** di bagian bawah layar:
 1. **Menu `Ukur`**:
-   - Pilih **Jenis Tanaman** yang sedang ditanam (*Padi Sawah, Cabai, Tomat, Jagung, atau Sayuran Daun*).
-   - Lihat **Angka pH**, **Skor Kesehatan Tanah (0–100)**, **Kelembapan**, dan **Nutrisi NPK**.
-   - Baca kotak **Saran Perawatan** (lengkap dengan takaran kapur dolomit jika tanah asam).
-   - Tekan **Bacakan Saran** jika ingin mendengarkan panduan lewat suara, atau **Simpan Catatan** untuk menyimpan hasil ukur ke HP.
+   - Pilih **Jenis Tanaman** (14 komoditas dalam 4 kategori: *Pangan, Hortikultura, Sayuran, Buah & Kebun*).
+   - Pilih **Umur / Fase Tanaman** (*Pra-Tanam, Vegetatif, Berbunga/Berbuah*) — rentang umur otomatis menyesuaikan tanaman yang dipilih.
+   - Lihat **Angka pH**, **Skor Kesehatan (0–100)**, **Kelembapan**, **Nutrisi NPK**, dan **Saran Perawatan Bertahap** (lengkap dengan takaran kapur dolomit).
+   - Tekan **Bacakan Saran** untuk mendengarkan panduan lewat suara, atau **Simpan Catatan**.
 2. **Menu `Periksa Daun`**:
-   - Sentuh gambar daun yang paling mirip dengan kondisi tanaman di sawah (*Menguning*, *Kerdil*, atau *Layu*) untuk melihat saran penanganannya.
+   - Sentuh gambar kondisi daun (*Menguning, Kerdil, atau Layu*) untuk mendapatkan diagnosis cepat sesuai data sensor.
 3. **Menu `Catatan`**:
-   - Isi **Nama Petak** (misal: *Petak Utara*) dan **Luas Lahan** (`m²` atau `Tumbak`) agar takaran kapur dolomit dihitung otomatis.
-   - Lihat seluruh riwayat pengukuran yang tersimpan aman di HP (tetap bisa dibuka meski tanpa sinyal).
+   - **Kelola Daftar Petak**: Tambah atau hapus nama petak lahan (otomatis disinkronkan ke alat lewat Firebase).
+   - **Pengaturan Lahan**: Isi **Luas Lahan** (`m²` / `Tumbak`) dan **Jenis Tekstur Tanah** (*Berpasir, Lempung, Liat, Gambut*) agar perhitungan kapur dolomit sangat presisi.
+   - **Laporan Kalkulasi per Petak**: Melihat rata-rata pH dan status setiap petak yang diukur oleh alat.
 
 ---
 
