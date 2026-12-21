@@ -204,6 +204,19 @@
       <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-600"></i>
+            <span>Laporan Kalkulasi per Petak (Dari Alat)</span>
+          </div>
+          <button onclick="fetchFirebaseHistory()" class="text-xs font-semibold text-emerald-600 hover:underline">Muat Ulang</button>
+        </div>
+        <div id="plotSummaryList" class="space-y-2 text-xs text-slate-600">
+          <p class="text-slate-400">Belum ada data tersimpan dari alat. Tekan tombol UKUR di alat untuk menyimpan.</p>
+        </div>
+      </section>
+
+      <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
             <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
             <span>Riwayat Catatan Lahan</span>
           </div>
@@ -506,8 +519,44 @@
       else fetchFirebase();
     }, 1000);
 
+    window.fetchFirebaseHistory = async function() {
+      const box = document.getElementById("plotSummaryList");
+      if (!box) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/history.json`);
+        const data = await res.json();
+        if (!data) {
+          box.innerHTML = `<p class="text-slate-400">Belum ada data tersimpan dari alat.</p>`;
+          return;
+        }
+        const groups = {};
+        Object.values(data).forEach(item => {
+          const p = item.petak || "Petak Utama";
+          if (!groups[p]) groups[p] = { sumPh: 0, count: 0, lastStatus: item.status };
+          groups[p].sumPh += Number(item.ph);
+          groups[p].count += 1;
+          groups[p].lastStatus = item.status;
+        });
+        box.innerHTML = Object.entries(groups).map(([name, g]) => {
+          const avg = (g.sumPh / g.count).toFixed(1);
+          return `
+            <div class="flex justify-between items-center bg-stone-50 px-3 py-2.5 rounded-xl border border-stone-200">
+              <div>
+                <p class="font-bold text-slate-800">${name}</p>
+                <p class="text-[11px] text-slate-500">${g.count}x pengukuran • Status terakhir: ${g.lastStatus}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${avg}</span>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
     renderLogbook();
     fetchFirebase();
+    fetchFirebaseHistory();
   </script>
 </body>
 </html>
