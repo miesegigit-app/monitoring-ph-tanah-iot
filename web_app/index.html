@@ -102,55 +102,56 @@
       </div>
 
       <!-- Main pH Card -->
-      <section class="bg-white border border-stone-200 rounded-3xl p-5 shadow-sm text-center">
-        <div class="flex items-center justify-between mb-2">
-          <span id="connStatus" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-            <span id="connDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span id="connText">Menunggu Alat...</span>
-          </span>
-          <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-slate-700">
-            Kesehatan: --/100
-          </span>
+      <!-- 8-in-1 Sensor Grid (2x4 Cards) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 text-slate-600">Menunggu Data...</span>
+          <span id="healthScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-200 text-slate-700">Kesehatan: --/100</span>
         </div>
 
-        <p class="text-xs font-medium text-slate-500 mt-1">Tingkat Keasaman (pH) Tanah</p>
-        <div id="phValue" class="text-6xl font-extrabold tabular-nums text-slate-900 my-1">--.-</div>
-
-        <div class="flex justify-center mt-2">
-          <span id="statusBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-slate-600">
-            Menunggu Pembacaan Alat...
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 mt-5 text-left">
-          <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center gap-2.5">
-            <div class="p-2 rounded-xl bg-sky-100 text-sky-600"><i data-lucide="droplets" class="w-4 h-4"></i></div>
-            <div>
-              <p class="text-[11px] font-medium text-slate-500">Kelembapan</p>
-              <p id="moistureVal" class="text-base font-bold text-slate-800">--%</p>
-            </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Suhu Tanah</p>
+            <p id="tempVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">°C</span></p>
           </div>
-          <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 flex items-center gap-2.5">
-            <div class="p-2 rounded-xl bg-emerald-100 text-emerald-600"><i data-lucide="leaf" class="w-4 h-4"></i></div>
-            <div>
-              <p class="text-[11px] font-medium text-slate-500">Nutrisi NPK</p>
-              <p id="npkVal" class="text-xs font-bold text-slate-800">N:-- P:-- K:--</p>
-            </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Kelembapan</p>
+            <p id="moistureVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">%</span></p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Soil EC</p>
+            <p id="ecVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">µS/cm</span></p>
+          </div>
+          <div class="bg-white border border-blue-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Soil pH</p>
+            <p id="phValue" class="text-2xl font-extrabold text-blue-700 mt-1">--.-</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Nitrogen (N)</p>
+            <p id="nVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Fosfor (P)</p>
+            <p id="pVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Kalium (K)</p>
+            <p id="kVal" class="text-2xl font-extrabold text-blue-600 mt-1">--</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Salinitas</p>
+            <p id="salVal" class="text-2xl font-extrabold text-blue-600 mt-1">-- <span class="text-xs font-semibold text-slate-400">mg/L</span></p>
           </div>
         </div>
 
-        <p id="lastUpdate" class="text-[11px] text-slate-400 mt-3">Pembaruan terakhir: -</p>
-
-        <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button id="speakBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-            <span>Bacakan Saran</span>
-          </button>
-          <button id="saveLogBtn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm active:scale-95 transition-all">
-            <i data-lucide="bookmark-check" class="w-4 h-4"></i>
-            <span>Simpan Catatan</span>
+        <!-- Circular SAVE Button -->
+        <div class="flex justify-center pt-1">
+          <button id="saveLogBtn" class="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg flex flex-col items-center justify-center active:scale-95 transition-all">
+            <i data-lucide="save" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">SAVE</span>
           </button>
         </div>
+      </section>
         <div class="relative pt-1">
           <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Tekstur Tanah</label>
           <input type="hidden" id="soilTypeSelect" value="lempung" />
@@ -699,9 +700,9 @@
       if (tempEl) tempEl.innerHTML = `${extra.suhu ?? "27.5"} <span class="text-xs font-semibold text-slate-400">°C</span>`;
       moistureEl.innerHTML = `${currentMoist} <span class="text-xs font-semibold text-slate-400">%</span>`;
       if (ecEl) ecEl.innerHTML = `${extra.ec ?? 85} <span class="text-xs font-semibold text-slate-400">µS/cm</span>`;
-      if (nEl) nEl.innerHTML = `${extra.n_mg ?? 24} <span class="text-xs font-semibold text-slate-400">mg/kg</span>`;
-      if (pEl) pEl.innerHTML = `${extra.p_mg ?? 12} <span class="text-xs font-semibold text-slate-400">mg/kg</span>`;
-      if (kEl) kEl.innerHTML = `${extra.k_mg ?? 28} <span class="text-xs font-semibold text-slate-400">mg/kg</span>`;
+      if (nEl) nEl.textContent = extra.n ?? (extra.n_mg ? `${extra.n_mg} mg/kg` : "Cukup");
+      if (pEl) pEl.textContent = extra.p ?? (extra.p_mg ? `${extra.p_mg} mg/kg` : "Cukup");
+      if (kEl) kEl.textContent = extra.k ?? (extra.k_mg ? `${extra.k_mg} mg/kg` : "Cukup");
       if (salEl) salEl.innerHTML = `${extra.sal ?? 50} <span class="text-xs font-semibold text-slate-400">mg/L</span>`;
 
       evaluateCrop(currentPh);
@@ -767,7 +768,7 @@
             lastPayloadJson = jsonStr;
             lastDataTime = Date.now();
             setConnState(true);
-            updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null);
+            updateUI(data.ph, data.status, data.moisture ?? data.kelembapan ?? null, data.npk ?? null, data);
           } else if (Date.now() - lastDataTime > 10000) {
             setConnState(false);
           }
