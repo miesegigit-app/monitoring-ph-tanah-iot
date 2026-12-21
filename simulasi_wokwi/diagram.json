@@ -3,7 +3,6 @@
   "author": "Antigravity",
   "editor": "wokwi",
   "parts": [
-    { "type": "chip-casing", "id": "casing_bg", "top": -220, "left": -280, "attrs": {} },
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -80, "left": 80, "attrs": {} },
     {
       "type": "board-ssd1306",
