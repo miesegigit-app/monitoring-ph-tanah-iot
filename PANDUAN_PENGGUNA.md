@@ -10,6 +10,9 @@ Dokumen ini adalah panduan lengkap dan siap cetak untuk pengguna baru dalam meng
   - **Merah**: Tanah **Asam** (`pH < 6.5`) — perlu kapur dolomit.
   - **Hijau**: Tanah **Ideal / Netral** (`pH 6.5 – 7.5`) — siap tanam/pupuk.
   - **Biru**: Tanah **Basa** (`pH > 7.5`) — perlu kompos/organik.
+- **Tombol Putih (`POWER` — Gaya Drone)**:
+  - **Tekan 1x**: Mengecek sisa **Baterai (%)** di layar OLED.
+  - **Tekan 1x lalu Tahan**: **Menyalakan** (lampu menyala satu per satu: Merah → Hijau → Biru) atau **Mematikan** alat (lampu mati satu per satu: Biru → Hijau → Merah, lalu layar mati).
 - **Tombol Hijau (`UKUR`)**:
   - **Tekan singkat**: Mengukur kondisi tanah saat itu juga, menyalakan LED/Buzzer, dan mengirim data ke Firebase (atau menyimpannya ke MicroSD `/queue.txt` jika sedang tidak ada sinyal).
 - **Tombol Kuning (`PETAK`)**:
