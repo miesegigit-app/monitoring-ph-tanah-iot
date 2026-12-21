@@ -58,12 +58,14 @@
             <span id="cropDropdownLabel">Padi Sawah (Ideal pH 5.5 – 6.5)</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
           </button>
-          <div id="cropMenu" class="hidden animate-fade absolute left-0 right-0 top-[68px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomCrop('padi', 'Padi Sawah (Ideal pH 5.5 – 6.5)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Padi Sawah (Ideal pH 5.5 – 6.5)</button>
-            <button type="button" onclick="selectCustomCrop('cabai', 'Cabai (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Cabai (Ideal pH 6.0 – 6.8)</button>
-            <button type="button" onclick="selectCustomCrop('tomat', 'Tomat (Ideal pH 6.0 – 6.8)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Tomat (Ideal pH 6.0 – 6.8)</button>
-            <button type="button" onclick="selectCustomCrop('jagung', 'Jagung (Ideal pH 5.8 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Jagung (Ideal pH 5.8 – 7.0)</button>
-            <button type="button" onclick="selectCustomCrop('sayur', 'Sayuran Daun (Ideal pH 6.0 – 7.0)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Sayuran Daun (Ideal pH 6.0 – 7.0)</button>
+          <div id="cropMenu" class="hidden animate-fade absolute left-0 right-0 top-[68px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden">
+            <div class="flex gap-1 p-2 bg-stone-50 border-b border-stone-200 overflow-x-auto">
+              <button type="button" onclick="filterCropCategory('pangan', event)" class="crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0" data-cat="pangan">Pangan</button>
+              <button type="button" onclick="filterCropCategory('horti', event)" class="crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="horti">Hortikultura</button>
+              <button type="button" onclick="filterCropCategory('sayur', event)" class="crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="sayur">Sayuran</button>
+              <button type="button" onclick="filterCropCategory('kebun', event)" class="crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0" data-cat="kebun">Buah & Kebun</button>
+            </div>
+            <div id="cropOptionsList" class="divide-y divide-stone-100 max-h-56 overflow-y-auto"></div>
           </div>
         </div>
 
@@ -76,9 +78,9 @@
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
           </button>
           <div id="phaseMenu" class="hidden animate-fade absolute left-0 right-0 top-[68px] z-40 bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden divide-y divide-stone-100">
-            <button type="button" onclick="selectCustomPhase('pratanam', 'Pra-Tanam / Olah Tanah')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pra-Tanam / Olah Tanah</button>
-            <button type="button" onclick="selectCustomPhase('vegetatif', 'Pertumbuhan Awal / Vegetatif (0–30 HST)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pertumbuhan Awal / Vegetatif (0–30 HST)</button>
-            <button type="button" onclick="selectCustomPhase('generatif', 'Berbunga & Berbuah (> 30 HST)')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Berbunga & Berbuah (> 30 HST)</button>
+            <button type="button" id="phaseOptPra" onclick="selectCustomPhase('pratanam', this.textContent)" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pra-Tanam / Olah Tanah</button>
+            <button type="button" id="phaseOptVeg" onclick="selectCustomPhase('vegetatif', this.textContent)" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Pertumbuhan Awal / Vegetatif (0–30 HST)</button>
+            <button type="button" id="phaseOptGen" onclick="selectCustomPhase('generatif', this.textContent)" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Berbunga & Berbuah (> 30 HST)</button>
           </div>
         </div>
       </div>
@@ -423,6 +425,7 @@
       document.getElementById("cropSelect").value = val;
       document.getElementById("cropDropdownLabel").textContent = label;
       document.getElementById("cropMenu").classList.add("hidden");
+      updatePhaseLabelsForCrop(val);
       if (currentPh !== null) evaluateCrop(currentPh);
     };
 
@@ -447,12 +450,51 @@
     const STORAGE_KEY = "soil_ph_logbook_v2";
 
     const CROPS = {
-      padi:   { name: "Padi Sawah",   min: 5.5, max: 6.5 },
-      cabai:  { name: "Cabai",        min: 6.0, max: 6.8 },
-      tomat:  { name: "Tomat",        min: 6.0, max: 6.8 },
-      jagung: { name: "Jagung",       min: 5.8, max: 7.0 },
-      sayur:  { name: "Sayuran Daun", min: 6.0, max: 7.0 }
+      padi:     { cat: "pangan", name: "Padi Sawah",     min: 5.5, max: 6.5, veg: "0–40 HST",  gen: "> 40 HST" },
+      jagung:   { cat: "pangan", name: "Jagung",         min: 5.8, max: 7.0, veg: "0–45 HST",  gen: "> 45 HST" },
+      kedelai:  { cat: "pangan", name: "Kedelai",        min: 6.0, max: 6.8, veg: "0–30 HST",  gen: "> 30 HST" },
+      singkong: { cat: "pangan", name: "Singkong",       min: 5.5, max: 6.5, veg: "0–90 HST",  gen: "> 90 HST" },
+      cabai:    { cat: "horti",  name: "Cabai",          min: 6.0, max: 6.8, veg: "0–35 HST",  gen: "> 35 HST" },
+      tomat:    { cat: "horti",  name: "Tomat",          min: 6.0, max: 6.8, veg: "0–30 HST",  gen: "> 30 HST" },
+      bawang:   { cat: "horti",  name: "Bawang Merah",   min: 5.6, max: 6.5, veg: "0–25 HST",  gen: "> 25 HST" },
+      terong:   { cat: "horti",  name: "Terong",         min: 5.8, max: 6.8, veg: "0–35 HST",  gen: "> 35 HST" },
+      kangkung: { cat: "sayur",  name: "Kangkung/Bayam", min: 6.0, max: 7.0, veg: "0–15 HST",  gen: "> 15 HST (Siap Panen)" },
+      sawi:     { cat: "sayur",  name: "Sawi / Pakcoy",  min: 6.0, max: 7.0, veg: "0–20 HST",  gen: "> 20 HST (Siap Panen)" },
+      kubis:    { cat: "sayur",  name: "Kubis / Kol",    min: 6.0, max: 6.8, veg: "0–40 HST",  gen: "> 40 HST" },
+      melon:    { cat: "kebun",  name: "Semangka/Melon", min: 6.0, max: 6.8, veg: "0–25 HST",  gen: "> 25 HST" },
+      kopi:     { cat: "kebun",  name: "Kopi",           min: 5.5, max: 6.5, veg: "0–2 Tahun", gen: "> 2 Tahun (Produktif)" },
+      sawit:    { cat: "kebun",  name: "Kelapa Sawit",   min: 4.5, max: 6.0, veg: "0–3 Tahun", gen: "> 3 Tahun (Produktif)" }
     };
+
+    window.filterCropCategory = function(cat, ev) {
+      if (ev) ev.stopPropagation();
+      document.querySelectorAll(".crop-cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0"
+          : "crop-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-stone-200 shrink-0";
+      });
+      const list = document.getElementById("cropOptionsList");
+      if (!list) return;
+      list.innerHTML = Object.entries(CROPS)
+        .filter(([, c]) => c.cat === cat)
+        .map(([key, c]) => {
+          const label = `${c.name} (Ideal pH ${c.min} – ${c.max})`;
+          return `<button type="button" onclick="selectCustomCrop('${key}', '${label}')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">${label}</button>`;
+        }).join("");
+    };
+
+    function updatePhaseLabelsForCrop(cropKey) {
+      const c = CROPS[cropKey];
+      if (!c) return;
+      const vegText = `Pertumbuhan Awal / Vegetatif (${c.veg})`;
+      const genText = `Berbunga / Berbuah (${c.gen})`;
+      document.getElementById("phaseOptVeg").textContent = vegText;
+      document.getElementById("phaseOptGen").textContent = genText;
+      const curPhase = document.getElementById("phaseSelect").value;
+      if (curPhase === "vegetatif") document.getElementById("phaseDropdownLabel").textContent = vegText;
+      if (curPhase === "generatif") document.getElementById("phaseDropdownLabel").textContent = genText;
+    }
 
     let demoMode = false;
     let currentPh = null;
@@ -612,7 +654,9 @@
       });
       if (logs.length > 15) logs.pop();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      renderLogbook();
+      filterCropCategory("pangan");
+    updatePhaseLabelsForCrop("padi");
+    renderLogbook();
     }
 
     function updateUI(ph, status, moisture = null, npk = null) {
@@ -653,7 +697,9 @@
     saveLogBtn.addEventListener("click", saveCurrentToLogbook);
     clearLogBtn.addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
-      renderLogbook();
+      filterCropCategory("pangan");
+    updatePhaseLabelsForCrop("padi");
+    renderLogbook();
     });
 
     [cropSelect, areaInput, unitSelect].forEach(el => {
@@ -807,6 +853,8 @@
       renderPlotConfig();
     }
 
+    filterCropCategory("pangan");
+    updatePhaseLabelsForCrop("padi");
     renderLogbook();
     fetchFirebase();
     fetchFirebaseHistory();
