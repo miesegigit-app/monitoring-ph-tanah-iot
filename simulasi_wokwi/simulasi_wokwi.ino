@@ -58,7 +58,7 @@ BluetoothSerial SerialBT;
 #endif
 
 float calOffset = 0.0;
-unsigned long lastSend = 0;
+bool buzzerEnabled = true;
 
 const char* DEFAULT_PETAK[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
 String petakList[10];
@@ -153,6 +153,7 @@ void flushOfflineQueue() {
 }
 
 void beep(int count, int ms = 80) {
+  if (!buzzerEnabled) return;
   for (int i = 0; i < count; i++) {
     tone(PIN_BUZZER, 2000, ms);
     delay(ms + 60);
