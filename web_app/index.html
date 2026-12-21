@@ -135,7 +135,7 @@
             <path d="M18 10 A18 18 0 0 1 30 10" fill="none" stroke="#22c55e" stroke-width="5"/>
             <path d="M30 10 A18 18 0 0 1 42 26" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
             <circle cx="24" cy="26" r="2.5" fill="#1e293b"/>
-            <line x1="24" y1="26" x2="24" y2="11" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            <line id="phNeedle" x1="24" y1="26" x2="24" y2="11" stroke="#1e293b" stroke-width="2" stroke-linecap="round" style="transform-origin: 24px 26px; transition: transform 0.5s ease-out;"/>
           </svg>
         </div>
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
@@ -158,7 +158,7 @@
           <svg viewBox="0 0 28 48" class="w-7 h-11 shrink-0">
             <rect x="10" y="4" width="8" height="30" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
             <circle cx="14" cy="38" r="7" fill="#ef4444"/>
-            <rect x="12" y="16" width="4" height="18" rx="2" fill="#ef4444"/>
+            <rect id="tempMercury" x="12" y="16" width="4" height="18" rx="2" fill="#ef4444" style="transition: all 0.5s ease-out;"/>
           </svg>
         </div>
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
@@ -170,7 +170,7 @@
           <svg viewBox="0 0 48 32" class="w-11 h-8 shrink-0">
             <path d="M6 26 A18 18 0 0 1 42 26" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
             <circle cx="24" cy="26" r="2.5" fill="#1e293b"/>
-            <line x1="24" y1="26" x2="34" y2="14" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            <line id="ecNeedle" x1="24" y1="26" x2="24" y2="11" stroke="#1e293b" stroke-width="2" stroke-linecap="round" style="transform-origin: 24px 26px; transition: transform 0.5s ease-out;"/>
           </svg>
         </div>
       </div>
@@ -350,6 +350,25 @@
       document.getElementById("tempVal").textContent = `${suhu.toFixed(1)} °C`;
       document.getElementById("ecVal").innerHTML = `${currentData.ec ?? 120} <span class="text-xs font-semibold">µS</span>`;
       document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("id-ID");
+
+      // Dynamic SVG needles & thermometer
+      const phAngle = ((Math.max(0, Math.min(14, ph)) - 7) / 7) * 80;
+      const phNeedle = document.getElementById("phNeedle");
+      if (phNeedle) phNeedle.style.transform = `rotate(${phAngle.toFixed(1)}deg)`;
+
+      const ecValNum = Number(currentData.ec ?? 120);
+      const ecAngle = ((Math.max(0, Math.min(500, ecValNum)) / 500) * 160) - 80;
+      const ecNeedle = document.getElementById("ecNeedle");
+      if (ecNeedle) ecNeedle.style.transform = `rotate(${ecAngle.toFixed(1)}deg)`;
+
+      const tNorm = Math.max(0, Math.min(50, suhu)) / 50;
+      const mH = 4 + tNorm * 24;
+      const mY = 34 - mH;
+      const tempMercury = document.getElementById("tempMercury");
+      if (tempMercury) {
+        tempMercury.setAttribute("y", mY.toFixed(1));
+        tempMercury.setAttribute("height", mH.toFixed(1));
+      }
 
       // NPK bars
       const mapPct = v => v === "Tinggi" ? 82 : v === "Kurang" ? 28 : 60;
