@@ -42,9 +42,10 @@ Jika petani meminta perhitungan rutin atau keahlian baru (misal: hitung dosis ka
       { role: 'user', content: message }
     ];
 
-    const models = ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+    const models = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+    let lastError = 'Gagal menghubungi model AI.';
     for (const model of models) {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      let res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -53,13 +54,21 @@ Jika petani meminta perhitungan rutin atau keahlian baru (misal: hitung dosis ka
         body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.6 })
       });
 
-      if (res.status === 429) continue;
+      if (res.status === 400) {
+        res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({ model, messages, temperature: 0.6 })
+        });
+      }
+
       const data = await res.json();
       if (!res.ok) {
-        return new Response(JSON.stringify({ error: data.error?.message || 'Gagal memanggil Groq API' }), {
-          status: res.status,
-          headers: { 'Content-Type': 'application/json' }
-        });
+        lastError = data.error?.message || `HTTP ${res.status}`;
+        continue;
       }
 
       const choice = data.choices?.[0]?.message || {};
