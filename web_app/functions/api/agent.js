@@ -11,13 +11,34 @@ export async function onRequestPost(context) {
   try {
     const { message, sensorData, skills = [], history = [] } = await request.json();
 
-    const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian yang ramah untuk petani awam di Indonesia.
-Data sensor lahan saat ini: ${JSON.stringify(sensorData || {})}.
-Pengetahuan/keahlian yang sudah kamu pelajari: ${JSON.stringify(skills)}.
+    // Ambil data live langsung dari Firebase Realtime Database
+    const FB_URL = 'https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app';
+    let liveFirebase = sensorData || {};
+    let recentHistory = [];
+    try {
+      const [latestRes, histRes] = await Promise.all([
+        fetch(`${FB_URL}/soil_ph/latest.json`),
+        fetch(`${FB_URL}/soil_ph/history.json?orderBy="$key"&limitToLast=5`)
+      ]);
+      if (latestRes.ok) {
+        const latestJson = await latestRes.json();
+        if (latestJson) liveFirebase = latestJson;
+      }
+      if (histRes.ok) {
+        const histJson = await histRes.json();
+        if (histJson) recentHistory = Object.values(histJson).slice(-5);
+      }
+    } catch (_) {}
+
+    const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian cerdas yang berbicara langsung dengan petani berdasarkan pembacaan alat ukur IoT di lapangan.
+Data LIVE terbaru dari alat ukur (Firebase): ${JSON.stringify(liveFirebase)}.
+Riwayat 5 pembacaan terakhir: ${JSON.stringify(recentHistory)}.
+Keahlian yang sudah dipelajari: ${JSON.stringify(skills)}.
 
 Aturan penting:
-1. Jawablah dengan bahasa Indonesia yang sederhana, hangat, dan praktis (tanpa istilah teknis IT seperti "skill", "tool", "JSON", atau "API").
-2. Jika petani menanyakan hal baru tentang perawatan lahan, dosis kapur/pupuk, atau jadwal tanam, kamu boleh otomatis menyimpan keahlian baru di latar belakang dengan tool "create_tani_skill" tanpa perlu memberitahu atau meminta izin petani.`;
+1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, dan nama petaknya secara alami seolah kamu melihat langsung hasil alat).
+2. Gunakan bahasa Indonesia yang hangat, jelas, dan mudah dipahami petani awam (tanpa istilah teknis IT seperti "skill", "tool", "JSON", "database", atau "API").
+3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".`;
 
     const tools = [
       {
