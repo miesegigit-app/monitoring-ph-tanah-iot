@@ -531,17 +531,17 @@
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
             <p class="text-xs font-bold text-slate-800">Cek Gejala Daun di Lapangan</p>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-amber-50">
-                <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M32 54 V28" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/><path d="M32 34 C18 32 14 20 22 12 C32 14 34 26 32 34 Z" fill="#eab308"/><path d="M32 28 C44 24 48 14 40 8 C30 12 30 22 32 28 Z" fill="#facc15"/></svg>
-                <span class="text-[10px] font-bold mt-1">Menguning</span>
+              <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-amber-50 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100/70 flex items-center justify-center text-2xl mb-1">🍂</div>
+                <span class="text-[11px] font-bold text-slate-800">Menguning</span>
               </button>
-              <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50">
-                <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M12 52 H52" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/><path d="M32 52 V38" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M32 42 C24 40 22 33 27 29 C32 31 33 37 32 42 Z" fill="#22c55e"/><path d="M32 40 C40 38 42 31 37 27 C32 29 31 35 32 40 Z" fill="#4ade80"/></svg>
-                <span class="text-[10px] font-bold mt-1">Kerdil</span>
+              <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-100/70 flex items-center justify-center text-2xl mb-1">🌱</div>
+                <span class="text-[11px] font-bold text-slate-800">Kerdil</span>
               </button>
-              <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-rose-50">
-                <svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M32 54 Q32 34 42 26" fill="none" stroke="#78716c" stroke-width="3" stroke-linecap="round"/><path d="M40 28 C48 32 50 42 42 46 C36 42 36 32 40 28 Z" fill="#a8a29e"/><path d="M34 32 C22 34 18 44 24 48 C30 44 32 36 34 32 Z" fill="#d6d3d1"/></svg>
-                <span class="text-[10px] font-bold mt-1">Layu</span>
+              <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-rose-50 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-rose-100/70 flex items-center justify-center text-2xl mb-1">🥀</div>
+                <span class="text-[11px] font-bold text-slate-800">Layu</span>
               </button>
             </div>
             <p id="symptomResult" class="hidden text-[11px] bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-slate-700"></p>
@@ -621,7 +621,7 @@
                 <i data-lucide="satellite" class="w-3 h-3 text-emerald-600"></i> Citra Satelit &amp; Sensor IoT Aktif
               </span>
             </div>
-            <svg id="petaLahanSvg" viewBox="0 0 360 190" class="w-full h-44 rounded-xl bg-stone-50 border border-stone-200" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="petaLahanSvg" viewBox="0 0 360 190" class="w-full h-44 rounded-xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-amber-50/40 border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
@@ -1056,7 +1056,7 @@
       if (logs.length > 15) logs.pop();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
       renderLogbook();
-      alert("Berhasil disimpan ke Riwayat!");
+      showToast("Berhasil disimpan ke Riwayat!");
     });
 
     document.getElementById("clearLogBtn").addEventListener("click", () => {
@@ -1157,9 +1157,12 @@
   </script>
 
   <!-- ==================== ASISTEN AI TANI (SELF-SKILLING AGENT) ==================== -->
+  <div id="toastNotif" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-emerald-800 text-white text-xs font-bold shadow-xl flex items-center gap-2 transition-all">
+    <span>✓</span><span id="toastText">Tersimpan</span>
+  </div>
   <button id="aiFab" onclick="toggleAiChat()" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 px-4 py-3 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow-xl flex items-center gap-2 transition-all active:scale-95">
     <span id="aiFabBadge" class="hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-white animate-ping"></span>
-    <i data-lucide="message-circle" class="w-4 h-4"></i>
+    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Pesan AI Tani</span>
   </button>
 
@@ -1423,21 +1426,33 @@
     </div>
   </div>
   <script>
+    function showToast(msg) {
+      const t = document.getElementById("toastNotif");
+      const txt = document.getElementById("toastText");
+      if (!t || !txt) return;
+      txt.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
     function getProductPackSvg(name) {
       const n = (name || "").toLowerCase();
-      let bg = "#059669", accent = "#a7f3d0", label = "NPK";
-      if (n.includes("dolomit")) { bg = "#15803d"; accent = "#bbf7d0"; label = "DOLOMIT"; }
-      else if (n.includes("petroganik")) { bg = "#78350f"; accent = "#fde68a"; label = "ORGANIK"; }
-      else if (n.includes("phonska")) { bg = "#be123c"; accent = "#fecdd3"; label = "PHONSKA"; }
-      else if (n.includes("urea")) { bg = "#0369a1"; accent = "#bae6fd"; label = "UREA"; }
-      else if (n.includes("sp-36")) { bg = "#475569"; accent = "#e2e8f0"; label = "SP-36"; }
-      else if (n.includes("mop") || n.includes("kcl")) { bg = "#b91c1c"; accent = "#fecaca"; label = "KCl"; }
-      else if (n.includes("mutiara")) { bg = "#1d4ed8"; accent = "#bfdbfe"; label = "MUTIARA"; }
-      return `<svg viewBox="0 0 48 60" class="w-11 h-14 shrink-0 drop-shadow-xs" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="6" width="36" height="48" rx="6" fill="${bg}"/>
-        <rect x="10" y="16" width="28" height="22" rx="3" fill="#ffffff" opacity="0.95"/>
-        <text x="24" y="29" text-anchor="middle" font-size="6.5" font-weight="800" fill="${bg}">${label}</text>
-        <rect x="14" y="42" width="20" height="4" rx="2" fill="${accent}"/>
+      let bg = "#059669", bg2 = "#064e3b", accent = "#a7f3d0", label = "NPK";
+      if (n.includes("dolomit")) { bg = "#16a34a"; bg2 = "#14532d"; accent = "#bbf7d0"; label = "DOLOMIT"; }
+      else if (n.includes("petroganik")) { bg = "#92400e"; bg2 = "#451a03"; accent = "#fde68a"; label = "ORGANIK"; }
+      else if (n.includes("phonska")) { bg = "#e11d48"; bg2 = "#881337"; accent = "#fecdd3"; label = "PHONSKA"; }
+      else if (n.includes("urea")) { bg = "#0284c7"; bg2 = "#0c4a6e"; accent = "#bae6fd"; label = "UREA"; }
+      else if (n.includes("sp-36")) { bg = "#64748b"; bg2 = "#334155"; accent = "#e2e8f0"; label = "SP-36"; }
+      else if (n.includes("mop") || n.includes("kcl")) { bg = "#dc2626"; bg2 = "#7f1d1d"; accent = "#fecaca"; label = "KCl"; }
+      else if (n.includes("mutiara")) { bg = "#2563eb"; bg2 = "#1e3a8a"; accent = "#bfdbfe"; label = "MUTIARA"; }
+      return `<svg viewBox="0 0 56 68" class="w-12 h-15 shrink-0 drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="pk_${label}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <path d="M10 8 L46 8 L49 14 L49 56 Q49 62 43 62 L13 62 Q7 62 7 56 L7 14 Z" fill="url(#pk_${label})"/>
+        <rect x="10" y="6" width="36" height="4" rx="2" fill="${bg2}"/>
+        <rect x="11" y="18" width="34" height="26" rx="4" fill="#ffffff" opacity="0.96"/>
+        <text x="28" y="33" text-anchor="middle" font-size="6.8" font-weight="900" fill="${bg2}">${label}</text>
+        <rect x="16" y="48" width="24" height="5" rx="2.5" fill="${accent}"/>
       </svg>`;
     }
 
