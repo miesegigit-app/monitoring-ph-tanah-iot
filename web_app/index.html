@@ -634,7 +634,7 @@
                 <i data-lucide="satellite" class="w-3 h-3 text-emerald-600"></i> Citra Satelit &amp; Sensor IoT Aktif
               </span>
             </div>
-            <svg id="petaLahanSvg" viewBox="0 0 360 190" class="w-full h-44 rounded-xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-amber-50/40 border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="petaLahanSvg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" class="w-full h-48 rounded-xl border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
@@ -1173,6 +1173,60 @@
     renderPlotConfig();
     fetchFirebase();
     fetchFirebaseHistory();
+
+    // Custom Dropdown untuk Mobile & Desktop (menggantikan pop-up bawaan OS di HP)
+    function initCustomSelects() {
+      document.querySelectorAll("select:not([data-customized])").forEach(sel => {
+        sel.setAttribute("data-customized", "1");
+        sel.classList.add("hidden");
+        const wrap = document.createElement("div");
+        wrap.className = "relative w-full";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full flex items-center justify-between bg-white border border-stone-300 hover:border-emerald-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs transition-all text-left";
+        const lbl = document.createElement("span");
+        lbl.className = "truncate";
+        lbl.textContent = sel.options[sel.selectedIndex]?.text || "";
+        const ico = document.createElement("span");
+        ico.className = "text-emerald-600 ml-2 shrink-0";
+        ico.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>`;
+        btn.append(lbl, ico);
+
+        const menu = document.createElement("div");
+        menu.className = "hidden absolute left-0 right-0 mt-1 bg-white border border-stone-200 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto py-1";
+        const buildOpts = () => {
+          menu.innerHTML = "";
+          Array.from(sel.options).forEach((opt, i) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = `w-full text-left px-3 py-2 text-xs font-semibold hover:bg-emerald-50 ${i === sel.selectedIndex ? "bg-emerald-50 text-emerald-800 font-bold" : "text-slate-700"}`;
+            item.textContent = opt.text;
+            item.onclick = (ev) => {
+              ev.stopPropagation();
+              sel.selectedIndex = i;
+              lbl.textContent = opt.text;
+              menu.classList.add("hidden");
+              sel.dispatchEvent(new Event("change"));
+              buildOpts();
+            };
+            menu.appendChild(item);
+          });
+        };
+        buildOpts();
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          document.querySelectorAll("[data-custom-menu]").forEach(m => { if (m !== menu) m.classList.add("hidden"); });
+          menu.classList.toggle("hidden");
+        };
+        menu.setAttribute("data-custom-menu", "1");
+        wrap.append(btn, menu);
+        sel.parentNode.insertBefore(wrap, sel.nextSibling);
+      });
+      document.addEventListener("click", () => {
+        document.querySelectorAll("[data-custom-menu]").forEach(m => m.classList.add("hidden"));
+      });
+    }
+    initCustomSelects();
   </script>
 
   <!-- ==================== ASISTEN AI TANI (SELF-SKILLING AGENT) ==================== -->
