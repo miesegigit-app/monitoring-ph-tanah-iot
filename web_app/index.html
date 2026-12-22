@@ -700,7 +700,7 @@
   </div>
 
   <!-- Bottom Navigation Bar (Always pinned at bottom, never overlaps) -->
-  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-50">
+  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-[55]">
     <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
       <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
@@ -760,6 +760,7 @@
           ? "flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px] transition-all"
           : "flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px] transition-all";
       });
+      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     function setConnState(online) {
@@ -1019,7 +1020,8 @@
         if (s.includes("tomat")) return "🍅";
         if (s.includes("bawang")) return "🧅";
         return "🌱";
-      };
+        if (manual) showToast("Laporan per petak diperbarui!");
+    };
 
       const renderCrops = (list) => {
         document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
@@ -1033,7 +1035,8 @@
             </span>
           </div>
         `).join("");
-      };
+        if (manual) showToast("Laporan per petak diperbarui!");
+    };
 
       renderCrops(matches);
       if (!window._aiCropsFetched) {
@@ -1075,6 +1078,7 @@
         const data = await res.json();
         if (data.reply) el.innerHTML = `<b class="text-emerald-800">Analisis AI:</b> ${data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}`;
       } catch (_) {}
+      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     async function fetchFirebase() {
@@ -1181,12 +1185,14 @@
       inp.value = "";
       renderPlotConfig();
       await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
+      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     window.removePlot = async function(idx) {
       lahanList.splice(idx, 1);
       renderPlotConfig();
       await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
+      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     window.fetchFirebaseHistory = async function() {
@@ -1209,6 +1215,7 @@
           </div>
         `).join("");
       } catch (e) {}
+      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     setInterval(() => { fetchFirebase(); }, 1500);
@@ -1250,7 +1257,8 @@
               addOptBtn(child);
             }
           });
-        };
+          if (manual) showToast("Laporan per petak diperbarui!");
+    };
         const addOptBtn = (opt) => {
           const i = opt.index;
           const item = document.createElement("button");
@@ -1264,15 +1272,18 @@
             menu.classList.add("hidden");
             sel.dispatchEvent(new Event("change"));
             buildOpts();
-          };
+            if (manual) showToast("Laporan per petak diperbarui!");
+    };
           menu.appendChild(item);
-        };
+          if (manual) showToast("Laporan per petak diperbarui!");
+    };
         buildOpts();
         btn.onclick = (ev) => {
           ev.stopPropagation();
           document.querySelectorAll("[data-custom-menu]").forEach(m => { if (m !== menu) m.classList.add("hidden"); });
           menu.classList.toggle("hidden");
-        };
+          if (manual) showToast("Laporan per petak diperbarui!");
+    };
         menu.setAttribute("data-custom-menu", "1");
         wrap.append(btn, menu);
         sel.parentNode.insertBefore(wrap, sel.nextSibling);
@@ -1301,10 +1312,14 @@
   <div id="aiModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end md:items-center justify-center p-3">
     <div class="bg-white border border-stone-200 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
       <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="bot" class="w-5 h-5"></i>
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.18)" stroke="#a7f3d0" stroke-width="1.4"/>
+            <path d="M14 20 V11 M14 15 C14 10 20 8 21 10 C21 14 17 17 14 15 Z" fill="#6ee7b7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M9 8 A7 7 0 0 1 19 8" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
           <div>
-            <p class="text-xs font-extrabold">Sahabat Tani AI</p>
+            <p class="text-xs font-extrabold">Sahabat Tani</p>
             <p class="text-[10px] text-emerald-100">Asisten Pintar Petani</p>
           </div>
         </div>
@@ -1427,7 +1442,8 @@
         }
         autoResizeAiInput();
         input.scrollTop = input.scrollHeight;
-      };
+        if (manual) showToast("Laporan per petak diperbarui!");
+    };
       recognition.onend = () => {
         if (isRecording) {
           try { recognition.start(); } catch (_) {}
@@ -1435,7 +1451,8 @@
           btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
           recognition = null;
         }
-      };
+        if (manual) showToast("Laporan per petak diperbarui!");
+    };
       recognition.start();
     }
 
@@ -1496,7 +1513,8 @@
           faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
           targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
         }
-      };
+        if (manual) showToast("Laporan per petak diperbarui!");
+    };
 
       try {
         const res = await fetch("/api/agent", {
