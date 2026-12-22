@@ -1216,13 +1216,16 @@
       const autoHtml = autoEl ? autoEl.outerHTML : "";
       box.innerHTML = autoHtml + aiHistory.map((m, idx) => {
         if (m.role === "user") {
-          return `<div class="ml-auto max-w-[85%] flex items-end gap-1 justify-end">
-            <button onclick="editAiMessage(${idx})" title="Edit &amp; Ulang" class="text-[10px] text-slate-400 hover:text-emerald-700 px-1">✎</button>
+          return `<div class="ml-auto max-w-[85%] flex items-center gap-1.5 justify-end">
+            <button onclick="editAiMessage(${idx})" title="Edit &amp; Ulang" class="w-7 h-7 rounded-full bg-white border border-stone-200 text-slate-400 hover:text-emerald-700 hover:border-emerald-300 flex items-center justify-center shrink-0 shadow-xs transition-all">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
             <div class="bg-emerald-600 text-white rounded-2xl p-2.5">${m.content.replace(/</g, "&lt;")}</div>
           </div>`;
         }
         return `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700 whitespace-pre-line">${formatAiText(m.content)}</div>`;
       }).join("");
+      if (window.lucide) lucide.createIcons();
       box.scrollTop = box.scrollHeight;
     }
 
@@ -1315,6 +1318,11 @@
       const input = document.getElementById("aiInput");
       const msg = input.value.trim();
       if (!msg) return;
+      if (isRecording) {
+        isRecording = false;
+        if (recognition) recognition.stop();
+        document.getElementById("aiMicBtn")?.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
+      }
       input.value = "";
       finalTranscript = "";
       input.style.height = "auto";
