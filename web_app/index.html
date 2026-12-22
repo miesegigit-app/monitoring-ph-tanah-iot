@@ -1267,18 +1267,17 @@
       recognition.interimResults = true;
       btn.classList.add("bg-rose-100", "text-rose-600", "animate-pulse");
       recognition.onresult = (ev) => {
-        let interim = "";
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          const t = ev.results[i][0].transcript;
-          if (ev.results[i].isFinal) finalTranscript += t + " ";
-          else interim += t;
+        let full = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          full += ev.results[i][0].transcript + " ";
         }
-        input.value = (finalTranscript + interim).trimStart();
+        input.value = (finalTranscript + full).trimStart();
         autoResizeAiInput();
         input.scrollTop = input.scrollHeight;
       };
       recognition.onend = () => {
         if (isRecording) {
+          finalTranscript = input.value ? input.value + " " : "";
           try { recognition.start(); } catch (_) {}
         } else {
           btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
