@@ -46,9 +46,9 @@
             <p class="text-[11px] text-slate-500">Halo, Pak Tani</p>
           </div>
         </div>
-        <button id="demoBtn" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-stone-200 text-slate-600 shadow-sm hover:bg-stone-100">
-          Demo: Mati
-        </button>
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+          Mode Live
+        </span>
       </header>
 
       <!-- Bento Grid Command Center Layout (Light Futuristic) -->
@@ -674,8 +674,7 @@
 
     const STORAGE_KEY = "soil_ph_logbook_v3";
 
-    let demoMode = false;
-    let currentData = { ph: 6.5, status: "Netral", suhu: 27.4, kelembapan: 68, ec: 120, n: "Cukup", p: "Sedang", k: "Tinggi", petak: "Petak Utara" };
+    let currentData = {};
     let lastPayloadJson = "";
     let lastDataTime = 0;
     let lahanList = ["Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"];
@@ -993,7 +992,6 @@
     };
 
     async function fetchFirebase() {
-      if (demoMode) return;
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
         const data = await res.json();
@@ -1010,13 +1008,6 @@
         } else setConnState(false);
       } catch (e) { setConnState(false); }
     }
-
-    document.getElementById("demoBtn").addEventListener("click", () => {
-      demoMode = !demoMode;
-      document.getElementById("demoBtn").textContent = demoMode ? "Demo: Aktif" : "Demo: Mati";
-      setConnState(demoMode);
-      if (demoMode) updateUI({ ph: (Math.random() * 4 + 4.5).toFixed(1), kelembapan: Math.floor(Math.random() * 40 + 40), suhu: 27.4 });
-    });
 
     document.getElementById("speakBtn").addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
@@ -1127,7 +1118,7 @@
       } catch (e) {}
     };
 
-    setInterval(() => { if (!demoMode) fetchFirebase(); }, 1500);
+    setInterval(() => { fetchFirebase(); }, 1500);
     renderLogbook();
     renderPlotConfig();
     fetchFirebase();
