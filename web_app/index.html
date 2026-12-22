@@ -1202,7 +1202,7 @@
         return `<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white">${htmlRows}</table></div>`;
       });
       return txt
-        .replace(/^#{1,4}\s+(.+)$/gm, '<b class="text-emerald-900 block mt-1.5">$1</b>')
+        .replace(/(^|\n|<\/div>)\s*#{1,6}\s+([^\n<]+)/g, '$1<b class="text-emerald-900 block mt-2">$2</b>')
         .replace(/^&gt;\s*(.+)$/gm, '<div class="border-l-2 border-emerald-400 pl-2 text-slate-600 my-0.5">$1</div>')
         .replace(/^---$/gm, '')
         .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
