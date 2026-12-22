@@ -199,47 +199,47 @@
         </div>
       </div>
 
-      <!-- Ringkasan Pembacaan Terakhir (6-Column Bento Strip) -->
+      <!-- Ringkasan Pembacaan Terakhir (6-Column Bento Strip - Live Sync) -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="text-xs font-bold text-slate-700">Ringkasan Pembacaan Terakhir</h3>
-          <span class="text-[11px] text-slate-400">Terakhir: Hari Ini</span>
+          <span id="berandaLastTime" class="text-[11px] text-slate-400">Menunggu data...</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
           <!-- Skor Tanah -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center gap-2.5">
             <svg viewBox="0 0 36 36" class="w-10 h-10 shrink-0">
               <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.5"/>
-              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="86, 100"/>
+              <path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="86, 100"/>
             </svg>
             <div>
               <p class="text-[10px] text-slate-500">Skor Tanah</p>
-              <p class="text-sm font-extrabold text-slate-800">86<span class="text-[10px] font-normal text-slate-400">/100</span></p>
-              <p class="text-[10px] font-semibold text-emerald-600">Sangat Subur</p>
+              <p class="text-sm font-extrabold text-slate-800"><span id="berandaScore">--</span><span class="text-[10px] font-normal text-slate-400">/100</span></p>
+              <p id="berandaScoreLabel" class="text-[10px] font-semibold text-emerald-600">-</p>
             </div>
           </div>
           <!-- pH Tanah -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">pH Tanah</p>
-            <p class="text-base font-extrabold text-slate-800 mt-0.5">6.4</p>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Ideal / Netral</span>
+            <p id="berandaPh" class="text-base font-extrabold text-slate-800 mt-0.5">--</p>
+            <span id="berandaPhStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
           </div>
           <!-- Kelembapan -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">Kelembapan</p>
-            <p class="text-base font-extrabold text-slate-800 mt-0.5">68%</p>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">Cukup Lembap</span>
+            <p id="berandaMoist" class="text-base font-extrabold text-slate-800 mt-0.5">--%</p>
+            <span id="berandaMoistStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">-</span>
           </div>
           <!-- Suhu Tanah -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">Suhu Tanah</p>
-            <p class="text-base font-extrabold text-slate-800 mt-0.5">27.2°C</p>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Suhu Normal</span>
+            <p id="berandaTemp" class="text-base font-extrabold text-slate-800 mt-0.5">--°C</p>
+            <span id="berandaTempStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
           </div>
           <!-- Nutrisi NPK -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">Nutrisi NPK</p>
-            <p class="text-sm font-extrabold text-emerald-700 mt-0.5">Optimal</p>
+            <p id="berandaNpk" class="text-xs font-extrabold text-emerald-700 mt-0.5">-</p>
             <div class="flex items-center gap-1 mt-1.5 text-[9px] font-bold text-slate-500">
               <span>N</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
               <span>P</span><span class="h-1.5 flex-1 rounded-full bg-emerald-400"></span>
@@ -618,6 +618,24 @@
       document.getElementById("tempVal").textContent = `${suhu.toFixed(1)} °C`;
       document.getElementById("ecVal").innerHTML = `${currentData.ec ?? 120} <span class="text-xs font-semibold">µS</span>`;
       document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("id-ID");
+
+      // Sinkronkan kartu Ringkasan di Beranda dengan data live alat
+      const bPh = document.getElementById("berandaPh");
+      if (bPh) {
+        const statusPh = data.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa");
+        const score = Math.max(30, Math.min(98, Math.round(100 - Math.abs(ph - 6.8) * 18)));
+        bPh.textContent = ph.toFixed(1);
+        document.getElementById("berandaPhStatus").textContent = statusPh;
+        document.getElementById("berandaMoist").textContent = `${moist}%`;
+        document.getElementById("berandaMoistStatus").textContent = moist >= 60 ? "Cukup Lembap" : moist >= 35 ? "Sedang" : "Kering";
+        document.getElementById("berandaTemp").textContent = `${temp.toFixed(1)}°C`;
+        document.getElementById("berandaTempStatus").textContent = temp <= 35 ? "Suhu Normal" : "Panas";
+        document.getElementById("berandaNpk").textContent = data.n ? `N:${data.n} P:${data.p}` : "Optimal";
+        document.getElementById("berandaScore").textContent = score;
+        document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
+        document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
+        document.getElementById("berandaLastTime").textContent = "Terakhir: " + new Date().toLocaleTimeString("id-ID");
+      }
 
       // Dynamic SVG needles & thermometer
       const phAngle = ((Math.max(0, Math.min(14, ph)) - 7) / 7) * 80;
