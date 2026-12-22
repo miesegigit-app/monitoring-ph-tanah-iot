@@ -305,15 +305,68 @@
         </div>
       </div>
 
-      <!-- Skor Kesehatan Tanah Banner -->
-      <div class="bg-gradient-to-r from-emerald-800 to-emerald-600 text-white rounded-3xl p-4 shadow-md">
-        <p class="text-xs font-semibold text-emerald-100">Skor Kesehatan Tanah</p>
-        <div class="flex items-baseline gap-2.5 mt-1">
-          <span id="healthScoreVal" class="text-4xl font-black">--</span>
-          <span class="text-sm text-emerald-200 font-bold">/100</span>
-          <span id="healthLabel" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">Menunggu</span>
+      <!-- Skor Kesehatan Tanah + Dynamic 3D Soil Cross-Section -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 md:p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 flex items-center gap-4">
+          <div class="relative w-20 h-20 shrink-0">
+            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
+              <path id="analisisScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.2" stroke-dasharray="0, 100"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="healthScoreVal" class="text-xl font-black text-slate-900 leading-none">--</span>
+              <span class="text-[9px] text-slate-400 font-bold">/100</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-slate-500">Skor Kesehatan Tanah</p>
+            <span id="healthLabel" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Menunggu</span>
+            <p id="healthDesc" class="text-[11px] text-slate-500 mt-1">Menunggu data sensor dari alat...</p>
+          </div>
         </div>
-        <p id="healthDesc" class="text-[11px] text-emerald-100 mt-1.5">Menunggu data sensor dari alat...</p>
+
+        <!-- Dynamic 3D Soil Cross-Section (0cm - 30cm) -->
+        <div class="md:col-span-3 flex items-center justify-center">
+          <svg viewBox="0 0 180 135" class="w-36 h-28 drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="80,122 138,93 138,76 80,105" fill="#451a03"/>
+            <polygon points="80,122 22,93 22,76 80,105" fill="#78350f"/>
+            <polygon points="80,105 138,76 138,60 80,89" fill="#92400e"/>
+            <polygon points="80,105 22,76 22,60 80,89" fill="#b45309"/>
+            <!-- Top Surface (Changes color dynamically: Kering / Lembab / Basah) -->
+            <polygon id="soilTopSurface" points="80,89 138,60 80,31 22,60" fill="#34d399" stroke="#059669" stroke-width="1.5"/>
+            <!-- Cracks for Dry Soil -->
+            <g id="soilCracks" class="hidden" stroke="#78350f" stroke-width="1.4" fill="none" stroke-linecap="round">
+              <path d="M55 58 L74 63 L85 52"/>
+              <path d="M74 63 L82 74 L98 70"/>
+              <path d="M96 50 L108 59 L120 56"/>
+            </g>
+            <!-- Water Droplets for Wet Soil -->
+            <g id="soilDroplets" class="hidden" fill="#0284c7" opacity="0.85">
+              <circle cx="62" cy="56" r="2.5"/>
+              <circle cx="94" cy="50" r="2.8"/>
+              <circle cx="80" cy="68" r="2.2"/>
+            </g>
+            <!-- Depth Scale -->
+            <g font-size="8" fill="#64748b" font-weight="600">
+              <line x1="142" y1="60" x2="148" y2="60" stroke="#94a3b8"/>
+              <text x="150" y="63">0 cm</text>
+              <line x1="142" y1="76" x2="148" y2="76" stroke="#94a3b8"/>
+              <text x="150" y="79">10 cm</text>
+              <line x1="142" y1="93" x2="148" y2="93" stroke="#94a3b8"/>
+              <text x="150" y="96">20 cm</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Analisis AI Cepat -->
+        <div class="md:col-span-4 bg-stone-50 border border-stone-200 rounded-2xl p-3">
+          <p class="text-[10px] font-bold text-emerald-700 flex items-center gap-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Analisis AI Cepat
+          </p>
+          <p id="analisisAiSummary" class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+            Menunggu pembacaan sensor untuk menyusun ringkasan kondisi lahan.
+          </p>
+        </div>
       </div>
 
       <!-- 2x2 Sensor Cards with Matching Visual Gauges & Icons (4-col on Desktop/TV) -->
@@ -635,6 +688,36 @@
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
         document.getElementById("berandaLastTime").textContent = "Terakhir: " + new Date().toLocaleTimeString("id-ID");
+
+        // Update Visual Tanah 3D Dinamis di Halaman Analisis
+        const soilTop = document.getElementById("soilTopSurface");
+        const soilCracks = document.getElementById("soilCracks");
+        const soilDroplets = document.getElementById("soilDroplets");
+        const aRing = document.getElementById("analisisScoreRing");
+        const aSummary = document.getElementById("analisisAiSummary");
+        if (soilTop && aRing) {
+          aRing.setAttribute("stroke-dasharray", `${score}, 100`);
+          aRing.setAttribute("stroke", score >= 75 ? "#10b981" : score >= 50 ? "#f59e0b" : "#ef4444");
+          if (moist < 40) {
+            soilTop.setAttribute("fill", "#d6b88d");
+            soilTop.setAttribute("stroke", "#92400e");
+            soilCracks?.classList.remove("hidden");
+            soilDroplets?.classList.add("hidden");
+          } else if (moist > 80) {
+            soilTop.setAttribute("fill", "#38bdf8");
+            soilTop.setAttribute("stroke", "#0284c7");
+            soilCracks?.classList.add("hidden");
+            soilDroplets?.classList.remove("hidden");
+          } else {
+            soilTop.setAttribute("fill", "#34d399");
+            soilTop.setAttribute("stroke", "#059669");
+            soilCracks?.classList.add("hidden");
+            soilDroplets?.classList.add("hidden");
+          }
+          if (aSummary) {
+            aSummary.textContent = `pH ${ph.toFixed(1)} (${statusPh}), kelembapan ${moist}% (${moist < 40 ? "Kering — perlu pengairan" : moist > 80 ? "Sangat Basah — periksa drainase" : "Lembab ideal"}), suhu ${suhu.toFixed(1)}°C.`;
+          }
+        }
       }
 
       // Dynamic SVG needles & thermometer
