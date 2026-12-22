@@ -1243,24 +1243,42 @@
     }
 
     let recognition = null;
+    let isRecording = false;
+    let finalTranscript = "";
     function toggleVoiceInput() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) return alert("Browser ini belum mendukung rekam suara.");
       const btn = document.getElementById("aiMicBtn");
-      if (recognition) {
-        recognition.stop();
+      const input = document.getElementById("aiInput");
+      if (isRecording) {
+        isRecording = false;
+        if (recognition) recognition.stop();
+        btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
         return;
       }
+      isRecording = true;
+      finalTranscript = input.value ? input.value + " " : "";
       recognition = new SpeechRec();
       recognition.lang = "id-ID";
-      recognition.interimResults = false;
+      recognition.continuous = true;
+      recognition.interimResults = true;
       btn.classList.add("bg-rose-100", "text-rose-600", "animate-pulse");
       recognition.onresult = (ev) => {
-        document.getElementById("aiInput").value = ev.results[0][0].transcript;
+        let interim = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTranscript += t + " ";
+          else interim += t;
+        }
+        input.value = (finalTranscript + interim).trimStart();
       };
       recognition.onend = () => {
-        btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
-        recognition = null;
+        if (isRecording) {
+          try { recognition.start(); } catch (_) {}
+        } else {
+          btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
+          recognition = null;
+        }
       };
       recognition.start();
     }
