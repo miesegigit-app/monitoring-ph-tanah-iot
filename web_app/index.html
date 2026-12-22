@@ -246,12 +246,28 @@
               <span>K</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
             </div>
           </div>
-          <!-- Jadwal Pupuk -->
+        <!-- Jadwal Pupuk -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">Jadwal Pupuk</p>
             <p class="text-sm font-extrabold text-slate-800 mt-0.5">3 Hari Lagi</p>
             <p class="text-[10px] text-slate-400 mt-1">(NPK Phonska)</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Pesan Otomatis dari Sahabat Tani AI -->
+      <div onclick="toggleAiChat()" class="cursor-pointer bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-3xl p-4 shadow-sm hover:shadow-md transition-all flex items-start gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="bot" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold text-emerald-900">Pesan dari Sahabat Tani AI</p>
+            <span class="text-[10px] font-bold text-emerald-700">Tanya AI →</span>
+          </div>
+          <p id="berandaAiNote" class="text-xs text-slate-700 mt-1 leading-relaxed">
+            Halo Pak Tani, saya sedang memantau kondisi lahan Anda. Begitu alat mengirim data, saya akan langsung memberi kesimpulan di sini.
+          </p>
         </div>
       </div>
 
@@ -694,6 +710,15 @@
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
         document.getElementById("berandaLastTime").textContent = "Terakhir: " + new Date().toLocaleTimeString("id-ID");
+
+        // Update Pesan Otomatis dari Sahabat Tani AI di Beranda
+        const aiNote = document.getElementById("berandaAiNote");
+        if (aiNote) {
+          const petakNama = currentData.petak || "lahan Anda";
+          const saranAir = moist < 40 ? "tanah cukup kering, sebaiknya segera lakukan penyiraman" : moist > 80 ? "tanah sangat basah, pastikan saluran drainase lancar agar akar tidak busuk" : "kelembapan tanah sudah pas dan subur";
+          const saranPh = ph < 6.0 ? "pH agak asam, bisa tambahkan kapur dolomit secukupnya" : ph > 7.5 ? "pH cenderung basa, kurangi kapur dan perbanyak bahan organik" : "pH tanah sudah ideal untuk tanaman";
+          aiNote.innerHTML = `Halo Pak Tani, dari hasil alat ukur di <b>${petakNama}</b>: pH tanah <b>${ph.toFixed(1)} (${statusPh})</b> dan kelembapan <b>${moist}%</b>. Kondisi saat ini ${saranAir}, serta ${saranPh}.`;
+        }
 
         // Update Visual Tanah 3D Dinamis di Halaman Analisis
         const soilTop = document.getElementById("soilTopSurface");
