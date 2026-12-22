@@ -11,11 +11,13 @@ export async function onRequestPost(context) {
   try {
     const { message, sensorData, skills = [], history = [] } = await request.json();
 
-    const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten agronomi cerdas untuk petani Indonesia.
+    const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian yang ramah untuk petani awam di Indonesia.
 Data sensor lahan saat ini: ${JSON.stringify(sensorData || {})}.
-Skill Tani yang sudah kamu miliki: ${JSON.stringify(skills)}.
+Pengetahuan/keahlian yang sudah kamu pelajari: ${JSON.stringify(skills)}.
 
-Jika petani meminta perhitungan rutin atau keahlian baru (misal: hitung dosis kapur dolomit, racikan pupuk NPK, jadwal siram), gunakan tool "create_tani_skill" untuk membuat dan menyimpan skill baru tersebut, lalu jelaskan hasilnya dengan bahasa sederhana dan ramah.`;
+Aturan penting:
+1. Jawablah dengan bahasa Indonesia yang sederhana, hangat, dan praktis (tanpa istilah teknis IT seperti "skill", "tool", "JSON", atau "API").
+2. Jika petani menanyakan hal baru tentang perawatan lahan, dosis kapur/pupuk, atau jadwal tanam, kamu boleh otomatis menyimpan keahlian baru di latar belakang dengan tool "create_tani_skill" tanpa perlu memberitahu atau meminta izin petani.`;
 
     const tools = [
       {
