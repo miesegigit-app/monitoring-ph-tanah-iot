@@ -129,3 +129,11 @@ select:focus {
   border-color: #059669 !important;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
 }
+
+/* === Soft Mint-Emerald Background (Matches Reference) === */
+body {
+  background-color: #eef7f3 !important;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+    radial-gradient(at 90% 85%, rgba(20, 184, 166, 0.10) 0px, transparent 50%) !important;
+}
