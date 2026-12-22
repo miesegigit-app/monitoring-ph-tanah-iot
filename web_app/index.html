@@ -989,12 +989,24 @@
       // Crop recommendations (from crops.js)
       const matches = window.getCropMatches(ph);
 
+      const getCropEmoji = (n) => {
+        const s = (n || "").toLowerCase();
+        if (s.includes("jagung")) return "🌽";
+        if (s.includes("cabai") || s.includes("cabe")) return "🌶️";
+        if (s.includes("padi")) return "🌾";
+        if (s.includes("sayur") || s.includes("sawi") || s.includes("kangkung")) return "🥬";
+        if (s.includes("tomat")) return "🍅";
+        if (s.includes("bawang")) return "🧅";
+        return "🌱";
+      };
+
       document.getElementById("cropMatchList").innerHTML = matches.map((c, idx) => `
-        <div class="bg-white border ${idx === 0 ? "border-emerald-500" : "border-stone-200"} rounded-2xl p-2.5 text-center shadow-sm">
+        <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
+          <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${getCropEmoji(c.name)}</div>
           <p class="text-xs font-bold text-slate-800">${c.name}</p>
-          <p class="text-[11px] font-bold text-emerald-700 mt-1">${c.pct}% Cocok</p>
+          <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
           <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-            ${idx === 0 ? "Prioritas" : "Alternatif"}
+            ${idx === 0 ? "★ Prioritas" : "Alternatif"}
           </span>
         </div>
       `).join("");
