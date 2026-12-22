@@ -677,7 +677,14 @@
     let currentData = {};
     let lastPayloadJson = "";
     let lastDataTime = 0;
-    let lahanList = ["Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"];
+    let lahanList = JSON.parse(localStorage.getItem("sahabat_tani_lahan") || "[]");
+    fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`).then(r => r.json()).then(arr => {
+      if (Array.isArray(arr)) {
+        lahanList = arr;
+        localStorage.setItem("sahabat_tani_lahan", JSON.stringify(arr));
+        renderPlotConfig();
+      }
+    }).catch(() => {});
 
     const SCREEN_ORDER = ["beranda", "analisis", "rekomendasi", "riwayat"];
     let currentScreenIdx = 0;
