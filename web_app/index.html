@@ -28,6 +28,8 @@
   <meta name="twitter:image" content="/og-image.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-8 pb-32 md:pb-28 antialiased">
@@ -667,7 +669,7 @@
                 <i data-lucide="satellite" class="w-3 h-3 text-emerald-600"></i> Citra Satelit &amp; Sensor IoT Aktif
               </span>
             </div>
-            <svg id="petaLahanSvg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" class="w-full h-48 rounded-xl border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="petaLahanMap" class="w-full h-52 rounded-xl border border-emerald-200/70 z-10 overflow-hidden"></div>
           </div>
         </div>
 
@@ -1136,42 +1138,29 @@
         </span>
       `).join("");
 
-      const petaSvg = document.getElementById("petaLahanSvg");
-      if (petaSvg) {
+      const petaDiv = document.getElementById("petaLahanMap");
+      if (petaDiv && window.L) {
+        if (!window._leafletMap) {
+          window._leafletMap = L.map("petaLahanMap", { zoomControl: false, attributionControl: false }).setView([-6.9175, 107.6191], 17);
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(window._leafletMap);
+          window._leafletLayer = L.layerGroup().addTo(window._leafletMap);
+        }
+        window._leafletLayer.clearLayers();
         const activeName = (currentData && currentData.petak) || lahanList[0] || "";
-        const presets = [
-          { x: 58, y: 28, w: 102, h: 60 },
-          { x: 174, y: 42, w: 86, h: 56 },
-          { x: 48, y: 98, w: 96, h: 58 },
-          { x: 158, y: 108, w: 72, h: 54 },
-          { x: 242, y: 74, w: 72, h: 82 }
-        ];
-        const plotsHtml = lahanList.map((name, idx) => {
-          const p = presets[idx % presets.length];
+        const offsets = [[0, 0], [0.0004, 0.0005], [-0.0004, 0.0004], [0.0003, -0.0005], [-0.0003, -0.0004]];
+        lahanList.forEach((name, idx) => {
+          const off = offsets[idx % offsets.length];
           const isActive = name === activeName;
-          return `
-            <g transform="rotate(-12 180 95)">
-              <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"
-                fill="${isActive ? "#ecfdf5" : "#f8fafc"}"
-                stroke="${isActive ? "#10b981" : "#cbd5e1"}"
-                stroke-width="${isActive ? "2" : "1.5"}"/>
-              <circle cx="${p.x + p.w / 2}" cy="${p.y + p.h * 0.35}" r="${isActive ? 6 : 4.5}" fill="${isActive ? "#059669" : "#64748b"}"/>
-              ${isActive ? `<circle cx="${p.x + p.w / 2}" cy="${p.y + p.h * 0.35}" r="10" fill="none" stroke="#34d399" stroke-width="1.2" class="animate-ping"/>` : ""}
-              <text x="${p.x + p.w / 2}" y="${p.y + p.h * 0.72}" text-anchor="middle" font-size="9" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#065f46" : "#475569"}">${name}</text>
-            </g>`;
-        }).join("");
-        petaSvg.innerHTML = `
-          <defs>
-            <linearGradient id="satBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#d9ead3"/><stop offset="50%" stop-color="#c5dfb8"/><stop offset="100%" stop-color="#e2dcc8"/>
-            </linearGradient>
-          </defs>
-          <rect width="360" height="190" fill="url(#satBg)"/>
-          <path d="M0 35 Q90 22 180 42 T360 28" fill="none" stroke="#93c5fd" stroke-width="5" opacity="0.7"/>
-          <path d="M0 155 Q120 135 240 160 T360 148" fill="none" stroke="#d6d3d1" stroke-width="6" opacity="0.8"/>
-          <path d="M0 95 Q110 75 210 105 T360 88" fill="none" stroke="#a3be8c" stroke-width="1.2" stroke-dasharray="4 3"/>
-          ${plotsHtml}
-        `;
+          const marker = L.circleMarker([-6.9175 + off[0], 107.6191 + off[1]], {
+            radius: isActive ? 10 : 7,
+            color: isActive ? "#10b981" : "#64748b",
+            fillColor: isActive ? "#34d399" : "#cbd5e1",
+            fillOpacity: 0.9,
+            weight: 3
+          }).bindTooltip(name, { permanent: true, direction: "top", offset: [0, -8] });
+          window._leafletLayer.addLayer(marker);
+        });
+        setTimeout(() => window._leafletMap.invalidateSize(), 200);
       }
     }
 
@@ -1241,21 +1230,33 @@
         menu.className = "hidden absolute left-0 right-0 mt-1 bg-white border border-stone-200 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto py-1";
         const buildOpts = () => {
           menu.innerHTML = "";
-          Array.from(sel.options).forEach((opt, i) => {
-            const item = document.createElement("button");
-            item.type = "button";
-            item.className = `w-full text-left px-3 py-2 text-xs font-semibold hover:bg-emerald-50 ${i === sel.selectedIndex ? "bg-emerald-50 text-emerald-800 font-bold" : "text-slate-700"}`;
-            item.textContent = opt.text;
-            item.onclick = (ev) => {
-              ev.stopPropagation();
-              sel.selectedIndex = i;
-              lbl.textContent = opt.text;
-              menu.classList.add("hidden");
-              sel.dispatchEvent(new Event("change"));
-              buildOpts();
-            };
-            menu.appendChild(item);
+          Array.from(sel.children).forEach((child) => {
+            if (child.tagName === "OPTGROUP") {
+              const hdr = document.createElement("div");
+              hdr.className = "px-3 py-1 bg-stone-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider sticky top-0";
+              hdr.textContent = child.label;
+              menu.appendChild(hdr);
+              Array.from(child.children).forEach(opt => addOptBtn(opt));
+            } else if (child.tagName === "OPTION") {
+              addOptBtn(child);
+            }
           });
+        };
+        const addOptBtn = (opt) => {
+          const i = opt.index;
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = `w-full text-left px-3 py-2 text-xs font-semibold hover:bg-emerald-50 ${i === sel.selectedIndex ? "bg-emerald-50 text-emerald-800 font-bold" : "text-slate-700"}`;
+          item.textContent = opt.text;
+          item.onclick = (ev) => {
+            ev.stopPropagation();
+            sel.selectedIndex = i;
+            lbl.textContent = opt.text;
+            menu.classList.add("hidden");
+            sel.dispatchEvent(new Event("change"));
+            buildOpts();
+          };
+          menu.appendChild(item);
         };
         buildOpts();
         btn.onclick = (ev) => {
