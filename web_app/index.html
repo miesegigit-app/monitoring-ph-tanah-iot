@@ -1022,12 +1022,24 @@
       document.getElementById("stepPlan").innerHTML = steps.join("");
     }
 
-    window.diagnoseSymptom = function(sym) {
+    window.diagnoseSymptom = async function(sym) {
       const el = document.getElementById("symptomResult");
       el.classList.remove("hidden");
-      if (sym === "kuning") el.textContent = currentData.ph < 5.8 ? "Saran: Daun menguning karena tanah asam menghambat pupuk. Taburkan dolomit dulu." : "Saran: Daun menguning tanda kurang Nitrogen (N) atau drainase tergenang.";
-      else if (sym === "kerdil") el.textContent = "Saran: Tanaman kerdil karena pH belum ideal atau kurang Fosfor (P). Tambahkan kompos/pupuk akar.";
-      else el.textContent = currentData.kelembapan > 80 ? "Saran: Layu padahal tanah basah menandakan akar tergenang. Kurangi air!" : "Saran: Layu karena kurang air. Siram secukupnya pagi/sore.";
+      let fallback = "";
+      if (sym === "kuning") fallback = currentData.ph < 5.8 ? "Saran: Daun menguning karena tanah asam menghambat pupuk. Taburkan dolomit dulu." : "Saran: Daun menguning tanda kurang Nitrogen (N) atau drainase tergenang.";
+      else if (sym === "kerdil") fallback = "Saran: Tanaman kerdil karena pH belum ideal atau kurang Fosfor (P). Tambahkan kompos/pupuk akar.";
+      else fallback = currentData.kelembapan > 80 ? "Saran: Layu padahal tanah basah menandakan akar tergenang. Kurangi air!" : "Saran: Layu karena kurang air. Siram secukupnya pagi/sore.";
+      el.textContent = fallback;
+
+      try {
+        const res = await fetch("/api/agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "symptom", message: sym, sensorData: currentData })
+        });
+        const data = await res.json();
+        if (data.reply) el.innerHTML = `<b class="text-emerald-800">Analisis AI:</b> ${data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}`;
+      } catch (_) {}
     };
 
     async function fetchFirebase() {

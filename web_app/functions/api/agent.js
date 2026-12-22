@@ -30,6 +30,25 @@ export async function onRequestPost(context) {
       }
     } catch (_) {}
 
+    if (mode === 'symptom') {
+      const sym = message || 'kuning';
+      const symPrompt = `Petani melihat gejala daun "${sym}" pada tanaman dengan kondisi tanah LIVE: ${JSON.stringify(liveFirebase)}.
+Berikan diagnosis singkat & 2 langkah penanganan praktis untuk petani Indonesia dalam bahasa sederhana (maksimal 2-3 kalimat, tanpa tanda # atau *).`;
+      const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+      for (const m of models) {
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+          body: JSON.stringify({ model: m, messages: [{ role: 'user', content: symPrompt }], temperature: 0.4 })
+        });
+        if (!r.ok) continue;
+        const d = await r.json();
+        const reply = d.choices?.[0]?.message?.content || '';
+        if (reply) return new Response(JSON.stringify({ reply }), { headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({ reply: '' }), { headers: { 'Content-Type': 'application/json' } });
+    }
+
     if (mode === 'guide') {
       const targetCrop = message || 'Cabai Merah';
       const guidePrompt = `Petani ingin menanam "${targetCrop}" pada kondisi tanah LIVE saat ini: ${JSON.stringify(liveFirebase)}.
