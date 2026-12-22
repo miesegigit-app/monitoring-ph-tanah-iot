@@ -871,9 +871,17 @@
       box.scrollTop = box.scrollHeight;
 
       const sensorData = {
+        petakAktif: document.getElementById("activePlot")?.textContent || document.getElementById("plotSelect")?.value || "-",
+        statusAlat: document.getElementById("connText")?.textContent || "-",
+        waktuUpdate: document.getElementById("lastUpdate")?.textContent || "-",
         ph: document.getElementById("phValue")?.textContent || "-",
+        statusPh: document.getElementById("phStatus")?.textContent || "-",
         kelembapan: document.getElementById("moistValue")?.textContent || "-",
-        suhu: document.getElementById("tempValue")?.textContent || "-"
+        suhuTanah: document.getElementById("tempValue")?.textContent || "-",
+        nitrogen: document.getElementById("npkN")?.textContent || "-",
+        fosfor: document.getElementById("npkP")?.textContent || "-",
+        kalium: document.getElementById("npkK")?.textContent || "-",
+        ec: document.getElementById("ecValue")?.textContent || "-"
       };
 
       try {
