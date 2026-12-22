@@ -760,7 +760,6 @@
           ? "flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px] transition-all"
           : "flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px] transition-all";
       });
-      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     function setConnState(online) {
@@ -1020,8 +1019,7 @@
         if (s.includes("tomat")) return "🍅";
         if (s.includes("bawang")) return "🧅";
         return "🌱";
-        if (manual) showToast("Laporan per petak diperbarui!");
-    };
+      };
 
       const renderCrops = (list) => {
         document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
@@ -1035,8 +1033,7 @@
             </span>
           </div>
         `).join("");
-        if (manual) showToast("Laporan per petak diperbarui!");
-    };
+      };
 
       renderCrops(matches);
       if (!window._aiCropsFetched) {
@@ -1078,7 +1075,6 @@
         const data = await res.json();
         if (data.reply) el.innerHTML = `<b class="text-emerald-800">Analisis AI:</b> ${data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}`;
       } catch (_) {}
-      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     async function fetchFirebase() {
@@ -1185,14 +1181,12 @@
       inp.value = "";
       renderPlotConfig();
       await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
-      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     window.removePlot = async function(idx) {
       lahanList.splice(idx, 1);
       renderPlotConfig();
       await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
-      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     window.fetchFirebaseHistory = async function() {
@@ -1215,7 +1209,6 @@
           </div>
         `).join("");
       } catch (e) {}
-      if (manual) showToast("Laporan per petak diperbarui!");
     };
 
     setInterval(() => { fetchFirebase(); }, 1500);
@@ -1257,8 +1250,7 @@
               addOptBtn(child);
             }
           });
-          if (manual) showToast("Laporan per petak diperbarui!");
-    };
+        };
         const addOptBtn = (opt) => {
           const i = opt.index;
           const item = document.createElement("button");
@@ -1272,18 +1264,15 @@
             menu.classList.add("hidden");
             sel.dispatchEvent(new Event("change"));
             buildOpts();
-            if (manual) showToast("Laporan per petak diperbarui!");
-    };
+          };
           menu.appendChild(item);
-          if (manual) showToast("Laporan per petak diperbarui!");
-    };
+        };
         buildOpts();
         btn.onclick = (ev) => {
           ev.stopPropagation();
           document.querySelectorAll("[data-custom-menu]").forEach(m => { if (m !== menu) m.classList.add("hidden"); });
           menu.classList.toggle("hidden");
-          if (manual) showToast("Laporan per petak diperbarui!");
-    };
+        };
         menu.setAttribute("data-custom-menu", "1");
         wrap.append(btn, menu);
         sel.parentNode.insertBefore(wrap, sel.nextSibling);
@@ -1442,8 +1431,7 @@
         }
         autoResizeAiInput();
         input.scrollTop = input.scrollHeight;
-        if (manual) showToast("Laporan per petak diperbarui!");
-    };
+      };
       recognition.onend = () => {
         if (isRecording) {
           try { recognition.start(); } catch (_) {}
@@ -1451,8 +1439,7 @@
           btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
           recognition = null;
         }
-        if (manual) showToast("Laporan per petak diperbarui!");
-    };
+      };
       recognition.start();
     }
 
@@ -1513,8 +1500,7 @@
           faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
           targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
         }
-        if (manual) showToast("Laporan per petak diperbarui!");
-    };
+      };
 
       try {
         const res = await fetch("/api/agent", {
