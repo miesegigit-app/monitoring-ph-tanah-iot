@@ -1017,8 +1017,25 @@
         }
 
         const rawReply = data.reply || data.error || "Terjadi kesalahan.";
-        const formattedReply = rawReply
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        let formattedReply = rawReply
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        // Ubah tabel Markdown (| ... |) menjadi tabel HTML dengan sekat jelas
+        formattedReply = formattedReply.replace(/((?:^\|.+\|\s*\n)+)/gm, (block) => {
+          const rows = block.trim().split("\n").filter(r => !/^\|[\s\-:|]+\|$/.test(r.trim()));
+          if (!rows.length) return block;
+          const htmlRows = rows.map((r, idx) => {
+            const cells = r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+            const tag = idx === 0 ? "th" : "td";
+            const cls = idx === 0
+              ? "border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left"
+              : "border border-stone-300 px-2 py-1 text-slate-700";
+            return `<tr>${cells.map(c => `<${tag} class="${cls}">${c}</${tag}>`).join("")}</tr>`;
+          }).join("");
+          return `<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white">${htmlRows}</table></div>`;
+        });
+
+        formattedReply = formattedReply
           .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
           .replace(/\*(.+?)\*/g, "<i>$1</i>")
           .replace(/^[\*\-]\s+/gm, "• ");
