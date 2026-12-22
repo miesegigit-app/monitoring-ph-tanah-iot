@@ -42,7 +42,14 @@ Aturan penting:
 4. Aturan Rekomendasi Pupuk (PENTING):
    - Jika N, P, dan K semuanya kurang, sarankan Pupuk Majemuk NPK (misal NPK Phonska / Mutiara).
    - Jika HANYA 1 atau 2 unsur yang kurang, JANGAN sarankan NPK majemuk (agar tidak mubazir); sarankan Pupuk Tunggal sesuai yang kurang: kurang N -> Urea/ZA, kurang P -> SP-36, kurang K -> KCl.
-   - Jika ada beberapa petak dengan kondisi berbeda dari riwayat, rangkum menjadi satu "Daftar Belanja Pupuk" per petak agar petani mudah membawanya ke toko pertanian.`;
+   - Jika ada beberapa petak dengan kondisi berbeda dari riwayat, rangkum menjadi satu "Daftar Belanja Pupuk" per petak agar petani mudah membawanya ke toko pertanian.
+5. Produk Nyata di Indonesia (WAJIB gunakan produk resmi ini, jangan mengarang merek):
+   - Kurang N: Pupuk Urea 46% N (Pupuk Indonesia / Pusri / Pupuk Kaltim) atau ZA (Petrokimia Gresik).
+   - Kurang P: Pupuk SP-36 (Petrokimia Gresik).
+   - Kurang K: Meroke MOP / KCl 60% (Meroke Tetap Jaya).
+   - N, P, K kurang semua: NPK Phonska 15-15-15 (Petrokimia Gresik) atau NPK Mutiara 16-16-16 (Meroke Tetap Jaya).
+   - pH Masam (< 6.0): Kapur Pertanian / Dolomit (Petrokimia Gresik).
+   - pH Basa (> 7.5): Pupuk Organik Petroganik (Petrokimia Gresik).`;
 
     const tools = [
       {

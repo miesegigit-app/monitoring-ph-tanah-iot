@@ -525,6 +525,20 @@
         </div>
       </div>
 
+      <!-- Rekomendasi Produk Nyata (Indonesia) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i>
+            Rekomendasi Produk Nyata (Indonesia)
+          </p>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Resmi &amp; Terdaftar</span>
+        </div>
+        <div id="realProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+          <div class="text-slate-400">Menunggu data sensor untuk mencocokkan produk...</div>
+        </div>
+      </div>
+
       <!-- Panduan Pemupukan & Dolomit -->
       <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
         <p class="text-xs font-bold text-slate-800">Panduan Pemupukan & Perawatan</p>
@@ -705,6 +719,39 @@
           aiSummaryMsg.innerHTML = `Halo Pak Tani! Berikut ringkasan otomatis dari alat ukur di <b>${petakNama}</b>:<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white"><tr><th class="border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left">Parameter</th><th class="border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left">Hasil</th></tr><tr><td class="border border-stone-300 px-2 py-1">pH Tanah</td><td class="border border-stone-300 px-2 py-1"><b>${ph.toFixed(1)}</b> (${statusPh})</td></tr><tr><td class="border border-stone-300 px-2 py-1">Kelembapan</td><td class="border border-stone-300 px-2 py-1"><b>${moist}%</b></td></tr><tr><td class="border border-stone-300 px-2 py-1">Suhu Tanah</td><td class="border border-stone-300 px-2 py-1"><b>${suhu.toFixed(1)}°C</b></td></tr></table></div>${saranAir} ${saranPh}`;
         }
         if (aiFabBadge) aiFabBadge.classList.remove("hidden");
+
+        // Update Rekomendasi Produk Nyata (Indonesia) di tab Rekomendasi
+        const prodBox = document.getElementById("realProductsList");
+        if (prodBox) {
+          const prods = [];
+          if (ph < 6.0) {
+            prods.push({ name: "Kapur Pertanian / Dolomit (Petrokimia Gresik)", tag: "Naikkan pH", desc: "Kandungan CaMg(CO₃)₂ resmi untuk menetralkan tanah masam." });
+          } else if (ph > 7.5) {
+            prods.push({ name: "Pupuk Organik Petroganik (Petrokimia Gresik)", tag: "Seimbangkan pH Basa", desc: "Memperbaiki struktur tanah dan membantu menurunkan pH basa." });
+          }
+          const nLow = (d.n || "").toLowerCase().includes("rendah");
+          const pLow = (d.p || "").toLowerCase().includes("rendah");
+          const kLow = (d.k || "").toLowerCase().includes("rendah");
+          if (nLow && pLow && kLow) {
+            prods.push({ name: "NPK Phonska 15-15-15 (Petrokimia Gresik)", tag: "Majemuk Lengkap", desc: "Pupuk majemuk seimbang untuk kebutuhan N, P, dan K bersamaan." });
+          } else {
+            if (nLow) prods.push({ name: "Pupuk Urea 46% N (Pupuk Indonesia / Pusri / Kaltim)", tag: "Pupuk Tunggal N", desc: "Mengatasi kekurangan Nitrogen tanpa membuang P & K." });
+            if (pLow) prods.push({ name: "Pupuk SP-36 (Petrokimia Gresik)", tag: "Pupuk Tunggal P", desc: "36% Fosfat untuk memperkuat perakaran dan pembungaan." });
+            if (kLow) prods.push({ name: "Meroke MOP / KCl 60% (Meroke Tetap Jaya)", tag: "Pupuk Tunggal K", desc: "60% Kalium untuk kualitas buah dan ketahanan tanaman." });
+          }
+          if (!prods.length) {
+            prods.push({ name: "NPK Mutiara 16-16-16 (Meroke Tetap Jaya)", tag: "Perawatan Rutin", desc: "Pupuk majemuk larut air cepat untuk menjaga kesuburan lahan." });
+          }
+          prodBox.innerHTML = prods.map(pr => `
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-bold text-slate-800">${pr.name}</p>
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${pr.tag}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">${pr.desc}</p>
+            </div>
+          `).join("");
+        }
 
         // Update Visual Tanah 3D Dinamis di Halaman Analisis
         const soilTop = document.getElementById("soilTopSurface");
