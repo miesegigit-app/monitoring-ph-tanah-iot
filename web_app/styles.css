@@ -62,3 +62,41 @@
 .anim-node {
   animation: nodePulse 2s ease-in-out infinite;
 }
+
+/* === Cinematic Dynamic Soil Animations (Analisis) === */
+@keyframes dustRise {
+  0% { transform: translateY(0px); opacity: 0.7; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+@keyframes rainDrop {
+  0% { transform: translateY(-14px); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+
+@keyframes lushGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.25)); }
+  50% { filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6)); }
+}
+
+@keyframes heatShimmer {
+  0%, 100% { transform: translateY(0px) scaleY(1); opacity: 0.35; }
+  50% { transform: translateY(-5px) scaleY(1.08); opacity: 0.75; }
+}
+
+.anim-soil-lush {
+  animation: lushGlow 3s ease-in-out infinite;
+}
+
+.anim-dust {
+  animation: dustRise 2.2s ease-out infinite;
+}
+
+.anim-rain {
+  animation: rainDrop 1.4s ease-in infinite;
+}
+
+.anim-heat {
+  animation: heatShimmer 2s ease-in-out infinite;
+}
