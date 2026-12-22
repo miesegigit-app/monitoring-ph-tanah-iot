@@ -1263,21 +1263,23 @@
       finalTranscript = input.value ? input.value + " " : "";
       recognition = new SpeechRec();
       recognition.lang = "id-ID";
-      recognition.continuous = true;
+      recognition.continuous = false;
       recognition.interimResults = true;
       btn.classList.add("bg-rose-100", "text-rose-600", "animate-pulse");
       recognition.onresult = (ev) => {
-        let full = "";
-        for (let i = 0; i < ev.results.length; i++) {
-          full += ev.results[i][0].transcript + " ";
+        const res = ev.results[ev.results.length - 1];
+        const t = res[0].transcript;
+        if (res.isFinal) {
+          finalTranscript = (finalTranscript + t + " ").trimStart();
+          input.value = finalTranscript;
+        } else {
+          input.value = (finalTranscript + t).trimStart();
         }
-        input.value = (finalTranscript + full).trimStart();
         autoResizeAiInput();
         input.scrollTop = input.scrollHeight;
       };
       recognition.onend = () => {
         if (isRecording) {
-          finalTranscript = input.value ? input.value + " " : "";
           try { recognition.start(); } catch (_) {}
         } else {
           btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
