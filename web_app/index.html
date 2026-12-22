@@ -1171,11 +1171,11 @@
           Halo Pak Tani! Ceritakan saja kondisi lahan atau tanaman Bapak/Ibu (misal: <i>"pH tanah 5,2 untuk cabai bagusnya diapakan?"</i>). Saya siap membantu.
         </div>
       </div>
-      <form onsubmit="sendAiMessage(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-1.5 items-center">
+      <form onsubmit="sendAiMessage(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-1.5 items-end">
         <button type="button" id="aiMicBtn" onclick="toggleVoiceInput()" title="Rekam Suara" class="p-2 rounded-xl bg-stone-100 hover:bg-emerald-50 border border-stone-200 text-emerald-700 shrink-0">
           <i data-lucide="mic" class="w-4 h-4"></i>
         </button>
-        <input id="aiInput" type="text" placeholder="Tanya atau rekam suara..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-emerald-500" required />
+        <textarea id="aiInput" rows="1" oninput="autoResizeAiInput()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage(event);}" placeholder="Tanya atau rekam suara..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-emerald-500 resize-none max-h-28 overflow-y-auto" required></textarea>
         <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">Kirim</button>
       </form>
     </div>
@@ -1271,6 +1271,8 @@
           else interim += t;
         }
         input.value = (finalTranscript + interim).trimStart();
+        autoResizeAiInput();
+        input.scrollTop = input.scrollHeight;
       };
       recognition.onend = () => {
         if (isRecording) {
@@ -1301,12 +1303,21 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function autoResizeAiInput() {
+      const el = document.getElementById("aiInput");
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 112) + "px";
+    }
+
     async function sendAiMessage(e) {
       e.preventDefault();
       const input = document.getElementById("aiInput");
       const msg = input.value.trim();
       if (!msg) return;
       input.value = "";
+      finalTranscript = "";
+      input.style.height = "auto";
 
       const box = document.getElementById("aiChatBox");
       box.innerHTML += `<div class="ml-auto max-w-[85%] bg-emerald-600 text-white rounded-2xl p-2.5">${msg}</div>`;
