@@ -628,8 +628,8 @@
         document.getElementById("berandaPhStatus").textContent = statusPh;
         document.getElementById("berandaMoist").textContent = `${moist}%`;
         document.getElementById("berandaMoistStatus").textContent = moist >= 60 ? "Cukup Lembap" : moist >= 35 ? "Sedang" : "Kering";
-        document.getElementById("berandaTemp").textContent = `${temp.toFixed(1)}°C`;
-        document.getElementById("berandaTempStatus").textContent = temp <= 35 ? "Suhu Normal" : "Panas";
+        document.getElementById("berandaTemp").textContent = `${suhu.toFixed(1)}°C`;
+        document.getElementById("berandaTempStatus").textContent = suhu <= 35 ? "Suhu Normal" : "Panas";
         document.getElementById("berandaNpk").textContent = d.n ? `N:${d.n} P:${d.p}` : "Optimal";
         document.getElementById("berandaScore").textContent = score;
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
