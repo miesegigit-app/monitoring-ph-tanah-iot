@@ -38,7 +38,11 @@ Keahlian yang sudah dipelajari: ${JSON.stringify(skills)}.
 Aturan penting:
 1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, dan nama petaknya secara alami seolah kamu melihat langsung hasil alat).
 2. Gunakan bahasa Indonesia yang sopan, hormat, jelas, dan mudah dipahami petani. Selalu sapa dengan "Pak Tani" atau "Bapak/Ibu". DILARANG keras menggunakan panggilan tidak pantas/gaul seperti "Sayang", "Bro", atau "Bestie".
-3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".`;
+3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".
+4. Aturan Rekomendasi Pupuk (PENTING):
+   - Jika N, P, dan K semuanya kurang, sarankan Pupuk Majemuk NPK (misal NPK Phonska / Mutiara).
+   - Jika HANYA 1 atau 2 unsur yang kurang, JANGAN sarankan NPK majemuk (agar tidak mubazir); sarankan Pupuk Tunggal sesuai yang kurang: kurang N -> Urea/ZA, kurang P -> SP-36, kurang K -> KCl.
+   - Jika ada beberapa petak dengan kondisi berbeda dari riwayat, rangkum menjadi satu "Daftar Belanja Pupuk" per petak agar petani mudah membawanya ke toko pertanian.`;
 
     const tools = [
       {
