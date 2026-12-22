@@ -173,27 +173,21 @@
               <span id="connDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-stone-100 text-[11px]">
-              <span class="text-slate-500">Baterai Alat: <strong class="text-emerald-700">88% ⚡</strong></span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">Kalibrasi OK • Siap Uji</span>
+              <span class="text-slate-500">Status Sinkron: <strong class="text-emerald-700">Siap</strong></span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">Kalibrasi OK</span>
             </div>
           </div>
 
-          <!-- Cuaca Mikro Lahan Card -->
-          <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                  <i data-lucide="cloud-sun-rain" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <p class="text-xs font-bold text-slate-800">Cuaca Mikro Lahan</p>
-                  <p class="text-[11px] text-slate-500">26°C Berawan • Potensi Hujan Sore (70%)</p>
-                </div>
+          <!-- Status Lahan Aktif -->
+          <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                <i data-lucide="sprout" class="w-5 h-5"></i>
               </div>
-            </div>
-            <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium flex items-center gap-1.5">
-              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
-              <span>Tunda Pemupukan Tabur (Potensi Air Hanyut)</span>
+              <div>
+                <p class="text-xs font-bold text-slate-800">Pemantauan Lahan Real-time</p>
+                <p class="text-[11px] text-slate-500">Data langsung tersinkron dari sensor IoT</p>
+              </div>
             </div>
           </div>
         </div>
@@ -246,11 +240,11 @@
               <span>K</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
             </div>
           </div>
-          <!-- Jadwal Pupuk -->
+          <!-- EC / Konduktivitas -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
-            <p class="text-[10px] text-slate-500">Jadwal Pupuk</p>
-            <p class="text-sm font-extrabold text-slate-800 mt-0.5">3 Hari Lagi</p>
-            <p class="text-[10px] text-slate-400 mt-1">(NPK Phonska)</p>
+            <p class="text-[10px] text-slate-500">Konduktivitas</p>
+            <p id="berandaEc" class="text-sm font-extrabold text-slate-800 mt-0.5">-- µS</p>
+            <p class="text-[10px] text-slate-400 mt-1">Aktivitas Ion</p>
           </div>
         </div>
       </div>
@@ -753,6 +747,8 @@
         document.getElementById("berandaTemp").textContent = `${suhu.toFixed(1)}°C`;
         document.getElementById("berandaTempStatus").textContent = suhu <= 35 ? "Suhu Normal" : "Panas";
         document.getElementById("berandaNpk").textContent = d.n ? `N:${d.n} P:${d.p}` : "Optimal";
+        const bEc = document.getElementById("berandaEc");
+        if (bEc) bEc.textContent = `${currentData.ec ?? "--"} µS`;
         document.getElementById("berandaScore").textContent = score;
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
@@ -1063,24 +1059,25 @@
       const petaSvg = document.getElementById("petaLahanSvg");
       if (petaSvg) {
         const activeName = (currentData && currentData.petak) || lahanList[0] || "";
-        const cols = Math.min(3, Math.max(1, lahanList.length));
-        const w = Math.floor(310 / cols);
-        const h = lahanList.length > 3 ? 68 : 110;
+        const presets = [
+          { x: 58, y: 28, w: 102, h: 60 },
+          { x: 174, y: 42, w: 86, h: 56 },
+          { x: 48, y: 98, w: 96, h: 58 },
+          { x: 158, y: 108, w: 72, h: 54 },
+          { x: 242, y: 74, w: 72, h: 82 }
+        ];
         const plotsHtml = lahanList.map((name, idx) => {
-          const col = idx % cols;
-          const row = Math.floor(idx / cols);
-          const x = 22 + col * (w + 10);
-          const y = (lahanList.length > 3 ? 20 : 38) + row * (h + 12);
+          const p = presets[idx % presets.length];
           const isActive = name === activeName;
           return `
-            <g>
-              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"
+            <g transform="rotate(-12 180 95)">
+              <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"
                 fill="${isActive ? "#ecfdf5" : "#f8fafc"}"
                 stroke="${isActive ? "#10b981" : "#cbd5e1"}"
                 stroke-width="${isActive ? "2" : "1.5"}"/>
-              <circle cx="${x + w / 2}" cy="${y + h * 0.35}" r="${isActive ? 6 : 4.5}" fill="${isActive ? "#059669" : "#64748b"}"/>
-              ${isActive ? `<circle cx="${x + w / 2}" cy="${y + h * 0.35}" r="10" fill="none" stroke="#34d399" stroke-width="1.2" class="animate-ping"/>` : ""}
-              <text x="${x + w / 2}" y="${y + h * 0.72}" text-anchor="middle" font-size="9.5" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#065f46" : "#475569"}">${name}</text>
+              <circle cx="${p.x + p.w / 2}" cy="${p.y + p.h * 0.35}" r="${isActive ? 6 : 4.5}" fill="${isActive ? "#059669" : "#64748b"}"/>
+              ${isActive ? `<circle cx="${p.x + p.w / 2}" cy="${p.y + p.h * 0.35}" r="10" fill="none" stroke="#34d399" stroke-width="1.2" class="animate-ping"/>` : ""}
+              <text x="${p.x + p.w / 2}" y="${p.y + p.h * 0.72}" text-anchor="middle" font-size="9" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#065f46" : "#475569"}">${name}</text>
             </g>`;
         }).join("");
         petaSvg.innerHTML = `
