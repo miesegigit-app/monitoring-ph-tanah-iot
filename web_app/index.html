@@ -1004,20 +1004,25 @@
 
     async function fetchFirebase() {
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json`);
+        const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json?t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ph !== undefined) {
+          updateUI(data);
           const j = JSON.stringify(data);
           if (j !== lastPayloadJson) {
             lastPayloadJson = j;
             lastDataTime = Date.now();
             setConnState(true);
-            updateUI(data);
           } else if (Date.now() - lastDataTime > 10000) {
             setConnState(false);
           }
-        } else setConnState(false);
-      } catch (e) { setConnState(false); }
+        } else {
+          setConnState(false);
+        }
+      } catch (e) {
+        console.error("fetchFirebase error:", e);
+        setConnState(false);
+      }
     }
 
     document.getElementById("speakBtn").addEventListener("click", () => {
