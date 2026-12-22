@@ -9,7 +9,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const { message, sensorData, skills = [], history = [] } = await request.json();
+    const { message, sensorData, skills = [], history = [], mode = 'chat' } = await request.json();
 
     // Ambil data live langsung dari Firebase Realtime Database
     const FB_URL = 'https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -29,6 +29,31 @@ export async function onRequestPost(context) {
         if (histJson) recentHistory = Object.values(histJson).slice(-5);
       }
     } catch (_) {}
+
+    if (mode === 'crops') {
+      const cropPrompt = `Berdasarkan data sensor tanah LIVE: ${JSON.stringify(liveFirebase)}.
+Pilih 3 tanaman pertanian Indonesia yang PALING COCOK untuk kondisi pH, kelembapan, suhu, dan NPK tersebut.
+Balas HANYA JSON array valid tanpa teks lain, format:
+[{"name":"Nama Tanaman","pct":85,"icon":"🌶️","reason":"Alasan singkat 1 kalimat"}]`;
+      const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+      for (const m of models) {
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+          body: JSON.stringify({ model: m, messages: [{ role: 'user', content: cropPrompt }], temperature: 0.3 })
+        });
+        if (!r.ok) continue;
+        const d = await r.json();
+        const raw = (d.choices?.[0]?.message?.content || '').replace(/```json|```/g, '').trim();
+        try {
+          const crops = JSON.parse(raw);
+          if (Array.isArray(crops) && crops.length) {
+            return new Response(JSON.stringify({ crops }), { headers: { 'Content-Type': 'application/json' } });
+          }
+        } catch (_) {}
+      }
+      return new Response(JSON.stringify({ crops: [] }), { headers: { 'Content-Type': 'application/json' } });
+    }
 
     const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian cerdas yang berbicara langsung dengan petani berdasarkan pembacaan alat ukur IoT di lapangan.
 Data LIVE terbaru dari alat ukur (Firebase): ${JSON.stringify(liveFirebase)}.

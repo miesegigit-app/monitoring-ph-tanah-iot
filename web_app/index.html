@@ -973,16 +973,31 @@
         return "🌱";
       };
 
-      document.getElementById("cropMatchList").innerHTML = matches.map((c, idx) => `
-        <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
-          <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${getCropEmoji(c.name)}</div>
-          <p class="text-xs font-bold text-slate-800">${c.name}</p>
-          <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
-          <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-            ${idx === 0 ? "★ Prioritas" : "Alternatif"}
-          </span>
-        </div>
-      `).join("");
+      const renderCrops = (list) => {
+        document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
+          <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
+            <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${c.icon || getCropEmoji(c.name)}</div>
+            <p class="text-xs font-bold text-slate-800">${c.name}</p>
+            <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
+            ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+              ${idx === 0 ? "★ Prioritas AI" : "Alternatif"}
+            </span>
+          </div>
+        `).join("");
+      };
+
+      renderCrops(matches);
+      if (!window._aiCropsFetched) {
+        window._aiCropsFetched = true;
+        fetch("/api/agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "crops", sensorData: currentData })
+        }).then(r => r.json()).then(res => {
+          if (Array.isArray(res.crops) && res.crops.length) renderCrops(res.crops);
+        }).catch(() => {});
+      }
 
       // Action plan (from crops.js)
       const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
