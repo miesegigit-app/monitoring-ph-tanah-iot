@@ -622,7 +622,7 @@
       // Sinkronkan kartu Ringkasan di Beranda dengan data live alat
       const bPh = document.getElementById("berandaPh");
       if (bPh) {
-        const statusPh = data.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa");
+        const statusPh = d.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa");
         const score = Math.max(30, Math.min(98, Math.round(100 - Math.abs(ph - 6.8) * 18)));
         bPh.textContent = ph.toFixed(1);
         document.getElementById("berandaPhStatus").textContent = statusPh;
@@ -630,7 +630,7 @@
         document.getElementById("berandaMoistStatus").textContent = moist >= 60 ? "Cukup Lembap" : moist >= 35 ? "Sedang" : "Kering";
         document.getElementById("berandaTemp").textContent = `${temp.toFixed(1)}°C`;
         document.getElementById("berandaTempStatus").textContent = temp <= 35 ? "Suhu Normal" : "Panas";
-        document.getElementById("berandaNpk").textContent = data.n ? `N:${data.n} P:${data.p}` : "Optimal";
+        document.getElementById("berandaNpk").textContent = d.n ? `N:${d.n} P:${d.p}` : "Optimal";
         document.getElementById("berandaScore").textContent = score;
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
