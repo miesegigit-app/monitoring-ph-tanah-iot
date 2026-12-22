@@ -1158,7 +1158,10 @@
             <p class="text-[10px] text-emerald-100">Asisten Pintar Petani</p>
           </div>
         </div>
-        <button onclick="toggleAiChat()" class="p-1 rounded-lg hover:bg-emerald-600">✕</button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="clearAiChat()" title="Hapus Riwayat Chat" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold">Hapus</button>
+          <button onclick="toggleAiChat()" class="p-1 rounded-lg hover:bg-emerald-600">✕</button>
+        </div>
       </div>
       <div id="aiSkillsBar" class="hidden px-3 py-2 bg-emerald-50 border-b border-emerald-100 flex flex-wrap gap-1.5 text-[10px]">
         <span class="text-emerald-700 font-semibold">Skill Tani:</span>
@@ -1168,16 +1171,99 @@
           Halo Pak Tani! Ceritakan saja kondisi lahan atau tanaman Bapak/Ibu (misal: <i>"pH tanah 5,2 untuk cabai bagusnya diapakan?"</i>). Saya siap membantu.
         </div>
       </div>
-      <form onsubmit="sendAiMessage(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-2">
-        <input id="aiInput" type="text" placeholder="Tanya AI Tani..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-emerald-500" required />
-        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Kirim</button>
+      <form onsubmit="sendAiMessage(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-1.5 items-center">
+        <button type="button" id="aiMicBtn" onclick="toggleVoiceInput()" title="Rekam Suara" class="p-2 rounded-xl bg-stone-100 hover:bg-emerald-50 border border-stone-200 text-emerald-700 shrink-0">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+        </button>
+        <input id="aiInput" type="text" placeholder="Tanya atau rekam suara..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-emerald-500" required />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">Kirim</button>
       </form>
     </div>
   </div>
 
   <script>
     const AI_SKILLS_KEY = "sahabat_tani_ai_skills";
-    let aiHistory = [];
+    const AI_HIST_KEY = "sahabat_tani_ai_history";
+    let aiHistory = JSON.parse(localStorage.getItem(AI_HIST_KEY) || "[]");
+
+    function formatAiText(raw) {
+      let txt = (raw || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      txt = txt.replace(/((?:^\|.+\|\s*\n)+)/gm, (block) => {
+        const rows = block.trim().split("\n").filter(r => !/^\|[\s\-:|]+\|$/.test(r.trim()));
+        if (!rows.length) return block;
+        const htmlRows = rows.map((r, idx) => {
+          const cells = r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+          const tag = idx === 0 ? "th" : "td";
+          const cls = idx === 0
+            ? "border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left"
+            : "border border-stone-300 px-2 py-1 text-slate-700";
+          return `<tr>${cells.map(c => `<${tag} class="${cls}">${c}</${tag}>`).join("")}</tr>`;
+        }).join("");
+        return `<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white">${htmlRows}</table></div>`;
+      });
+      return txt
+        .replace(/^#{1,4}\s+(.+)$/gm, '<b class="text-emerald-900 block mt-1.5">$1</b>')
+        .replace(/^&gt;\s*(.+)$/gm, '<div class="border-l-2 border-emerald-400 pl-2 text-slate-600 my-0.5">$1</div>')
+        .replace(/^---$/gm, '')
+        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/\*(.+?)\*/g, "<i>$1</i>")
+        .replace(/^[\*\-]\s+/gm, "• ");
+    }
+
+    function renderAiChat() {
+      const box = document.getElementById("aiChatBox");
+      const autoEl = document.getElementById("aiAutoSummaryMsg");
+      const autoHtml = autoEl ? autoEl.outerHTML : "";
+      box.innerHTML = autoHtml + aiHistory.map((m, idx) => {
+        if (m.role === "user") {
+          return `<div class="ml-auto max-w-[85%] flex items-end gap-1 justify-end">
+            <button onclick="editAiMessage(${idx})" title="Edit &amp; Ulang" class="text-[10px] text-slate-400 hover:text-emerald-700 px-1">✎</button>
+            <div class="bg-emerald-600 text-white rounded-2xl p-2.5">${m.content.replace(/</g, "&lt;")}</div>
+          </div>`;
+        }
+        return `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700 whitespace-pre-line">${formatAiText(m.content)}</div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearAiChat() {
+      aiHistory = [];
+      localStorage.removeItem(AI_HIST_KEY);
+      renderAiChat();
+    }
+
+    function editAiMessage(idx) {
+      const m = aiHistory[idx];
+      if (!m || m.role !== "user") return;
+      document.getElementById("aiInput").value = m.content;
+      document.getElementById("aiInput").focus();
+      aiHistory = aiHistory.slice(0, idx);
+      localStorage.setItem(AI_HIST_KEY, JSON.stringify(aiHistory));
+      renderAiChat();
+    }
+
+    let recognition = null;
+    function toggleVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return alert("Browser ini belum mendukung rekam suara.");
+      const btn = document.getElementById("aiMicBtn");
+      if (recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = "id-ID";
+      recognition.interimResults = false;
+      btn.classList.add("bg-rose-100", "text-rose-600", "animate-pulse");
+      recognition.onresult = (ev) => {
+        document.getElementById("aiInput").value = ev.results[0][0].transcript;
+      };
+      recognition.onend = () => {
+        btn.classList.remove("bg-rose-100", "text-rose-600", "animate-pulse");
+        recognition = null;
+      };
+      recognition.start();
+    }
 
     function getAiSkills() {
       return JSON.parse(localStorage.getItem(AI_SKILLS_KEY) || "[]");
@@ -1193,6 +1279,7 @@
     function toggleAiChat() {
       document.getElementById("aiModal").classList.toggle("hidden");
       renderAiSkills();
+      renderAiChat();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1240,30 +1327,9 @@
         }
 
         const rawReply = data.reply || data.error || "Terjadi kesalahan.";
-        let formattedReply = rawReply
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-        // Ubah tabel Markdown (| ... |) menjadi tabel HTML dengan sekat jelas
-        formattedReply = formattedReply.replace(/((?:^\|.+\|\s*\n)+)/gm, (block) => {
-          const rows = block.trim().split("\n").filter(r => !/^\|[\s\-:|]+\|$/.test(r.trim()));
-          if (!rows.length) return block;
-          const htmlRows = rows.map((r, idx) => {
-            const cells = r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
-            const tag = idx === 0 ? "th" : "td";
-            const cls = idx === 0
-              ? "border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left"
-              : "border border-stone-300 px-2 py-1 text-slate-700";
-            return `<tr>${cells.map(c => `<${tag} class="${cls}">${c}</${tag}>`).join("")}</tr>`;
-          }).join("");
-          return `<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white">${htmlRows}</table></div>`;
-        });
-
-        formattedReply = formattedReply
-          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-          .replace(/\*(.+?)\*/g, "<i>$1</i>")
-          .replace(/^[\*\-]\s+/gm, "• ");
         aiHistory.push({ role: "user", content: msg }, { role: "assistant", content: rawReply });
-        box.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700 whitespace-pre-line">${formattedReply}</div>`;
+        localStorage.setItem(AI_HIST_KEY, JSON.stringify(aiHistory.slice(-20)));
+        renderAiChat();
       } catch (err) {
         document.getElementById(loadingId)?.remove();
         box.innerHTML += `<div class="bg-rose-50 border border-rose-200 rounded-2xl p-2.5 text-rose-700">Gagal terhubung ke AI Agent.</div>`;
