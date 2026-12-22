@@ -246,28 +246,12 @@
               <span>K</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
             </div>
           </div>
-        <!-- Jadwal Pupuk -->
+          <!-- Jadwal Pupuk -->
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
             <p class="text-[10px] text-slate-500">Jadwal Pupuk</p>
             <p class="text-sm font-extrabold text-slate-800 mt-0.5">3 Hari Lagi</p>
             <p class="text-[10px] text-slate-400 mt-1">(NPK Phonska)</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Pesan Otomatis dari Sahabat Tani AI -->
-      <div onclick="toggleAiChat()" class="cursor-pointer bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-3xl p-4 shadow-sm hover:shadow-md transition-all flex items-start gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <i data-lucide="bot" class="w-5 h-5"></i>
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-extrabold text-emerald-900">Pesan dari Sahabat Tani AI</p>
-            <span class="text-[10px] font-bold text-emerald-700">Tanya AI →</span>
-          </div>
-          <p id="berandaAiNote" class="text-xs text-slate-700 mt-1 leading-relaxed">
-            Halo Pak Tani, saya sedang memantau kondisi lahan Anda. Begitu alat mengirim data, saya akan langsung memberi kesimpulan di sini.
-          </p>
         </div>
       </div>
 
@@ -711,14 +695,16 @@
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
         document.getElementById("berandaLastTime").textContent = "Terakhir: " + new Date().toLocaleTimeString("id-ID");
 
-        // Update Pesan Otomatis dari Sahabat Tani AI di Beranda
-        const aiNote = document.getElementById("berandaAiNote");
-        if (aiNote) {
-          const petakNama = currentData.petak || "lahan Anda";
-          const saranAir = moist < 40 ? "tanah cukup kering, sebaiknya segera lakukan penyiraman" : moist > 80 ? "tanah sangat basah, pastikan saluran drainase lancar agar akar tidak busuk" : "kelembapan tanah sudah pas dan subur";
-          const saranPh = ph < 6.0 ? "pH agak asam, bisa tambahkan kapur dolomit secukupnya" : ph > 7.5 ? "pH cenderung basa, kurangi kapur dan perbanyak bahan organik" : "pH tanah sudah ideal untuk tanaman";
-          aiNote.innerHTML = `Halo Pak Tani, dari hasil alat ukur di <b>${petakNama}</b>: pH tanah <b>${ph.toFixed(1)} (${statusPh})</b> dan kelembapan <b>${moist}%</b>. Kondisi saat ini ${saranAir}, serta ${saranPh}.`;
+        // Update ringkasan otomatis di dalam pop-up AI Tani & badge tombol chat
+        const aiSummaryMsg = document.getElementById("aiAutoSummaryMsg");
+        const aiFabBadge = document.getElementById("aiFabBadge");
+        if (aiSummaryMsg) {
+          const petakNama = currentData.petak || "Lahan Anda";
+          const saranAir = moist < 40 ? "Tanah kering, segera lakukan penyiraman." : moist > 80 ? "Tanah sangat basah, periksa drainase." : "Kelembapan tanah pas & subur.";
+          const saranPh = ph < 6.0 ? "pH agak asam, tambahkan dolomit." : ph > 7.5 ? "pH basa, kurangi kapur & tambah bahan organik." : "pH tanah ideal.";
+          aiSummaryMsg.innerHTML = `Halo Pak Tani! Berikut ringkasan otomatis dari alat ukur di <b>${petakNama}</b>:<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white"><tr><th class="border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left">Parameter</th><th class="border border-stone-300 bg-emerald-50 text-emerald-900 font-bold px-2 py-1 text-left">Hasil</th></tr><tr><td class="border border-stone-300 px-2 py-1">pH Tanah</td><td class="border border-stone-300 px-2 py-1"><b>${ph.toFixed(1)}</b> (${statusPh})</td></tr><tr><td class="border border-stone-300 px-2 py-1">Kelembapan</td><td class="border border-stone-300 px-2 py-1"><b>${moist}%</b></td></tr><tr><td class="border border-stone-300 px-2 py-1">Suhu Tanah</td><td class="border border-stone-300 px-2 py-1"><b>${suhu.toFixed(1)}°C</b></td></tr></table></div>${saranAir} ${saranPh}`;
         }
+        if (aiFabBadge) aiFabBadge.classList.remove("hidden");
 
         // Update Visual Tanah 3D Dinamis di Halaman Analisis
         const soilTop = document.getElementById("soilTopSurface");
@@ -946,8 +932,9 @@
 
   <!-- ==================== ASISTEN AI TANI (SELF-SKILLING AGENT) ==================== -->
   <button id="aiFab" onclick="toggleAiChat()" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 px-4 py-3 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow-xl flex items-center gap-2 transition-all active:scale-95">
-    <i data-lucide="bot" class="w-4 h-4"></i>
-    <span>AI Tani</span>
+    <span id="aiFabBadge" class="hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-white animate-ping"></span>
+    <i data-lucide="message-circle" class="w-4 h-4"></i>
+    <span>Pesan AI Tani</span>
   </button>
 
   <div id="aiModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end md:items-center justify-center p-3">
@@ -966,7 +953,7 @@
         <span class="text-emerald-700 font-semibold">Skill Tani:</span>
       </div>
       <div id="aiChatBox" class="p-3 space-y-2.5 overflow-y-auto flex-1 text-xs bg-stone-50">
-        <div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700">
+        <div id="aiAutoSummaryMsg" class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700">
           Halo Pak Tani! Ceritakan saja kondisi lahan atau tanaman Bapak/Ibu (misal: <i>"pH tanah 5,2 untuk cabai bagusnya diapakan?"</i>). Saya siap membantu.
         </div>
       </div>
