@@ -807,13 +807,16 @@
           }
           window._currentProds = prods;
           prodBox.innerHTML = prods.map((pr, idx) => `
-            <div onclick="openProductDetail(${idx})" class="cursor-pointer bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-300 rounded-xl p-2.5 transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <p class="font-bold text-slate-800">${pr.name}</p>
-                <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${pr.tag}</span>
+            <div onclick="openProductDetail(${idx})" class="cursor-pointer bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-300 rounded-xl p-2.5 transition-all flex items-center gap-3">
+              ${getProductPackSvg(pr.name)}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-bold text-slate-800 truncate">${pr.name}</p>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${pr.tag}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${pr.desc}</p>
+                <p class="text-[10px] font-bold text-emerald-700 mt-1">Lihat Rincian Lengkap →</p>
               </div>
-              <p class="text-[11px] text-slate-500 mt-1">${pr.desc}</p>
-              <p class="text-[10px] font-bold text-emerald-700 mt-1.5">Lihat Rincian Lengkap →</p>
             </div>
           `).join("");
         }
@@ -1205,6 +1208,24 @@
     </div>
   </div>
   <script>
+    function getProductPackSvg(name) {
+      const n = (name || "").toLowerCase();
+      let bg = "#059669", accent = "#a7f3d0", label = "NPK";
+      if (n.includes("dolomit")) { bg = "#15803d"; accent = "#bbf7d0"; label = "DOLOMIT"; }
+      else if (n.includes("petroganik")) { bg = "#78350f"; accent = "#fde68a"; label = "ORGANIK"; }
+      else if (n.includes("phonska")) { bg = "#be123c"; accent = "#fecdd3"; label = "PHONSKA"; }
+      else if (n.includes("urea")) { bg = "#0369a1"; accent = "#bae6fd"; label = "UREA"; }
+      else if (n.includes("sp-36")) { bg = "#475569"; accent = "#e2e8f0"; label = "SP-36"; }
+      else if (n.includes("mop") || n.includes("kcl")) { bg = "#b91c1c"; accent = "#fecaca"; label = "KCl"; }
+      else if (n.includes("mutiara")) { bg = "#1d4ed8"; accent = "#bfdbfe"; label = "MUTIARA"; }
+      return `<svg viewBox="0 0 48 60" class="w-11 h-14 shrink-0 drop-shadow-xs" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="36" height="48" rx="6" fill="${bg}"/>
+        <rect x="10" y="16" width="28" height="22" rx="3" fill="#ffffff" opacity="0.95"/>
+        <text x="24" y="29" text-anchor="middle" font-size="6.5" font-weight="800" fill="${bg}">${label}</text>
+        <rect x="14" y="42" width="20" height="4" rx="2" fill="${accent}"/>
+      </svg>`;
+    }
+
     function openProductDetail(idx) {
       const pr = (window._currentProds || [])[idx];
       if (!pr) return;
