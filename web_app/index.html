@@ -1016,9 +1016,14 @@
           renderAiSkills();
         }
 
-        const reply = data.reply || data.error || "Terjadi kesalahan.";
-        aiHistory.push({ role: "user", content: msg }, { role: "assistant", content: reply });
-        box.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700 whitespace-pre-line">${reply}</div>`;
+        const rawReply = data.reply || data.error || "Terjadi kesalahan.";
+        const formattedReply = rawReply
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+          .replace(/\*(.+?)\*/g, "<i>$1</i>")
+          .replace(/^[\*\-]\s+/gm, "• ");
+        aiHistory.push({ role: "user", content: msg }, { role: "assistant", content: rawReply });
+        box.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-slate-700 whitespace-pre-line">${formattedReply}</div>`;
       } catch (err) {
         document.getElementById(loadingId)?.remove();
         box.innerHTML += `<div class="bg-rose-50 border border-rose-200 rounded-2xl p-2.5 text-rose-700">Gagal terhubung ke AI Agent.</div>`;
