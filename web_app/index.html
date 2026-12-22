@@ -727,19 +727,23 @@
     }
 
     function updateUI(d) {
+      if (!d || d.ph === undefined) return;
       currentData = { ...currentData, ...d };
       const ph = Number(currentData.ph);
-      const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 65);
-      const suhu = Number(currentData.suhu ?? 27.4);
+      const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 0);
+      const suhu = Number(currentData.suhu ?? 0);
 
-      document.getElementById("activePlotSub").textContent = currentData.petak || "Petak Utara";
-      document.getElementById("phValue").textContent = ph.toFixed(1);
-      document.getElementById("statusBadge").textContent = currentData.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa");
-      document.getElementById("moistureVal").textContent = `${moist}%`;
-      document.getElementById("moistBadge").textContent = moist < 40 ? "Kering" : moist > 80 ? "Basah" : "Cukup Basah";
-      document.getElementById("tempVal").textContent = `${suhu.toFixed(1)} °C`;
-      document.getElementById("ecVal").innerHTML = `${currentData.ec ?? 120} <span class="text-xs font-semibold">µS</span>`;
-      document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("id-ID");
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+      setTxt("activePlotSub", currentData.petak || "-");
+      setTxt("phValue", ph.toFixed(1));
+      setTxt("statusBadge", currentData.status || (ph < 6.5 ? "Asam" : ph <= 7.5 ? "Netral" : "Basa"));
+      setTxt("moistureVal", `${moist}%`);
+      setTxt("moistBadge", moist < 40 ? "Kering" : moist > 80 ? "Basah" : "Cukup Basah");
+      setTxt("tempVal", `${suhu.toFixed(1)} °C`);
+      setHtml("ecVal", `${currentData.ec ?? "--"} <span class="text-xs font-semibold">µS</span>`);
+      setTxt("lastUpdate", new Date().toLocaleTimeString("id-ID"));
 
       // Sinkronkan kartu Ringkasan di Beranda dengan data live alat
       const bPh = document.getElementById("berandaPh");
