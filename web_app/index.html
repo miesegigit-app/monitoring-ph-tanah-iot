@@ -522,12 +522,45 @@
               <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
               <select id="targetCropSelect" onchange="updateTargetCropGuide()" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
                 <option value="">-- Pilih Tanaman Spesifik --</option>
-                <option value="Padi Sawah">🌾 Padi Sawah</option>
-                <option value="Cabai Merah">🌶️ Cabai Merah</option>
-                <option value="Jagung">🌽 Jagung</option>
-                <option value="Tomat">🍅 Tomat</option>
-                <option value="Bawang Merah">🧅 Bawang Merah</option>
-                <option value="Sayuran Daun">🥬 Sayuran Daun</option>
+                <optgroup label="Pangan &amp; Palawija">
+                  <option value="Padi Sawah">🌾 Padi Sawah</option>
+                  <option value="Padi Gogo">🌾 Padi Gogo</option>
+                  <option value="Jagung">🌽 Jagung</option>
+                  <option value="Kedelai">🫘 Kedelai</option>
+                  <option value="Kacang Tanah">🥜 Kacang Tanah</option>
+                  <option value="Singkong">🍠 Singkong</option>
+                  <option value="Ubi Jalar">🍠 Ubi Jalar</option>
+                </optgroup>
+                <optgroup label="Sayuran &amp; Hortikultura">
+                  <option value="Cabai Merah">🌶️ Cabai Merah</option>
+                  <option value="Cabai Rawit">🌶️ Cabai Rawit</option>
+                  <option value="Tomat">🍅 Tomat</option>
+                  <option value="Bawang Merah">🧅 Bawang Merah</option>
+                  <option value="Bawang Putih">🧄 Bawang Putih</option>
+                  <option value="Kentang">🥔 Kentang</option>
+                  <option value="Kubis / Kol">🥬 Kubis / Kol</option>
+                  <option value="Sawi / Pakcoy">🥬 Sawi / Pakcoy</option>
+                  <option value="Kangkung">🥬 Kangkung</option>
+                  <option value="Bayam">🥬 Bayam</option>
+                  <option value="Terong">🍆 Terong</option>
+                  <option value="Timun">🥒 Timun</option>
+                  <option value="Wortel">🥕 Wortel</option>
+                </optgroup>
+                <optgroup label="Buah-buahan">
+                  <option value="Semangka">🍉 Semangka</option>
+                  <option value="Melon">🍈 Melon</option>
+                  <option value="Pepaya">🥭 Pepaya</option>
+                  <option value="Pisang">🍌 Pisang</option>
+                  <option value="Jeruk">🍊 Jeruk</option>
+                  <option value="Stroberi">🍓 Stroberi</option>
+                </optgroup>
+                <optgroup label="Perkebunan">
+                  <option value="Kopi">☕ Kopi</option>
+                  <option value="Kakao">🍫 Kakao</option>
+                  <option value="Teh">🍵 Teh</option>
+                  <option value="Tebu">🎋 Tebu</option>
+                  <option value="Kelapa Sawit">🌴 Kelapa Sawit</option>
+                </optgroup>
               </select>
             </div>
             <div id="targetCropGuideBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 whitespace-pre-line"></div>
@@ -1552,7 +1585,10 @@
       const crop = sel.value;
       if (!crop) { box.classList.add("hidden"); return; }
       box.classList.remove("hidden");
-      box.innerHTML = `<span class="text-emerald-700 font-semibold">AI sedang menyusun panduan khusus untuk <b>${crop}</b>...</span>`;
+      const ph = Number(currentData.ph || 6.5);
+      const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 60);
+      const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
+      box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span>`;
       try {
         const res = await fetch("/api/agent", {
           method: "POST",
@@ -1560,10 +1596,8 @@
           body: JSON.stringify({ mode: "guide", message: crop, sensorData: currentData })
         });
         const data = await res.json();
-        box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b>` + (data.reply || "Gagal memuat panduan.").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-      } catch (_) {
-        box.textContent = "Gagal memuat panduan khusus.";
-      }
+        if (data.reply) box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan AI Khusus ${crop}:</b>` + data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      } catch (_) {}
     }
 
     function openProductDetail(idx) {
