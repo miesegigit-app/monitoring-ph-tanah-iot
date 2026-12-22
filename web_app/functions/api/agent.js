@@ -30,6 +30,25 @@ export async function onRequestPost(context) {
       }
     } catch (_) {}
 
+    if (mode === 'guide') {
+      const targetCrop = message || 'Cabai Merah';
+      const guidePrompt = `Petani ingin menanam "${targetCrop}" pada kondisi tanah LIVE saat ini: ${JSON.stringify(liveFirebase)}.
+Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah, tanpa istilah IT, tanpa tanda # atau *) tentang apa yang harus dilakukan agar "${targetCrop}" bisa tumbuh subur di tanah ini.`;
+      const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+      for (const m of models) {
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+          body: JSON.stringify({ model: m, messages: [{ role: 'user', content: guidePrompt }], temperature: 0.4 })
+        });
+        if (!r.ok) continue;
+        const d = await r.json();
+        const reply = d.choices?.[0]?.message?.content || '';
+        if (reply) return new Response(JSON.stringify({ reply }), { headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({ reply: '' }), { headers: { 'Content-Type': 'application/json' } });
+    }
+
     if (mode === 'crops') {
       const cropPrompt = `Berdasarkan data sensor tanah LIVE: ${JSON.stringify(liveFirebase)}.
 Pilih 3 tanaman pertanian Indonesia yang PALING COCOK untuk kondisi pH, kelembapan, suhu, dan NPK tersebut.

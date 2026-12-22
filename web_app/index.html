@@ -519,6 +519,19 @@
               </div>
             </div>
             <div>
+              <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
+              <select id="targetCropSelect" onchange="updateTargetCropGuide()" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+                <option value="">-- Pilih Tanaman Spesifik --</option>
+                <option value="Padi Sawah">🌾 Padi Sawah</option>
+                <option value="Cabai Merah">🌶️ Cabai Merah</option>
+                <option value="Jagung">🌽 Jagung</option>
+                <option value="Tomat">🍅 Tomat</option>
+                <option value="Bawang Merah">🧅 Bawang Merah</option>
+                <option value="Sayuran Daun">🥬 Sayuran Daun</option>
+              </select>
+            </div>
+            <div id="targetCropGuideBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 whitespace-pre-line"></div>
+            <div>
               <label class="block text-[10px] text-slate-500 mb-0.5">Fase / Umur Tanaman</label>
               <select id="phaseSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
                 <option value="pratanam">Pra-Tanam / Olah Tanah</option>
@@ -1103,9 +1116,15 @@
             </g>`;
         }).join("");
         petaSvg.innerHTML = `
-          <path d="M0 40 Q90 10 180 45 T360 30" fill="none" stroke="#e7e5e4" stroke-width="1"/>
-          <path d="M0 110 Q110 80 210 120 T360 95" fill="none" stroke="#e7e5e4" stroke-width="1"/>
-          <path d="M0 165 Q120 140 240 170 T360 155" fill="none" stroke="#e7e5e4" stroke-width="1"/>
+          <defs>
+            <linearGradient id="satBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d9ead3"/><stop offset="50%" stop-color="#c5dfb8"/><stop offset="100%" stop-color="#e2dcc8"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="190" fill="url(#satBg)"/>
+          <path d="M0 35 Q90 22 180 42 T360 28" fill="none" stroke="#93c5fd" stroke-width="5" opacity="0.7"/>
+          <path d="M0 155 Q120 135 240 160 T360 148" fill="none" stroke="#d6d3d1" stroke-width="6" opacity="0.8"/>
+          <path d="M0 95 Q110 75 210 105 T360 88" fill="none" stroke="#a3be8c" stroke-width="1.2" stroke-dasharray="4 3"/>
           ${plotsHtml}
         `;
       }
@@ -1446,14 +1465,39 @@
       else if (n.includes("sp-36")) { bg = "#64748b"; bg2 = "#334155"; accent = "#e2e8f0"; label = "SP-36"; }
       else if (n.includes("mop") || n.includes("kcl")) { bg = "#dc2626"; bg2 = "#7f1d1d"; accent = "#fecaca"; label = "KCl"; }
       else if (n.includes("mutiara")) { bg = "#2563eb"; bg2 = "#1e3a8a"; accent = "#bfdbfe"; label = "MUTIARA"; }
-      return `<svg viewBox="0 0 56 68" class="w-12 h-15 shrink-0 drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="pk_${label}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-        <path d="M10 8 L46 8 L49 14 L49 56 Q49 62 43 62 L13 62 Q7 62 7 56 L7 14 Z" fill="url(#pk_${label})"/>
-        <rect x="10" y="6" width="36" height="4" rx="2" fill="${bg2}"/>
-        <rect x="11" y="18" width="34" height="26" rx="4" fill="#ffffff" opacity="0.96"/>
-        <text x="28" y="33" text-anchor="middle" font-size="6.8" font-weight="900" fill="${bg2}">${label}</text>
-        <rect x="16" y="48" width="24" height="5" rx="2.5" fill="${accent}"/>
+      return `<svg viewBox="0 0 64 74" class="w-12 h-14 shrink-0 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pk_${label}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient>
+        </defs>
+        <ellipse cx="32" cy="68" rx="20" ry="3.5" fill="#000000" opacity="0.16"/>
+        <path d="M12 10 L52 10 L55 18 L55 60 Q55 66 48 66 L16 66 Q9 66 9 60 L9 18 Z" fill="url(#pk_${label})" stroke="${bg2}" stroke-width="0.8"/>
+        <path d="M12 10 Q32 14 52 10" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.7"/>
+        <rect x="13" y="21" width="38" height="27" rx="4" fill="#ffffff" opacity="0.97"/>
+        <text x="32" y="34" text-anchor="middle" font-size="7" font-weight="900" fill="${bg2}">${label}</text>
+        <text x="32" y="43" text-anchor="middle" font-size="4.8" font-weight="700" fill="#64748b">PUPUK RI</text>
+        <rect x="18" y="53" width="28" height="5" rx="2.5" fill="${accent}"/>
       </svg>`;
+    }
+
+    async function updateTargetCropGuide() {
+      const sel = document.getElementById("targetCropSelect");
+      const box = document.getElementById("targetCropGuideBox");
+      if (!sel || !box) return;
+      const crop = sel.value;
+      if (!crop) { box.classList.add("hidden"); return; }
+      box.classList.remove("hidden");
+      box.innerHTML = `<span class="text-emerald-700 font-semibold">AI sedang menyusun panduan khusus untuk <b>${crop}</b>...</span>`;
+      try {
+        const res = await fetch("/api/agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "guide", message: crop, sensorData: currentData })
+        });
+        const data = await res.json();
+        box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b>` + (data.reply || "Gagal memuat panduan.").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      } catch (_) {
+        box.textContent = "Gagal memuat panduan khusus.";
+      }
     }
 
     function openProductDetail(idx) {
