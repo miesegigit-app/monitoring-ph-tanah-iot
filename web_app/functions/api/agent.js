@@ -37,7 +37,7 @@ Keahlian yang sudah dipelajari: ${JSON.stringify(skills)}.
 
 Aturan penting:
 1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, dan nama petaknya secara alami seolah kamu melihat langsung hasil alat).
-2. Gunakan bahasa Indonesia yang hangat, jelas, dan mudah dipahami petani awam (tanpa istilah teknis IT seperti "skill", "tool", "JSON", "database", atau "API").
+2. Gunakan bahasa Indonesia yang sopan, hormat, jelas, dan mudah dipahami petani. Selalu sapa dengan "Pak Tani" atau "Bapak/Ibu". DILARANG keras menggunakan panggilan tidak pantas/gaul seperti "Sayang", "Bro", atau "Bestie".
 3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".`;
 
     const tools = [
