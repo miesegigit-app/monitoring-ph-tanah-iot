@@ -627,40 +627,7 @@
                 <i data-lucide="satellite" class="w-3 h-3 text-emerald-600"></i> Citra Satelit &amp; Sensor IoT Aktif
               </span>
             </div>
-            <svg viewBox="0 0 360 190" class="w-full h-44 rounded-xl bg-stone-50 border border-stone-200" xmlns="http://www.w3.org/2000/svg">
-              <!-- Contour Lines -->
-              <path d="M0 40 Q90 10 180 45 T360 30" fill="none" stroke="#e7e5e4" stroke-width="1"/>
-              <path d="M0 110 Q110 80 210 120 T360 95" fill="none" stroke="#e7e5e4" stroke-width="1"/>
-              <path d="M0 165 Q120 140 240 170 T360 155" fill="none" stroke="#e7e5e4" stroke-width="1"/>
-              <!-- Petak Utara (Active Highlight) -->
-              <g transform="rotate(-12 120 65)">
-                <rect x="65" y="25" width="95" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-                <text x="112" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Petak Utara</text>
-                <circle cx="112" cy="40" r="7" fill="#059669"/>
-                <circle cx="112" cy="40" r="10" fill="none" stroke="#34d399" stroke-width="1.2" class="animate-ping"/>
-              </g>
-              <!-- Petak Selatan -->
-              <g transform="rotate(-12 220 85)">
-                <rect x="172" y="42" width="76" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="210" y="76" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Petak Selatan</text>
-                <circle cx="210" cy="56" r="5" fill="#64748b"/>
-              </g>
-              <!-- Petak Barat -->
-              <g transform="rotate(-12 105 135)">
-                <rect x="52" y="94" width="95" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="99" y="126" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Petak Barat</text>
-              </g>
-              <!-- Petak Tengah -->
-              <g transform="rotate(-12 195 145)">
-                <rect x="158" y="106" width="66" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="191" y="138" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Petak Tengah</text>
-              </g>
-              <!-- Petak Timur -->
-              <g transform="rotate(-12 275 130)">
-                <rect x="234" y="78" width="68" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="268" y="125" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Petak Timur</text>
-              </g>
-            </svg>
+            <svg id="petaLahanSvg" viewBox="0 0 360 190" class="w-full h-44 rounded-xl bg-stone-50 border border-stone-200" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
@@ -1092,6 +1059,37 @@
           ${name} ${lahanList.length > 1 ? `<button onclick="removePlot(${idx})" class="text-rose-500 font-bold">×</button>` : ""}
         </span>
       `).join("");
+
+      const petaSvg = document.getElementById("petaLahanSvg");
+      if (petaSvg) {
+        const activeName = (currentData && currentData.petak) || lahanList[0] || "";
+        const cols = Math.min(3, Math.max(1, lahanList.length));
+        const w = Math.floor(310 / cols);
+        const h = lahanList.length > 3 ? 68 : 110;
+        const plotsHtml = lahanList.map((name, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const x = 22 + col * (w + 10);
+          const y = (lahanList.length > 3 ? 20 : 38) + row * (h + 12);
+          const isActive = name === activeName;
+          return `
+            <g>
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"
+                fill="${isActive ? "#ecfdf5" : "#f8fafc"}"
+                stroke="${isActive ? "#10b981" : "#cbd5e1"}"
+                stroke-width="${isActive ? "2" : "1.5"}"/>
+              <circle cx="${x + w / 2}" cy="${y + h * 0.35}" r="${isActive ? 6 : 4.5}" fill="${isActive ? "#059669" : "#64748b"}"/>
+              ${isActive ? `<circle cx="${x + w / 2}" cy="${y + h * 0.35}" r="10" fill="none" stroke="#34d399" stroke-width="1.2" class="animate-ping"/>` : ""}
+              <text x="${x + w / 2}" y="${y + h * 0.72}" text-anchor="middle" font-size="9.5" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#065f46" : "#475569"}">${name}</text>
+            </g>`;
+        }).join("");
+        petaSvg.innerHTML = `
+          <path d="M0 40 Q90 10 180 45 T360 30" fill="none" stroke="#e7e5e4" stroke-width="1"/>
+          <path d="M0 110 Q110 80 210 120 T360 95" fill="none" stroke="#e7e5e4" stroke-width="1"/>
+          <path d="M0 165 Q120 140 240 170 T360 155" fill="none" stroke="#e7e5e4" stroke-width="1"/>
+          ${plotsHtml}
+        `;
+      }
     }
 
     window.addPlotToConfig = async function() {
