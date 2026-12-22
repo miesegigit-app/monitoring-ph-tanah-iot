@@ -17,3 +17,48 @@
   opacity: 0;
   animation: morphFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* === Realistic 3D Soil Probe Video-like Animations === */
+@keyframes probeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes signalWave {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes soilScan {
+  0%, 100% { transform: translateY(0px); opacity: 0.25; }
+  50% { transform: translateY(34px); opacity: 0.85; }
+}
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.anim-probe {
+  animation: probeFloat 3.2s ease-in-out infinite;
+}
+
+.anim-wave-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signalWave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.anim-wave-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signalWave 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+.anim-scan {
+  animation: soilScan 2.8s ease-in-out infinite;
+}
+
+.anim-node {
+  animation: nodePulse 2s ease-in-out infinite;
+}
