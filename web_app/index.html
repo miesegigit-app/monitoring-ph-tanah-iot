@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sahabat Tani — Asisten Kesehatan Tanah IoT</title>
   <meta name="description" content="Pantau pH tanah, kelembapan, suhu, NPK, dan kondisi lahan secara real-time untuk hasil panen optimal." />
   <meta name="theme-color" content="#059669" />
 
   <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/img/app-logo.png" />
+  <link rel="apple-touch-icon" href="assets/img/app-logo.png" />
 
   <!-- Open Graph / WhatsApp / Facebook Share -->
   <meta property="og:type" content="website" />
@@ -38,9 +38,7 @@
       <!-- Top Bar -->
       <header class="bg-white/90 backdrop-blur border border-stone-200 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
-            <i data-lucide="sprout" class="w-5 h-5"></i>
-          </div>
+          <img src="assets/img/app-logo.png" alt="Sahabat Tani" class="w-10 h-10 object-contain shrink-0" />
           <div>
             <h1 class="text-sm font-extrabold text-emerald-950 leading-tight">Sahabat Tani</h1>
             <p class="text-[10px] text-slate-500">Smart Soil Tester</p>
@@ -52,6 +50,7 @@
             <span id="connText">Menunggu Alat...</span>
           </div>
           <button onclick="switchScreen('riwayat')" class="px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200 text-[11px] font-semibold text-slate-600 hover:bg-emerald-50">Laporan</button>
+          <button onclick="toggleLabMode()" id="btnLabToggle" title="Mode Laboratorium (Advanced)" class="px-2 py-1 rounded-xl bg-stone-50 border border-stone-200 text-[11px] font-semibold text-slate-500 hover:bg-indigo-50 hover:text-indigo-700">🔬</button>
           <span id="lastUpdate" class="text-[10px] text-slate-400 font-medium">-</span>
         </div>
       </header>
@@ -72,9 +71,14 @@
             <span id="berandaLastTime" class="text-[11px] font-medium text-emerald-100/80"></span>
           </div>
         </div>
-        <!-- Handheld Sahabat Tani Soil Tester (Rapi di Kanan pada Mobile & Desktop) -->
-        <div class="w-36 h-40 md:w-52 md:h-56 shrink-0 z-10 self-end -mb-6 -mr-2 md:-mb-8 md:mr-4 transform rotate-6 hover:rotate-3 transition-transform duration-300">
-          <img src="assets/img/device-tester.webp" alt="Sahabat Tani Soil Tester" class="w-full h-full object-contain drop-shadow-2xl" />
+        <!-- Sosok Agronomis (Waist-Up) + Alat Ukur (Persis Referensi) -->
+        <div class="relative flex items-end justify-end w-full md:w-auto gap-0 sm:gap-2 shrink-0 z-10 self-end -mb-6 -mr-4 md:-mb-8 md:mr-2">
+          <div class="h-44 sm:h-52 md:h-60 overflow-hidden shrink-0">
+            <img src="assets/img/hero-mascot.png" alt="Sahabat Tani" class="h-[135%] w-auto max-w-none object-contain object-top drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="w-20 h-28 sm:w-28 sm:h-36 md:w-36 md:h-44 -ml-3 sm:ml-0 shrink-0 transform rotate-3 hover:rotate-0 transition-transform duration-300">
+            <img src="assets/img/device-tester.webp" alt="Sahabat Tani Soil Tester" class="w-full h-full object-contain drop-shadow-2xl" />
+          </div>
         </div>
       </div>
 
@@ -87,8 +91,7 @@
             <div class="relative w-28 h-20 mt-1 flex items-center justify-center">
               <svg viewBox="0 0 100 65" class="w-full h-full">
                 <path d="M12 55 A 38 38 0 1 1 88 55" fill="none" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/>
-                <path d="M12 55 A 38 38 0 0 1 50 17" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
-                <path d="M50 17 A 38 38 0 0 1 78 29" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+                <path id="berandaPhArc" d="M12 55 A 38 38 0 1 1 88 55" pathLength="100" stroke-dasharray="50 100" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" class="transition-all duration-500"/>
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-end pb-1">
                 <p id="berandaPh" class="text-2xl font-black text-slate-900 leading-none">--</p>
@@ -105,19 +108,19 @@
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-slate-700">Suhu Tanah</p>
-            <i data-lucide="thermometer" class="w-4 h-4 text-emerald-600"></i>
+            <i id="berandaTempIcon" data-lucide="thermometer" class="w-4 h-4 text-emerald-600 transition-colors"></i>
           </div>
           <p id="berandaTemp" class="text-xl font-black text-slate-900 my-2">--°C</p>
           <div class="flex items-center justify-between gap-2">
             <span id="berandaTempStatus" class="px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 text-[10px] font-semibold">-</span>
-            <svg viewBox="0 0 50 18" class="w-12 h-4"><polyline points="2,14 14,10 26,12 38,6 48,8" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 50 18" class="w-12 h-4"><polyline id="berandaTempSpark" points="2,14 14,10 26,12 38,6 48,8" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
         <!-- Kelembapan Tanah + Ikon Tetes Air -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-slate-700">Kelembapan Tanah</p>
-            <i data-lucide="droplets" class="w-4 h-4 text-emerald-600"></i>
+            <i id="berandaMoistIcon" data-lucide="droplets" class="w-4 h-4 text-emerald-600 transition-colors"></i>
           </div>
           <p id="berandaMoist" class="text-xl font-black text-slate-900 my-2">--%</p>
           <span id="berandaMoistStatus" class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
@@ -196,41 +199,95 @@
           </div>
         </div>
 
-        <!-- Dynamic 3D Soil Cross-Section (0cm - 30cm) -->
+        <!-- Dynamic 3D Soil Cross-Section (Realistis & Animasi Nyata) -->
         <div class="md:col-span-3 flex items-center justify-center">
-          <svg viewBox="0 0 180 135" class="w-36 h-28 drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="80,122 138,93 138,76 80,105" fill="#451a03"/>
-            <polygon points="80,122 22,93 22,76 80,105" fill="#78350f"/>
-            <polygon points="80,105 138,76 138,60 80,89" fill="#92400e"/>
-            <polygon points="80,105 22,76 22,60 80,89" fill="#b45309"/>
-            <!-- Top Surface (Changes color dynamically: Kering / Lembab / Basah) -->
-            <polygon id="soilTopSurface" points="80,89 138,60 80,31 22,60" fill="#34d399" stroke="#059669" stroke-width="1.5"/>
+          <style>
+            @keyframes soilRain { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: translateY(8px); opacity: 0; } }
+            @keyframes soilRipple { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
+            @keyframes soilHeat { 0% { transform: translateY(4px); opacity: 0; } 50% { opacity: 0.85; } 100% { transform: translateY(-8px); opacity: 0; } }
+            @keyframes leafSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+            .anim-rain-real circle, .anim-rain-real path { animation: soilRain 1.4s ease-in infinite; }
+            .anim-rain-real circle:nth-child(2) { animation-delay: 0.45s; }
+            .anim-rain-real circle:nth-child(3) { animation-delay: 0.9s; }
+            .anim-ripple { transform-box: fill-box; transform-origin: center; animation: soilRipple 1.8s ease-out infinite; }
+            .anim-heat-real path { animation: soilHeat 2s ease-in-out infinite; }
+            .anim-heat-real path:nth-child(2) { animation-delay: 0.5s; }
+            .anim-heat-real path:nth-child(3) { animation-delay: 1s; }
+            .anim-leaf { transform-box: fill-box; transform-origin: bottom center; animation: leafSway 3s ease-in-out infinite; }
+          </style>
+          <svg viewBox="0 0 190 145" class="w-44 h-32 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="soilTopGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4d7c0f"/>
+                <stop offset="100%" stop-color="#15803d"/>
+              </linearGradient>
+              <linearGradient id="layer1Left" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#78350f"/>
+                <stop offset="100%" stop-color="#5c280b"/>
+              </linearGradient>
+              <linearGradient id="layer1Right" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5c280b"/>
+                <stop offset="100%" stop-color="#3f1a06"/>
+              </linearGradient>
+              <linearGradient id="layer2Left" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="100%" stop-color="#71320b"/>
+              </linearGradient>
+              <linearGradient id="layer2Right" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#71320b"/>
+                <stop offset="100%" stop-color="#451a03"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft ground shadow -->
+            <ellipse cx="80" cy="126" rx="54" ry="10" fill="#0f172a" opacity="0.12"/>
+            <!-- Layer 2 (10-20 cm) -->
+            <polygon points="80,126 138,97 138,80 80,109" fill="url(#layer2Right)"/>
+            <polygon points="80,126 22,97 22,80 80,109" fill="url(#layer2Left)"/>
+            <!-- Layer 1 (0-10 cm) -->
+            <polygon points="80,109 138,80 138,62 80,91" fill="url(#layer1Right)"/>
+            <polygon points="80,109 22,80 22,62 80,91" fill="url(#layer1Left)"/>
+            <!-- Realistic soil pebbles & rootlets -->
+            <g fill="#d6d3d1" opacity="0.35">
+              <circle cx="42" cy="82" r="1.4"/><circle cx="63" cy="94" r="1.8"/><circle cx="105" cy="96" r="1.5"/>
+              <circle cx="122" cy="84" r="1.2"/><circle cx="52" cy="103" r="1.5"/><circle cx="95" cy="112" r="1.7"/>
+            </g>
+            <path d="M74 90 Q71 98 75 104 M88 88 Q91 96 86 102" stroke="#d97706" stroke-width="0.9" fill="none" opacity="0.55"/>
+            <!-- Top Surface (Dynamic color) -->
+            <polygon id="soilTopSurface" points="80,91 138,62 80,33 22,62" fill="url(#soilTopGrad)" stroke="#166534" stroke-width="1.2"/>
+            <!-- Sprouting plant on top -->
+            <g class="anim-leaf">
+              <path d="M80 62 Q80 48 80 42" stroke="#15803d" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M80 48 Q70 40 67 46 Q73 52 80 48 Z" fill="#22c55e" stroke="#15803d" stroke-width="0.8"/>
+              <path d="M80 45 Q90 36 93 42 Q87 49 80 45 Z" fill="#4ade80" stroke="#15803d" stroke-width="0.8"/>
+            </g>
             <!-- Cracks for Dry Soil -->
-            <g id="soilCracks" class="hidden" stroke="#78350f" stroke-width="1.4" fill="none" stroke-linecap="round">
-              <path d="M55 58 L74 63 L85 52"/>
-              <path d="M74 63 L82 74 L98 70"/>
-              <path d="M96 50 L108 59 L120 56"/>
+            <g id="soilCracks" class="hidden" stroke="#451a03" stroke-width="1.4" fill="none" stroke-linecap="round">
+              <path d="M52 60 L72 65 L83 54"/>
+              <path d="M72 65 L80 76 L96 72"/>
+              <path d="M96 52 L108 61 L122 58"/>
             </g>
-            <!-- Water Droplets for Wet Soil -->
-            <g id="soilDroplets" class="hidden anim-rain" fill="#0284c7" opacity="0.85">
-              <circle cx="62" cy="56" r="2.5"/>
-              <circle cx="94" cy="50" r="2.8"/>
-              <circle cx="80" cy="68" r="2.2"/>
+            <!-- Animated Water Droplets & Ripples for Wet Soil -->
+            <g id="soilDroplets" class="hidden anim-rain-real" fill="#0ea5e9">
+              <circle cx="58" cy="54" r="2.3"/>
+              <circle cx="98" cy="48" r="2.6"/>
+              <circle cx="76" cy="68" r="2.1"/>
+              <ellipse cx="58" cy="62" rx="6" ry="2.2" fill="none" stroke="#38bdf8" stroke-width="1" class="anim-ripple"/>
+              <ellipse cx="98" cy="57" rx="6" ry="2.2" fill="none" stroke="#38bdf8" stroke-width="1" class="anim-ripple"/>
             </g>
-            <!-- Heat / Dust Waves for Dry or Hot Soil -->
-            <g id="soilHeatWaves" class="hidden anim-heat" stroke="#f59e0b" stroke-width="1.3" fill="none" stroke-linecap="round">
-              <path d="M56 46 Q60 40 56 34"/>
-              <path d="M80 42 Q84 36 80 30"/>
-              <path d="M104 46 Q108 40 104 34"/>
+            <!-- Animated Heat Waves for Dry/Hot Soil -->
+            <g id="soilHeatWaves" class="hidden anim-heat-real" stroke="#f59e0b" stroke-width="1.4" fill="none" stroke-linecap="round">
+              <path d="M54 46 Q58 40 54 34"/>
+              <path d="M80 40 Q84 34 80 28"/>
+              <path d="M106 46 Q110 40 106 34"/>
             </g>
             <!-- Depth Scale -->
-            <g font-size="8" fill="#64748b" font-weight="600">
-              <line x1="142" y1="60" x2="148" y2="60" stroke="#94a3b8"/>
-              <text x="150" y="63">0 cm</text>
-              <line x1="142" y1="76" x2="148" y2="76" stroke="#94a3b8"/>
-              <text x="150" y="79">10 cm</text>
-              <line x1="142" y1="93" x2="148" y2="93" stroke="#94a3b8"/>
-              <text x="150" y="96">20 cm</text>
+            <g font-size="8.5" fill="#475569" font-weight="700">
+              <line x1="142" y1="62" x2="149" y2="62" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="152" y="65">0 cm</text>
+              <line x1="142" y1="80" x2="149" y2="80" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="152" y="83">10 cm</text>
+              <line x1="142" y1="97" x2="149" y2="97" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="152" y="100">20 cm</text>
             </g>
           </svg>
         </div>
@@ -394,6 +451,20 @@
                   <option value="gambut">Gambut (1.6×)</option>
                 </select>
               </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-0.5">
+                <label class="block text-[10px] text-slate-500">Ketinggian Daerah (mdpl)</label>
+                <button type="button" id="btnDetectAlt" onclick="detectAltitudeFromGPS()" class="text-[10px] font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+                  <span>📍 Deteksi GPS HP</span>
+                </button>
+              </div>
+              <select id="altitudeSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+                <option value="rendah" selected>Dataran Rendah (0–400 mdpl)</option>
+                <option value="sedang">Dataran Menengah (400–800 mdpl)</option>
+                <option value="tinggi">Dataran Tinggi (&gt;800 mdpl)</option>
+              </select>
+              <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-0.5 font-medium"></p>
             </div>
             <div>
               <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
@@ -580,11 +651,96 @@
         </div>
       </div>
     </main>
+    <!-- ==================== SCREEN 5: LABORATORIUM (ADVANCED MODE) ==================== -->
+    <main id="screen-lab" class="hidden space-y-4 animate-fade">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-indigo-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold border border-indigo-200 mb-1">🔬 MODE LABORATORIUM (ADVANCED)</span>
+          <h2 class="text-base font-extrabold text-slate-900">Laboratorium Tanah Digital</h2>
+          <p class="text-[11px] text-slate-500">Kalibrasi sensor, manajemen sampel resmi, baku mutu, &amp; sertifikat uji.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs">🖨️ Cetak Laporan Lab (PDF)</button>
+          <button onclick="toggleLabMode()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold border border-stone-200">🔒 Kunci</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-4 border border-stone-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800">1. Kalibrasi &amp; Validasi Sensor</h3>
+            <span id="labCalStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Belum Dikalibrasi</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-500 mb-0.5">Larutan Buffer</label>
+              <select id="labCalBuffer" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-bold">
+                <option value="4.01">Buffer Asam (pH 4.01)</option>
+                <option value="6.86" selected>Buffer Netral (pH 6.86)</option>
+                <option value="9.18">Buffer Basa (pH 9.18)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-500 mb-0.5">Nilai Terbaca Alat</label>
+              <input id="labCalMeasured" type="number" step="0.01" placeholder="misal 6.85" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-bold" />
+            </div>
+          </div>
+          <button onclick="saveLabCalibration()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Simpan Hasil Kalibrasi</button>
+          <p id="labCalHistory" class="text-[11px] text-slate-500"></p>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 border border-stone-200 shadow-xs space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800">2. Simpan Sampel Uji Lab Resmi</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="labSampleFarmer" type="text" placeholder="Nama Petani / Pemilik" class="bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold" />
+            <input id="labSamplePlot" type="text" placeholder="Nama Petak / Lokasi" class="bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold" />
+            <input id="labSampleNote" type="text" placeholder="Catatan Lab (opsional)" class="bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold" />
+          </div>
+          <button onclick="saveLabSample()" class="w-full py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">+ Simpan Data Alat Saat Ini sebagai Sampel Lab</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 border border-stone-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-slate-800">3. Tabel Evaluasi Baku Mutu Tanah (Real-Time)</h3>
+          <span class="text-[10px] text-slate-400">Standar Agronomi Nasional</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-stone-200 text-[10px] text-slate-500 uppercase">
+                <th class="py-2 pr-3">Parameter</th>
+                <th class="py-2 pr-3">Hasil Uji</th>
+                <th class="py-2 pr-3">Baku Mutu Ideal</th>
+                <th class="py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="labStandardTable" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-4 border border-stone-200 shadow-xs space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800">4. Perbandingan Uji (Before vs After)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="labCompareA" onchange="renderLabComparison()" class="bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-semibold"></select>
+            <select id="labCompareB" onchange="renderLabComparison()" class="bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-xs font-semibold"></select>
+          </div>
+          <div id="labCompareResult" class="text-xs text-slate-600 bg-stone-50 p-3 rounded-xl border border-stone-200">Simpan minimal 2 sampel untuk membandingkan hasil.</div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 border border-stone-200 shadow-xs space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800">5. Arsip Sampel Uji Lab</h3>
+          <div id="labSampleList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+    </main>
     <div class="h-16 md:h-20 shrink-0"></div>
   </div>
 
   <!-- Bottom Navigation Bar (Always pinned at bottom, never overlaps) -->
-  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:py-2 px-4 shadow-lg z-[55] will-change-transform">
+  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-[55]">
     <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
       <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
@@ -596,6 +752,9 @@
     </button>
     <button onclick="switchScreen('riwayat')" id="nav-riwayat" class="flex flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]">
       <i data-lucide="calendar-days" class="w-5 h-5"></i><span>Riwayat</span>
+    </button>
+    <button onclick="switchScreen('lab')" id="nav-lab" class="hidden flex-col items-center gap-0.5 text-slate-400 font-medium text-[11px]">
+      <i data-lucide="flask-conical" class="w-5 h-5"></i><span>Lab</span>
     </button>
   </nav>
 
@@ -618,7 +777,7 @@
       }
     }).catch(() => {});
 
-    const SCREEN_ORDER = ["beranda", "analisis", "rekomendasi", "riwayat"];
+    const SCREEN_ORDER = ["beranda", "analisis", "rekomendasi", "riwayat", "lab"];
     let currentScreenIdx = 0;
 
     window.switchScreen = function(name) {
@@ -684,10 +843,28 @@
         const score = Math.max(30, Math.min(98, Math.round(100 - Math.abs(ph - 6.8) * 18)));
         bPh.textContent = ph.toFixed(1);
         document.getElementById("berandaPhStatus").textContent = statusPh;
+        const phArc = document.getElementById("berandaPhArc");
+        if (phArc) {
+          const pctPh = Math.max(5, Math.min(100, (ph / 14) * 100));
+          phArc.setAttribute("stroke-dasharray", `${pctPh.toFixed(1)} 100`);
+          phArc.setAttribute("stroke", ph < 5.8 ? "#e11d48" : ph > 7.2 ? "#0284c7" : "#16a34a");
+        }
         document.getElementById("berandaMoist").textContent = `${moist}%`;
         document.getElementById("berandaMoistStatus").textContent = moist >= 60 ? "Cukup Lembap" : moist >= 35 ? "Sedang" : "Kering";
+        const mIcon = document.getElementById("berandaMoistIcon");
+        if (mIcon) mIcon.className = `w-4 h-4 transition-colors ${moist > 75 ? "text-sky-500" : moist < 45 ? "text-amber-500" : "text-emerald-600"}`;
         document.getElementById("berandaTemp").textContent = `${suhu.toFixed(1)}°C`;
         document.getElementById("berandaTempStatus").textContent = suhu <= 35 ? "Suhu Normal" : "Panas";
+        const tIcon = document.getElementById("berandaTempIcon");
+        if (tIcon) tIcon.className = `w-4 h-4 transition-colors ${suhu < 22 ? "text-sky-500" : suhu > 30 ? "text-amber-500" : "text-emerald-600"}`;
+        window._tempHist = (window._tempHist || [suhu]).concat(suhu).slice(-6);
+        const tSpark = document.getElementById("berandaTempSpark");
+        if (tSpark && window._tempHist.length > 1) {
+          const minT = Math.min(...window._tempHist) - 1, maxT = Math.max(...window._tempHist) + 1;
+          const pts = window._tempHist.map((v, i) => `${2 + (i * 46) / (window._tempHist.length - 1)},${16 - ((v - minT) / (maxT - minT)) * 13}`).join(" ");
+          tSpark.setAttribute("points", pts);
+          tSpark.setAttribute("stroke", suhu < 22 ? "#0284c7" : suhu > 30 ? "#f59e0b" : "#16a34a");
+        }
         document.getElementById("berandaNpk").textContent = d.n ? `N:${d.n} P:${d.p}` : "Optimal";
         const bEc = document.getElementById("berandaEc");
         if (bEc) bEc.textContent = `${currentData.ec ?? "--"} µS`;
@@ -892,7 +1069,8 @@
       document.getElementById("healthDesc").textContent = score >= 80 ? "Kondisi tanah sangat ideal untuk ditanami" : "Periksa saran pemupukan & kapur dolomit";
 
       // Crop recommendations (from crops.js)
-      const matches = window.getCropMatches(ph);
+      const altitude = document.getElementById("altitudeSelect")?.value || "rendah";
+      const matches = window.getCropMatches(ph, altitude);
 
       const getCropEmoji = (n) => {
         const s = (n || "").toLowerCase();
@@ -965,7 +1143,8 @@
       const unitVal = document.getElementById("unitSelect")?.value || "m2";
       const soilType = document.getElementById("soilTypeSelect")?.value || "lempung";
       const phase = document.getElementById("phaseSelect")?.value || "vegetatif";
-      const steps = window.buildActionPlan(ph, areaVal, unitVal, soilType, phase);
+      const altitudeVal = document.getElementById("altitudeSelect")?.value || "rendah";
+      const steps = window.buildActionPlan(ph, areaVal, unitVal, soilType, phase, altitudeVal);
 
       document.getElementById("stepPlan").innerHTML = steps.join("");
     }
@@ -1225,11 +1404,7 @@
   </div>
   <button id="aiFab" onclick="toggleAiChat()" class="fixed bottom-20 right-4 md:bottom-8 md:right-8 z-[60] px-4 py-3 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow-xl flex items-center gap-2 transition-all active:scale-95">
     <span id="aiFabBadge" class="hidden pointer-events-none absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-white animate-ping"></span>
-    <svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.18)" stroke="#a7f3d0" stroke-width="1.4"/>
-      <path d="M14 20 V11 M14 15 C14 10 20 8 21 10 C21 14 17 17 14 15 Z" fill="#6ee7b7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M9 8 A7 7 0 0 1 19 8" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>
-    </svg>
+    <img src="assets/img/ai-avatar.png" alt="Sahabat Tani AI" class="w-7 h-7 rounded-full object-contain shrink-0" />
     <span>Tanya Sahabat Tani</span>
   </button>
 
@@ -1237,11 +1412,7 @@
     <div class="bg-white border border-stone-200 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
       <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.18)" stroke="#a7f3d0" stroke-width="1.4"/>
-            <path d="M14 20 V11 M14 15 C14 10 20 8 21 10 C21 14 17 17 14 15 Z" fill="#6ee7b7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M9 8 A7 7 0 0 1 19 8" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
+          <img src="assets/img/ai-avatar.png" alt="Sahabat Tani AI" class="w-8 h-8 rounded-full object-contain shrink-0" />
           <div>
             <p class="text-xs font-extrabold">Sahabat Tani</p>
             <p class="text-[10px] text-emerald-100">Asisten Pintar Petani</p>
@@ -1433,6 +1604,7 @@
         pengaturanLahan: {
           luasLahan: (document.getElementById("areaInput")?.value || "100") + " " + (document.getElementById("unitSelect")?.value || "m2"),
           teksturTanah: document.getElementById("soilTypeSelect")?.value || "lempung",
+          ketinggianDaerah: document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0-400 mdpl)",
           faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
           targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
         }
@@ -1549,6 +1721,205 @@
         if (data.reply) box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan AI Khusus ${crop}:</b>` + data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
       } catch (_) {}
     }
+
+    window.detectAltitudeFromGPS = function() {
+      const btn = document.getElementById("btnDetectAlt");
+      const statusEl = document.getElementById("altitudeStatus");
+      const sel = document.getElementById("altitudeSelect");
+      if (!navigator.geolocation) {
+        if (statusEl) { statusEl.textContent = "Browser tidak mendukung GPS."; statusEl.classList.remove("hidden"); }
+        return;
+      }
+      if (btn) btn.textContent = "⏳ Mendeteksi...";
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        let mdpl = pos.coords.altitude;
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}`);
+          const data = await res.json();
+          if (data?.elevation && data.elevation.length > 0) mdpl = data.elevation[0];
+        } catch (_) {}
+        if (mdpl !== null && mdpl !== undefined && !isNaN(mdpl)) {
+          const altRound = Math.round(mdpl);
+          if (sel) sel.value = altRound > 800 ? "tinggi" : altRound >= 400 ? "sedang" : "rendah";
+          if (statusEl) {
+            statusEl.textContent = `Terdeteksi: ±${altRound} mdpl`;
+            statusEl.classList.remove("hidden");
+          }
+          if (typeof updateUI === "function" && window.currentData) updateUI(window.currentData);
+        } else if (statusEl) {
+          statusEl.textContent = "Ketinggian tidak tersedia, pilih manual.";
+          statusEl.classList.remove("hidden");
+        }
+        if (btn) btn.innerHTML = "<span>📍 Deteksi GPS HP</span>";
+      }, (err) => {
+        if (statusEl) {
+          statusEl.textContent = "Izin lokasi ditolak / GPS tidak aktif.";
+          statusEl.classList.remove("hidden");
+        }
+        if (btn) btn.innerHTML = "<span>📍 Deteksi GPS HP</span>";
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    };
+
+    // ==================== MODE LABORATORIUM (ADVANCED) ====================
+    const LAB_MODE_KEY = "sahabat_tani_lab_mode";
+    const LAB_SAMPLES_KEY = "sahabat_tani_lab_samples";
+    const LAB_CAL_KEY = "sahabat_tani_lab_cal";
+
+    function applyLabModeUI() {
+      const active = localStorage.getItem(LAB_MODE_KEY) === "true";
+      const navLab = document.getElementById("nav-lab");
+      const btnToggle = document.getElementById("btnLabToggle");
+      if (navLab) navLab.classList.toggle("hidden", !active);
+      if (navLab) navLab.classList.toggle("flex", active);
+      if (btnToggle) {
+        btnToggle.classList.toggle("bg-indigo-100", active);
+        btnToggle.classList.toggle("text-indigo-700", active);
+      }
+      if (active) {
+        renderLabStandardTable();
+        renderLabSamples();
+        renderLabCalibration();
+      }
+    }
+
+    window.toggleLabMode = function() {
+      const active = localStorage.getItem(LAB_MODE_KEY) === "true";
+      if (active) {
+        localStorage.setItem(LAB_MODE_KEY, "false");
+        applyLabModeUI();
+        if (document.getElementById("screen-lab") && !document.getElementById("screen-lab").classList.contains("hidden")) {
+          switchScreen("beranda");
+        }
+        return;
+      }
+      const pin = prompt("Masukkan PIN Mode Laboratorium (Default: 2026):");
+      if (pin === "2026") {
+        localStorage.setItem(LAB_MODE_KEY, "true");
+        applyLabModeUI();
+        switchScreen("lab");
+      } else if (pin !== null) {
+        alert("PIN salah. Akses Mode Laboratorium ditolak.");
+      }
+    };
+
+    window.saveLabCalibration = function() {
+      const buf = parseFloat(document.getElementById("labCalBuffer")?.value || "6.86");
+      const meas = parseFloat(document.getElementById("labCalMeasured")?.value);
+      if (isNaN(meas)) { alert("Masukkan nilai terbaca alat."); return; }
+      const diff = (meas - buf).toFixed(2);
+      const rec = { buffer: buf, measured: meas, diff, time: new Date().toLocaleString("id-ID") };
+      localStorage.setItem(LAB_CAL_KEY, JSON.stringify(rec));
+      renderLabCalibration();
+    };
+
+    function renderLabCalibration() {
+      const raw = localStorage.getItem(LAB_CAL_KEY);
+      const statusEl = document.getElementById("labCalStatus");
+      const histEl = document.getElementById("labCalHistory");
+      if (!raw) return;
+      const rec = JSON.parse(raw);
+      if (statusEl) {
+        statusEl.textContent = "Terkalibrasi";
+        statusEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+      }
+      if (histEl) histEl.textContent = `Terakhir: ${rec.time} • Buffer pH ${rec.buffer} → Terbaca ${rec.measured} (Selisih ${rec.diff})`;
+    }
+
+    function renderLabStandardTable() {
+      const tbody = document.getElementById("labStandardTable");
+      if (!tbody) return;
+      const d = window.currentData || {};
+      const ph = Number(d.ph || 0);
+      const moist = Number(d.kelembapan ?? d.moisture ?? 0);
+      const temp = Number(d.suhu ?? d.temperature ?? 0);
+      const n = Number(d.nitrogen ?? d.n ?? 0);
+      const p = Number(d.fosfor ?? d.p ?? 0);
+      const k = Number(d.kalium ?? d.k ?? 0);
+
+      const rows = [
+        { name: "pH Tanah", val: ph ? ph.toFixed(1) : "-", ideal: "6.0 – 7.0", status: !ph ? "-" : ph < 6.0 ? "Asam (Rendah)" : ph > 7.2 ? "Basa (Tinggi)" : "Optimal" },
+        { name: "Kelembapan", val: moist ? moist + "%" : "-", ideal: "45% – 75%", status: !moist ? "-" : moist < 45 ? "Kering (Rendah)" : moist > 75 ? "Basah (Tinggi)" : "Optimal" },
+        { name: "Suhu Tanah", val: temp ? temp.toFixed(1) + " °C" : "-", ideal: "22 – 30 °C", status: !temp ? "-" : temp < 22 ? "Dingin (Rendah)" : temp > 30 ? "Panas (Tinggi)" : "Optimal" },
+        { name: "Nitrogen (N)", val: n ? n + " mg/kg" : "-", ideal: "40 – 80 mg/kg", status: !n ? "-" : n < 40 ? "Rendah" : n > 80 ? "Tinggi" : "Optimal" },
+        { name: "Fosfor (P)", val: p ? p + " mg/kg" : "-", ideal: "30 – 60 mg/kg", status: !p ? "-" : p < 30 ? "Rendah" : p > 60 ? "Tinggi" : "Optimal" },
+        { name: "Kalium (K)", val: k ? k + " mg/kg" : "-", ideal: "40 – 80 mg/kg", status: !k ? "-" : k < 40 ? "Rendah" : k > 80 ? "Tinggi" : "Optimal" }
+      ];
+      tbody.innerHTML = rows.map(r => {
+        const badge = r.status === "Optimal" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : r.status === "-" ? "bg-stone-50 text-slate-400 border-stone-200" : "bg-amber-50 text-amber-700 border-amber-200";
+        return `<tr><td class="py-2 pr-3 font-bold text-slate-800">${r.name}</td><td class="py-2 pr-3 font-semibold">${r.val}</td><td class="py-2 pr-3 text-slate-500">${r.ideal}</td><td class="py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge}">${r.status}</span></td></tr>`;
+      }).join("");
+    }
+
+    window.saveLabSample = function() {
+      const farmer = document.getElementById("labSampleFarmer")?.value.trim() || "Petani";
+      const plot = document.getElementById("labSamplePlot")?.value.trim() || (window.currentData?.petak || "Petak Utama");
+      const note = document.getElementById("labSampleNote")?.value.trim() || "-";
+      const list = JSON.parse(localStorage.getItem(LAB_SAMPLES_KEY) || "[]");
+      const code = `LAB-${new Date().toISOString().slice(0,10).replace(/-/g,"")}-${String(list.length + 1).padStart(3, "0")}`;
+      const d = window.currentData || {};
+      list.unshift({
+        code, farmer, plot, note,
+        time: new Date().toLocaleString("id-ID"),
+        ph: Number(d.ph || 0),
+        moist: Number(d.kelembapan ?? d.moisture ?? 0),
+        n: Number(d.nitrogen ?? d.n ?? 0),
+        p: Number(d.fosfor ?? d.p ?? 0),
+        k: Number(d.kalium ?? d.k ?? 0)
+      });
+      localStorage.setItem(LAB_SAMPLES_KEY, JSON.stringify(list));
+      renderLabSamples();
+    };
+
+    function renderLabSamples() {
+      const list = JSON.parse(localStorage.getItem(LAB_SAMPLES_KEY) || "[]");
+      const el = document.getElementById("labSampleList");
+      const selA = document.getElementById("labCompareA");
+      const selB = document.getElementById("labCompareB");
+      if (el) {
+        el.innerHTML = list.length ? list.map((s, i) => `
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-indigo-800">${s.code} • ${s.farmer} (${s.plot})</p>
+              <p class="text-[11px] text-slate-500">pH: <b>${s.ph.toFixed(1)}</b> | Kelembapan: <b>${s.moist}%</b> | NPK: ${s.n}/${s.p}/${s.k} • ${s.time}</p>
+            </div>
+            <button onclick="deleteLabSample(${i})" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus</button>
+          </div>
+        `).join("") : `<p class="text-slate-400">Belum ada sampel lab tersimpan.</p>`;
+      }
+      if (selA && selB) {
+        const opts = list.map((s, i) => `<option value="${i}">${s.code} (${s.plot})</option>`).join("");
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+        if (list.length > 1) selB.selectedIndex = 1;
+        renderLabComparison();
+      }
+    }
+
+    window.deleteLabSample = function(idx) {
+      const list = JSON.parse(localStorage.getItem(LAB_SAMPLES_KEY) || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem(LAB_SAMPLES_KEY, JSON.stringify(list));
+      renderLabSamples();
+    };
+
+    window.renderLabComparison = function() {
+      const list = JSON.parse(localStorage.getItem(LAB_SAMPLES_KEY) || "[]");
+      const box = document.getElementById("labCompareResult");
+      if (!box) return;
+      if (list.length < 2) { box.textContent = "Simpan minimal 2 sampel untuk membandingkan hasil."; return; }
+      const a = list[document.getElementById("labCompareA")?.value || 0];
+      const b = list[document.getElementById("labCompareB")?.value || 1];
+      if (!a || !b) return;
+      const dPh = (b.ph - a.ph).toFixed(1);
+      const dMoist = b.moist - a.moist;
+      box.innerHTML = `
+        <p class="font-bold text-slate-800 mb-1">${a.code} → ${b.code}</p>
+        <p>Selisih pH: <b>${dPh > 0 ? "+" + dPh : dPh}</b> (${a.ph.toFixed(1)} → ${b.ph.toFixed(1)})</p>
+        <p>Selisih Kelembapan: <b>${dMoist > 0 ? "+" + dMoist : dMoist}%</b> (${a.moist}% → ${b.moist}%)</p>
+      `;
+    };
+
+    applyLabModeUI();
 
     function openProductDetail(idx) {
       const pr = (window._currentProds || [])[idx];
