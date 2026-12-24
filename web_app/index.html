@@ -36,102 +36,88 @@
     <!-- ==================== SCREEN 1: BERANDA ==================== -->
     <main id="screen-beranda" class="space-y-4 animate-fade">
       <!-- Top Bar -->
-      <header class="flex items-center justify-between pt-1">
+      <header class="bg-white/90 backdrop-blur border border-stone-200 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="sprout" class="w-5 h-5"></i>
           </div>
           <div>
-            <h1 class="text-base font-extrabold text-emerald-900 leading-tight">Sahabat Tani</h1>
-            <p class="text-[11px] text-slate-500">Halo, Pak Tani</p>
+            <h1 class="text-sm font-extrabold text-emerald-950 leading-tight">Sahabat Tani</h1>
+            <p class="text-[10px] text-slate-500">Smart Soil Tester</p>
           </div>
         </div>
-        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
-          Mode Live
-        </span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div onclick="switchScreen('analisis')" class="cursor-pointer px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
+            <span id="connDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span id="connText">Menunggu Alat...</span>
+          </div>
+          <button onclick="switchScreen('riwayat')" class="px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200 text-[11px] font-semibold text-slate-600 hover:bg-emerald-50">Laporan</button>
+          <span id="lastUpdate" class="text-[10px] text-slate-400 font-medium">-</span>
+        </div>
       </header>
 
-      <!-- Hero Banner Terasering + Alat Sahabat Tani (Persis Referensi) -->
-      <div class="relative rounded-3xl overflow-hidden shadow-md border border-emerald-200/80 min-h-[190px] flex items-center" style="background-image: linear-gradient(95deg, rgba(6,78,59,0.92) 0%, rgba(6,95,70,0.78) 55%, rgba(6,78,59,0.25) 100%), url('/assets/hero_terasering.webp'); background-size: cover; background-position: center;">
-        <div class="p-5 md:p-7 flex-1 z-10 space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur text-emerald-100 text-[10px] font-bold flex items-center gap-1.5">
-              <span id="connDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-              <span id="connText">Menunggu Alat...</span> • <span id="lastUpdate">-</span>
-            </span>
-          </div>
-          <div>
-            <h2 class="text-xl md:text-2xl font-extrabold text-white leading-tight">Analisis Tanah Cerdas untuk<br class="hidden md:block"/> Hasil Panen Melimpah</h2>
-            <p class="text-xs text-emerald-100/90 mt-1 max-w-md">Pantau kesehatan tanah, pH, kelembapan, dan nutrisi secara real-time dari genggaman Anda.</p>
-          </div>
+      <!-- Hero Banner (Persis Referensi) -->
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-700 text-white rounded-3xl p-6 md:p-7 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 z-10 max-w-lg">
+          <h2 class="text-xl md:text-2xl font-extrabold leading-snug">Analisis Tanah Cerdas untuk Hasil Panen Melimpah</h2>
+          <p class="text-xs text-emerald-100/90">Pantau kesehatan tanah, pH, kelembapan, dan nutrisi secara real-time dari genggaman Anda.</p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button onclick="switchScreen('analisis')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold text-xs shadow-md active:scale-95 transition-all">
+            <button onclick="switchScreen('analisis')" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-white text-emerald-950 font-extrabold text-xs shadow active:scale-95 transition-all">
               Mulai Pengukuran
             </button>
-            <span class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur text-white text-[11px] font-semibold">
-              Skor Lahan: <strong id="berandaScore">--</strong>/100 (<span id="berandaScoreLabel">-</span>)
-            </span>
+            <span id="berandaLastTime" class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur text-[11px] font-semibold text-emerald-50">Menunggu data...</span>
           </div>
         </div>
-        <img src="/assets/alat_handheld.webp" alt="Alat Sahabat Tani" class="hidden sm:block w-32 md:w-40 h-auto object-contain mr-4 md:mr-6 drop-shadow-2xl z-10 rotate-6" />
+        <!-- Handheld pH Meter Illustration -->
+        <div class="w-32 h-36 shrink-0 z-10">
+          <svg viewBox="0 0 120 140" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="8" width="72" height="96" rx="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <rect x="34" y="18" width="52" height="36" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+            <text x="60" y="34" text-anchor="middle" font-size="7" fill="#6ee7b7" font-weight="700">pH</text>
+            <text x="60" y="48" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="900">6.5</text>
+            <circle cx="40" cy="68" r="4" fill="#e2e8f0"/><circle cx="53" cy="68" r="4" fill="#22c55e"/>
+            <circle cx="67" cy="68" r="4" fill="#3b82f6"/><circle cx="80" cy="68" r="4" fill="#eab308"/>
+            <circle cx="46" cy="84" r="3" fill="#ef4444"/><circle cx="60" cy="84" r="3" fill="#22c55e"/><circle cx="74" cy="84" r="3" fill="#3b82f6"/>
+            <rect x="55" y="104" width="10" height="28" rx="3" fill="#94a3b8"/>
+          </svg>
+        </div>
       </div>
 
-      <!-- Ringkasan Pembacaan Terakhir (6-Column Bento Strip - Live Sync) -->
-      <div>
-        <div class="flex items-center justify-between mb-2.5">
-          <h3 class="text-xs font-bold text-slate-700">Ringkasan Pembacaan Terakhir</h3>
-          <span id="berandaLastTime" class="text-[11px] text-slate-400">Menunggu data...</span>
+      <!-- 5-Card Telemetry Row (Persis Referensi) -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <!-- Kondisi pH Tanah -->
+        <div class="col-span-2 md:col-span-1 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
+          <p class="text-[11px] font-bold text-slate-700">Kondisi pH Tanah</p>
+          <div class="my-2 text-center">
+            <p id="berandaPh" class="text-2xl font-black text-emerald-700">--</p>
+            <span id="berandaPhStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">-</span>
+          </div>
+          <p class="text-[10px] text-slate-400 text-center">Skor: <b id="berandaScore">--</b>/100 (<span id="berandaScoreLabel">-</span>)</p>
+          <svg viewBox="0 0 36 36" class="hidden"><path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831" stroke-dasharray="0, 100"/></svg>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-          <!-- Skor Tanah -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center gap-2.5">
-            <svg viewBox="0 0 36 36" class="w-10 h-10 shrink-0">
-              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.5"/>
-              <path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="86, 100"/>
-            </svg>
-            <div>
-              <p class="text-[10px] text-slate-500">Skor Tanah</p>
-              <p class="text-sm font-extrabold text-slate-800"><span id="berandaScore">--</span><span class="text-[10px] font-normal text-slate-400">/100</span></p>
-              <p id="berandaScoreLabel" class="text-[10px] font-semibold text-emerald-600">-</p>
-            </div>
-          </div>
-          <!-- pH Tanah + Foto Bibit Tanah -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2">
-            <div>
-              <p class="text-[10px] text-slate-500">pH Tanah</p>
-              <p id="berandaPh" class="text-base font-extrabold text-slate-800 mt-0.5">--</p>
-              <span id="berandaPhStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
-            </div>
-            <img src="/assets/bibit_tanah.webp" alt="Tanah" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-stone-200" />
-          </div>
-          <!-- Kelembapan -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
-            <p class="text-[10px] text-slate-500">Kelembapan</p>
-            <p id="berandaMoist" class="text-base font-extrabold text-slate-800 mt-0.5">--%</p>
-            <span id="berandaMoistStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">-</span>
-          </div>
-          <!-- Suhu Tanah -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
-            <p class="text-[10px] text-slate-500">Suhu Tanah</p>
-            <p id="berandaTemp" class="text-base font-extrabold text-slate-800 mt-0.5">--°C</p>
-            <span id="berandaTempStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
-          </div>
-          <!-- Nutrisi NPK -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
-            <p class="text-[10px] text-slate-500">Nutrisi NPK</p>
-            <p id="berandaNpk" class="text-xs font-extrabold text-emerald-700 mt-0.5">-</p>
-            <div class="flex items-center gap-1 mt-1.5 text-[9px] font-bold text-slate-500">
-              <span>N</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
-              <span>P</span><span class="h-1.5 flex-1 rounded-full bg-emerald-400"></span>
-              <span>K</span><span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
-            </div>
-          </div>
-          <!-- EC / Konduktivitas -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm">
-            <p class="text-[10px] text-slate-500">Konduktivitas</p>
-            <p id="berandaEc" class="text-sm font-extrabold text-slate-800 mt-0.5">-- µS</p>
-            <p class="text-[10px] text-slate-400 mt-1">Aktivitas Ion</p>
-          </div>
+        <!-- Suhu Tanah -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
+          <p class="text-[11px] font-bold text-slate-700">Suhu Tanah</p>
+          <p id="berandaTemp" class="text-xl font-black text-slate-900 my-2">--°C</p>
+          <span id="berandaTempStatus" class="inline-block w-fit px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
+        </div>
+        <!-- Kelembapan Tanah -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
+          <p class="text-[11px] font-bold text-slate-700">Kelembapan Tanah</p>
+          <p id="berandaMoist" class="text-xl font-black text-slate-900 my-2">--%</p>
+          <span id="berandaMoistStatus" class="inline-block w-fit px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">-</span>
+        </div>
+        <!-- Nutrisi NPK (Makro) -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
+          <p class="text-[11px] font-bold text-slate-700">Nutrisi NPK (Makro)</p>
+          <p id="berandaNpk" class="text-xs font-extrabold text-emerald-700 my-2">-</p>
+          <p class="text-[10px] text-slate-400">Konduktivitas: <b id="berandaEc">-- µS</b></p>
+        </div>
+        <!-- Rekomendasi Agronomis -->
+        <div class="col-span-2 md:col-span-1 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
+          <p class="text-[11px] font-bold text-slate-700">Rekomendasi Agronomis</p>
+          <p class="text-[11px] text-slate-500 my-1.5">Lihat panduan pemupukan &amp; produk sesuai kondisi tanah.</p>
+          <button onclick="switchScreen('rekomendasi')" class="w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-[11px]">Panduan Pemupukan →</button>
         </div>
       </div>
 
@@ -898,25 +884,24 @@
 
       const getCropEmoji = (n) => {
         const s = (n || "").toLowerCase();
-        if (s.includes("padi")) return "/assets/crops/padi.webp";
-        if (s.includes("kedelai")) return "/assets/crops/kedelai.webp";
-        if (s.includes("singkong") || s.includes("ubi")) return "/assets/crops/singkong.webp";
-        if (s.includes("bawang")) return "/assets/crops/bawang.webp";
-        if (s.includes("tomat")) return "/assets/crops/tomat.webp";
-        if (s.includes("kubis") || s.includes("kol") || s.includes("sayur") || s.includes("sawi")) return "/assets/crops/kubis.webp";
-        if (s.includes("kopi") || s.includes("kakao") || s.includes("teh")) return "/assets/crops/kopi.webp";
-        return "/assets/bibit_tanah.webp";
+        if (s.includes("jagung")) return "🌽";
+        if (s.includes("cabai") || s.includes("cabe")) return "🌶️";
+        if (s.includes("padi")) return "🌾";
+        if (s.includes("sayur") || s.includes("sawi") || s.includes("kangkung")) return "🥬";
+        if (s.includes("tomat")) return "🍅";
+        if (s.includes("bawang")) return "🧅";
+        return "🌱";
       };
 
       const renderCrops = (list) => {
         document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
-          <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-2.5 text-center shadow-sm flex flex-col items-center">
-            <img src="${getCropEmoji(c.name)}" alt="${c.name}" class="w-full h-20 object-cover rounded-xl mb-2" />
+          <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
+            <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${c.icon || getCropEmoji(c.name)}</div>
             <p class="text-xs font-bold text-slate-800">${c.name}</p>
             <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
             ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
             <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${idx === 0 ? "★ Prioritas" : "Alternatif"}
+              ${idx === 0 ? "★ Prioritas AI" : "Alternatif"}
             </span>
           </div>
         `).join("");
