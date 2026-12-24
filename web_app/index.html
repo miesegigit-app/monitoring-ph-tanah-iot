@@ -1021,10 +1021,23 @@
         return "🌱";
       };
 
+      const getCropVisual = (n, icon) => {
+        const s = (n || "").toLowerCase();
+        let src = "";
+        if (s.includes("kedelai")) src = "/assets/crops/kedelai.webp";
+        else if (s.includes("singkong")) src = "/assets/crops/singkong.webp";
+        else if (s.includes("bawang")) src = "/assets/crops/bawang_merah.webp";
+        else if (s.includes("tomat")) src = "/assets/crops/tomat.webp";
+        else if (s.includes("kubis") || s.includes("kol")) src = "/assets/crops/kubis.webp";
+        else if (s.includes("kopi")) src = "/assets/crops/kopi.webp";
+        if (src) return `<img src="${src}" alt="${n}" class="w-14 h-14 rounded-2xl object-cover shadow-xs mb-1.5 border border-emerald-200" />`;
+        return `<div class="w-11 h-11 rounded-2xl bg-stone-50 flex items-center justify-center text-2xl mb-1.5">${icon || getCropEmoji(n)}</div>`;
+      };
+
       const renderCrops = (list) => {
         document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
           <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
-            <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${c.icon || getCropEmoji(c.name)}</div>
+            ${getCropVisual(c.name, c.icon)}
             <p class="text-xs font-bold text-slate-800">${c.name}</p>
             <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
             ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
