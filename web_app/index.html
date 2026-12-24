@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sahabat Tani — Asisten Kesehatan Tanah IoT</title>
   <meta name="description" content="Pantau pH tanah, kelembapan, suhu, NPK, dan kondisi lahan secara real-time untuk hasil panen optimal." />
   <meta name="theme-color" content="#059669" />
@@ -584,7 +584,7 @@
   </div>
 
   <!-- Bottom Navigation Bar (Always pinned at bottom, never overlaps) -->
-  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around py-2 px-4 shadow-lg z-[55]">
+  <nav class="fixed bottom-0 inset-x-0 md:bottom-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-md md:rounded-2xl md:border bg-white border-t border-stone-200 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:py-2 px-4 shadow-lg z-[55] will-change-transform">
     <button onclick="switchScreen('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 text-emerald-700 font-bold text-[11px]">
       <i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span>
     </button>
