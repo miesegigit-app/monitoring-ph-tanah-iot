@@ -15,8 +15,8 @@
 #include <Adafruit_SSD1306.h>
 #include <OneWire.h>
 #include <DallasTemperature.h>
-#include <SPI.h>
-#include <SD.h>
+#include <LittleFS.h>
+#define SD LittleFS
 
 // ==============================================================================
 // URL FIREBASE REALTIME DATABASE
@@ -44,12 +44,7 @@ const int PIN_LED_RED   = 25;
 const int PIN_LED_GREEN = 26;
 const int PIN_LED_BLUE  = 27;
 
-// MicroSD SPI Pins (HSPI)
-const int SD_SCK  = 14;
-const int SD_MISO = 12;
-const int SD_MOSI = 23;
-const int SD_CS   = 13;
-SPIClass spiSD(HSPI);
+// Penyimpanan Internal ESP32 (LittleFS, tanpa modul MicroSD)
 bool sdReady = false;
 
 OneWire oneWire(PIN_DS18B20);
@@ -60,7 +55,7 @@ BluetoothSerial SerialBT;
 
 float calOffset = 0.0;
 bool buzzerEnabled = true;
-bool deviceOn = true;
+bool deviceOn = false;
 
 const char* DEFAULT_PETAK[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
 String petakList[10];
@@ -97,21 +92,23 @@ void syncLahanFromFirebase() {
     body.trim();
     if (body != "null" && body.startsWith("[")) {
       body.replace("[", ""); body.replace("]", ""); body.replace("\"", "");
-      if (sdReady) {
-        SD.remove("/lahan.txt");
-        File f = SD.open("/lahan.txt", FILE_WRITE);
-        int start = 0;
-        while (start < body.length()) {
-          int comma = body.indexOf(',', start);
-          String item = (comma == -1) ? body.substring(start) : body.substring(start, comma);
-          item.trim();
-          if (item.length() > 0 && f) f.println(item);
-          if (comma == -1) break;
-          start = comma + 1;
+      petakCount = 0;
+      if (sdReady) SD.remove("/lahan.txt");
+      File f = sdReady ? SD.open("/lahan.txt", FILE_WRITE) : File();
+      int start = 0;
+      while (start < body.length() && petakCount < 10) {
+        int comma = body.indexOf(',', start);
+        String item = (comma == -1) ? body.substring(start) : body.substring(start, comma);
+        item.trim();
+        if (item.length() > 0) {
+          petakList[petakCount++] = item;
+          if (f) f.println(item);
         }
-        if (f) f.close();
-        loadPetakFromSD();
+        if (comma == -1) break;
+        start = comma + 1;
       }
+      if (f) f.close();
+      if (petakIdx >= petakCount) petakIdx = 0;
     }
   }
   http.end();
@@ -299,9 +296,8 @@ void setup() {
   Wire.begin(21, 22);
   sensors.begin();
 
-  spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
-  sdReady = SD.begin(SD_CS, spiSD);
-  Serial.println(sdReady ? F("MicroSD: OK") : F("MicroSD: Tidak terdeteksi"));
+  sdReady = LittleFS.begin(true);
+  Serial.println(sdReady ? F("LittleFS: OK") : F("LittleFS: Gagal"));
   loadPetakFromSD();
 
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
@@ -335,7 +331,9 @@ void setup() {
 #endif
   syncLahanFromFirebase();
   flushOfflineQueue();
-  measureAndSend(false);
+  display.clearDisplay();
+  display.display();
+  display.ssd1306_command(SSD1306_DISPLAYOFF);
 }
 
 void showBatteryCheck() {
@@ -366,9 +364,23 @@ void dronePowerSequence(bool turnOn) {
     display.setCursor(20, 26);
     display.println(F("Menyalakan..."));
     display.display();
-    digitalWrite(PIN_LED_RED, HIGH);   beep(1, 60); delay(250);
-    digitalWrite(PIN_LED_GREEN, HIGH); beep(1, 60); delay(250);
-    digitalWrite(PIN_LED_BLUE, HIGH);  beep(1, 120); delay(300);
+    const int notesOn[] = {1047, 1319, 1568}; // Nada naik khas DJI (C6 - E6 - G6)
+    for (int i = 0; i < 3; i++) {
+      digitalWrite(PIN_LED_RED, i == 0);
+      digitalWrite(PIN_LED_GREEN, i == 1);
+      digitalWrite(PIN_LED_BLUE, i == 2);
+      if (buzzerEnabled) tone(PIN_BUZZER, notesOn[i], 140);
+      delay(250);
+    }
+    noTone(PIN_BUZZER);
+    for (int i = 0; i < 2; i++) {
+      digitalWrite(PIN_LED_RED, LOW); digitalWrite(PIN_LED_GREEN, LOW); digitalWrite(PIN_LED_BLUE, LOW);
+      delay(90);
+      digitalWrite(PIN_LED_RED, HIGH); digitalWrite(PIN_LED_GREEN, HIGH); digitalWrite(PIN_LED_BLUE, HIGH);
+      if (buzzerEnabled) tone(PIN_BUZZER, 2093, 90); // C7 tit-tit
+      delay(110);
+    }
+    noTone(PIN_BUZZER);
     deviceOn = true;
     measureAndSend(false);
   } else {
@@ -376,13 +388,23 @@ void dronePowerSequence(bool turnOn) {
     display.setCursor(20, 26);
     display.println(F("Mematikan..."));
     display.display();
-    digitalWrite(PIN_LED_RED, HIGH);
-    digitalWrite(PIN_LED_GREEN, HIGH);
-    digitalWrite(PIN_LED_BLUE, HIGH);
-    delay(200);
-    digitalWrite(PIN_LED_BLUE, LOW);  beep(1, 60); delay(250);
-    digitalWrite(PIN_LED_GREEN, LOW); beep(1, 60); delay(250);
-    digitalWrite(PIN_LED_RED, LOW);   beep(1, 120); delay(250);
+    const int notesOff[] = {1568, 1319, 1047}; // Nada turun khas DJI (G6 - E6 - C6)
+    for (int i = 0; i < 3; i++) {
+      digitalWrite(PIN_LED_RED, i <= 2);
+      digitalWrite(PIN_LED_GREEN, i <= 1);
+      digitalWrite(PIN_LED_BLUE, i == 0);
+      if (buzzerEnabled) tone(PIN_BUZZER, notesOff[i], 140);
+      delay(250);
+    }
+    noTone(PIN_BUZZER);
+    for (int i = 0; i < 2; i++) {
+      digitalWrite(PIN_LED_RED, HIGH); digitalWrite(PIN_LED_GREEN, HIGH); digitalWrite(PIN_LED_BLUE, HIGH);
+      if (buzzerEnabled) tone(PIN_BUZZER, 1047, 80);
+      delay(90);
+      digitalWrite(PIN_LED_RED, LOW); digitalWrite(PIN_LED_GREEN, LOW); digitalWrite(PIN_LED_BLUE, LOW);
+      delay(100);
+    }
+    noTone(PIN_BUZZER);
     display.ssd1306_command(SSD1306_DISPLAYOFF);
     deviceOn = false;
   }
@@ -433,6 +455,7 @@ void loop() {
         delay(800);
         measureAndSend(false);
       } else {
+        syncLahanFromFirebase();
         petakIdx = (petakIdx + 1) % petakCount;
         beep(1, 50);
         measureAndSend(false);

@@ -30,8 +30,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-8 pb-32 md:pb-28 antialiased">
-  <div class="w-full max-w-md md:max-w-4xl lg:max-w-6xl space-y-4">
+<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col items-center p-3 md:p-4 pb-28 antialiased">
+  <div class="w-full max-w-7xl space-y-4">
 
     <!-- ==================== SCREEN 1: BERANDA ==================== -->
     <main id="screen-beranda" class="space-y-4 animate-fade">
@@ -56,107 +56,112 @@
         </div>
       </header>
 
-      <!-- Hero Banner (Persis Referensi) -->
-      <div class="bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-700 text-white rounded-3xl p-6 md:p-7 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Hero Banner (Cerah & Jelas Persis Referensi) -->
+      <div class="rounded-3xl p-6 md:p-8 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 text-white" style="background: linear-gradient(90deg, rgba(6,78,59,0.78) 0%, rgba(6,78,59,0.32) 52%, rgba(6,78,59,0.05) 100%), url('assets/img/hero-terrace.webp') center/cover no-repeat;">
         <div class="space-y-3 z-10 max-w-lg">
           <h2 class="text-xl md:text-2xl font-extrabold leading-snug">Analisis Tanah Cerdas untuk Hasil Panen Melimpah</h2>
-          <p class="text-xs text-emerald-100/90">Pantau kesehatan tanah, pH, kelembapan, dan nutrisi secara real-time dari genggaman Anda.</p>
+          <p class="text-xs text-emerald-100/95">Pantau kesehatan tanah, pH, kelembapan, dan nutrisi secara real-time dari genggaman Anda.</p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <button onclick="switchScreen('analisis')" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-white text-emerald-950 font-extrabold text-xs shadow active:scale-95 transition-all">
               Mulai Pengukuran
             </button>
-            <span id="berandaLastTime" class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur text-[11px] font-semibold text-emerald-50">Menunggu data...</span>
+            <span class="px-3 py-2 rounded-xl bg-black/35 backdrop-blur text-[11px] font-semibold text-emerald-50 flex items-center gap-1.5">
+              <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Baterai Alat: 88%</span>
+            </span>
+            <span id="berandaLastTime" class="text-[11px] font-medium text-emerald-100/80"></span>
           </div>
         </div>
-        <!-- Handheld pH Meter Illustration -->
-        <div class="w-32 h-36 shrink-0 z-10">
-          <svg viewBox="0 0 120 140" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
-            <rect x="24" y="8" width="72" height="96" rx="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-            <rect x="34" y="18" width="52" height="36" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
-            <text x="60" y="34" text-anchor="middle" font-size="7" fill="#6ee7b7" font-weight="700">pH</text>
-            <text x="60" y="48" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="900">6.5</text>
-            <circle cx="40" cy="68" r="4" fill="#e2e8f0"/><circle cx="53" cy="68" r="4" fill="#22c55e"/>
-            <circle cx="67" cy="68" r="4" fill="#3b82f6"/><circle cx="80" cy="68" r="4" fill="#eab308"/>
-            <circle cx="46" cy="84" r="3" fill="#ef4444"/><circle cx="60" cy="84" r="3" fill="#22c55e"/><circle cx="74" cy="84" r="3" fill="#3b82f6"/>
-            <rect x="55" y="104" width="10" height="28" rx="3" fill="#94a3b8"/>
-          </svg>
+        <!-- Handheld Sahabat Tani Soil Tester (Rapi di Kanan pada Mobile & Desktop) -->
+        <div class="w-36 h-40 md:w-52 md:h-56 shrink-0 z-10 self-end -mb-6 -mr-2 md:-mb-8 md:mr-4 transform rotate-6 hover:rotate-3 transition-transform duration-300">
+          <img src="assets/img/device-tester.webp" alt="Sahabat Tani Soil Tester" class="w-full h-full object-contain drop-shadow-2xl" />
         </div>
       </div>
 
-      <!-- 5-Card Telemetry Row (Persis Referensi) -->
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <!-- Kondisi pH Tanah -->
-        <div class="col-span-2 md:col-span-1 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
-          <p class="text-[11px] font-bold text-slate-700">Kondisi pH Tanah</p>
-          <div class="my-2 text-center">
-            <p id="berandaPh" class="text-2xl font-black text-emerald-700">--</p>
-            <span id="berandaPhStatus" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">-</span>
+      <!-- 5-Card Telemetry Row (Persis Detail Referensi) -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+        <!-- Kondisi pH Tanah + Busur Gauge + Foto Tanah -->
+        <div class="col-span-2 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm grid grid-cols-2 gap-3 items-center">
+          <div class="flex flex-col items-center">
+            <p class="text-[11px] font-bold text-slate-700 self-start">Kondisi pH Tanah</p>
+            <div class="relative w-28 h-20 mt-1 flex items-center justify-center">
+              <svg viewBox="0 0 100 65" class="w-full h-full">
+                <path d="M12 55 A 38 38 0 1 1 88 55" fill="none" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/>
+                <path d="M12 55 A 38 38 0 0 1 50 17" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+                <path d="M50 17 A 38 38 0 0 1 78 29" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-end pb-1">
+                <p id="berandaPh" class="text-2xl font-black text-slate-900 leading-none">--</p>
+                <span id="berandaPhStatus" class="text-[9px] font-bold text-emerald-700 uppercase mt-0.5">-</span>
+              </div>
+            </div>
+            <p class="text-[9px] text-slate-400 mt-0.5">Asam • Ideal • Basa</p>
+            <span class="hidden" id="berandaScore"></span><span class="hidden" id="berandaScoreLabel"></span>
+            <svg viewBox="0 0 36 36" class="hidden"><path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831" stroke-dasharray="0, 100"/></svg>
           </div>
-          <p class="text-[10px] text-slate-400 text-center">Skor: <b id="berandaScore">--</b>/100 (<span id="berandaScoreLabel">-</span>)</p>
-          <svg viewBox="0 0 36 36" class="hidden"><path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831" stroke-dasharray="0, 100"/></svg>
+          <img src="assets/img/soil-sprout.webp" alt="Kondisi Tanah" class="w-full h-28 object-cover rounded-xl border border-stone-200" />
         </div>
-        <!-- Suhu Tanah -->
+        <!-- Suhu Tanah + Ikon Termometer + Sparkline -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
-          <p class="text-[11px] font-bold text-slate-700">Suhu Tanah</p>
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-slate-700">Suhu Tanah</p>
+            <i data-lucide="thermometer" class="w-4 h-4 text-emerald-600"></i>
+          </div>
           <p id="berandaTemp" class="text-xl font-black text-slate-900 my-2">--°C</p>
-          <span id="berandaTempStatus" class="inline-block w-fit px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
+          <div class="flex items-center justify-between gap-2">
+            <span id="berandaTempStatus" class="px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 text-[10px] font-semibold">-</span>
+            <svg viewBox="0 0 50 18" class="w-12 h-4"><polyline points="2,14 14,10 26,12 38,6 48,8" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
         </div>
-        <!-- Kelembapan Tanah -->
+        <!-- Kelembapan Tanah + Ikon Tetes Air -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
-          <p class="text-[11px] font-bold text-slate-700">Kelembapan Tanah</p>
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-slate-700">Kelembapan Tanah</p>
+            <i data-lucide="droplets" class="w-4 h-4 text-emerald-600"></i>
+          </div>
           <p id="berandaMoist" class="text-xl font-black text-slate-900 my-2">--%</p>
-          <span id="berandaMoistStatus" class="inline-block w-fit px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">-</span>
+          <span id="berandaMoistStatus" class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
         </div>
-        <!-- Nutrisi NPK (Makro) -->
+        <!-- Nutrisi NPK (Makro) + 3 Bar Progress -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
           <p class="text-[11px] font-bold text-slate-700">Nutrisi NPK (Makro)</p>
-          <p id="berandaNpk" class="text-xs font-extrabold text-emerald-700 my-2">-</p>
-          <p class="text-[10px] text-slate-400">Konduktivitas: <b id="berandaEc">-- µS</b></p>
+          <div class="space-y-1.5 my-1.5 text-[10px]">
+            <div>
+              <div class="flex justify-between text-slate-600"><span>Nitrogen</span><b id="berandaNpk" class="text-emerald-700">-</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-3/4 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-slate-600"><span>Fosfor</span><b class="text-emerald-700">Aktif</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-4/5 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-slate-600"><span>Kalium</span><b id="berandaEc" class="text-slate-700">-- µS</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-2/3 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+            </div>
+          </div>
         </div>
-        <!-- Rekomendasi Agronomis -->
+        <!-- Rekomendasi Agronomis + 2 Tombol (Panduan & Kirim WA) -->
         <div class="col-span-2 md:col-span-1 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
           <p class="text-[11px] font-bold text-slate-700">Rekomendasi Agronomis</p>
-          <p class="text-[11px] text-slate-500 my-1.5">Lihat panduan pemupukan &amp; produk sesuai kondisi tanah.</p>
-          <button onclick="switchScreen('rekomendasi')" class="w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-[11px]">Panduan Pemupukan →</button>
-        </div>
-      </div>
-
-      <!-- Fitur Utama (4 Icons) -->
-      <div>
-        <h3 class="text-xs font-bold text-slate-700 mb-2.5">Fitur Utama</h3>
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <button onclick="switchScreen('analisis')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
-            <i data-lucide="gauge" class="w-5 h-5 text-emerald-700"></i>
-            <span class="text-[10px] font-semibold text-slate-700">Uji Sensor</span>
-          </button>
-          <button onclick="switchScreen('riwayat')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
-            <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-700"></i>
-            <span class="text-[10px] font-semibold text-slate-700">Riwayat</span>
-          </button>
-          <button onclick="switchScreen('rekomendasi')" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
-            <i data-lucide="award" class="w-5 h-5 text-emerald-700"></i>
-            <span class="text-[10px] font-semibold text-slate-700">Rekomendasi</span>
-          </button>
-          <button id="speakBtn" class="bg-white border border-stone-200 rounded-2xl p-2.5 shadow-sm flex flex-col items-center gap-1.5 hover:bg-emerald-50">
-            <i data-lucide="volume-2" class="w-5 h-5 text-emerald-700"></i>
-            <span class="text-[10px] font-semibold text-slate-700">Suara</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Lahan Terakhir -->
-      <div>
-        <h3 class="text-xs font-bold text-slate-700 mb-2">Lahan Terakhir</h3>
-        <div id="recentPlots" class="space-y-2">
-          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-800">Petak Utara — Padi Sawah</p>
-              <p class="text-[11px] text-slate-500">Menunggu pembacaan terbaru</p>
-            </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          <p class="text-[10px] text-slate-500 my-1 leading-relaxed">Sesuaikan pemupukan dan pengairan berdasarkan hasil ukur sensor.</p>
+          <div class="flex gap-1.5 mt-1">
+            <button onclick="switchScreen('rekomendasi')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-emerald-50 text-slate-800 font-bold text-[10px]">Panduan</button>
+            <button onclick="toggleAiChat()" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px]">Tanya AI</button>
           </div>
         </div>
       </div>
+
+      <!-- Kondisi Lahan & Petak Sawah -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-bold text-slate-800">Kondisi Lahan &amp; Petak Sawah</h3>
+          <button onclick="switchScreen('riwayat')" class="text-[11px] font-bold text-emerald-700 hover:underline">Kelola Semua Petak →</button>
+        </div>
+        <div id="berandaPetakGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm text-xs text-slate-400">Memuat data petak dari alat...</div>
+        </div>
+      </div>
+
     </main>
 
     <!-- ==================== SCREEN 2: HASIL ANALISIS TANAH ==================== -->
@@ -450,15 +455,15 @@
             <p class="text-xs font-bold text-slate-800">Cek Gejala Daun di Lapangan</p>
             <div class="grid grid-cols-3 gap-2">
               <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-amber-50 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-amber-100/70 flex items-center justify-center text-2xl mb-1">🍂</div>
+                <img src="assets/img/gejala-kuning.png" alt="Menguning" class="w-11 h-11 mb-1 object-contain" />
                 <span class="text-[11px] font-bold text-slate-800">Menguning</span>
               </button>
               <button onclick="diagnoseSymptom('kerdil')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-100/70 flex items-center justify-center text-2xl mb-1">🌱</div>
+                <img src="assets/img/gejala-kerdil.png" alt="Kerdil" class="w-11 h-11 mb-1 object-contain" />
                 <span class="text-[11px] font-bold text-slate-800">Kerdil</span>
               </button>
               <button onclick="diagnoseSymptom('layu')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-rose-50 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-rose-100/70 flex items-center justify-center text-2xl mb-1">🥀</div>
+                <img src="assets/img/gejala-layu.png" alt="Layu" class="w-11 h-11 mb-1 object-contain" />
                 <span class="text-[11px] font-bold text-slate-800">Layu</span>
               </button>
             </div>
@@ -533,15 +538,22 @@
             <div id="plotConfigList" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Peta Lahan Interaktif -->
+          <!-- Peta Lahan (Color-coded pH Map + Legend) -->
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5 relative overflow-hidden">
             <div class="flex items-center justify-between">
               <p class="text-xs font-bold text-slate-800">Peta Lahan</p>
-              <span class="px-2.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[10px] font-bold text-slate-600 flex items-center gap-1">
-                <i data-lucide="satellite" class="w-3 h-3 text-emerald-600"></i> Citra Satelit &amp; Sensor IoT Aktif
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Citra Satelit &amp; Sensor IoT Aktif
               </span>
             </div>
-            <svg id="petaLahanSvg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" class="w-full h-44 rounded-xl border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="relative">
+              <svg id="petaLahanSvg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" class="w-full h-48 rounded-xl border border-emerald-200/70" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="mt-2 flex flex-wrap items-center gap-3 text-[10px] font-semibold text-slate-600">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Optimal (6.0 - 7.0 pH)</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Agak Asam (&lt; 6.0)</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Basa (&gt; 7.5)</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -893,18 +905,47 @@
         return "🌱";
       };
 
+      const getCropImage = (n) => {
+        const s = (n || "").toLowerCase();
+        if (s.includes("padi")) return "assets/img/crop-padi.webp";
+        if (s.includes("cabai") || s.includes("cabe")) return "assets/img/crop-cabai.webp";
+        if (s.includes("jagung")) return "assets/img/crop-jagung.webp";
+        if (s.includes("kedelai")) return "assets/img/crop-kedelai.webp";
+        if (s.includes("singkong") || s.includes("ubi")) return "assets/img/crop-singkong.webp";
+        if (s.includes("bawang")) return "assets/img/crop-bawang.webp";
+        if (s.includes("tomat")) return "assets/img/crop-tomat.webp";
+        if (s.includes("sawit") || s.includes("kelapa")) return "assets/img/crop-sawit.webp";
+        if (s.includes("kubis") || s.includes("kol") || s.includes("sayur") || s.includes("sawi")) return "assets/img/crop-kubis.webp";
+        if (s.includes("kopi")) return "assets/img/crop-kopi.webp";
+        if (s.includes("tebu")) return "assets/img/crop-tebu.webp";
+        if (s.includes("kentang")) return "assets/img/crop-kentang.webp";
+        if (s.includes("wortel")) return "assets/img/crop-wortel.webp";
+        if (s.includes("semangka") || s.includes("melon")) return "assets/img/crop-semangka.webp";
+        if (s.includes("teh")) return "assets/img/crop-teh.webp";
+        return "";
+      };
+
       const renderCrops = (list) => {
-        document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => `
-          <div class="bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl p-3 text-center shadow-sm flex flex-col items-center">
-            <div class="w-11 h-11 rounded-2xl ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-2xl mb-1.5">${c.icon || getCropEmoji(c.name)}</div>
-            <p class="text-xs font-bold text-slate-800">${c.name}</p>
-            <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${c.pct}% Cocok</p>
-            ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${idx === 0 ? "★ Prioritas AI" : "Alternatif"}
-            </span>
-          </div>
-        `).join("");
+        document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => {
+          const imgUrl = getCropImage(c.name);
+          const visual = imgUrl
+            ? `<div class="relative w-full aspect-square overflow-hidden bg-stone-100">
+                 <img src="${imgUrl}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                 <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-900/80 backdrop-blur text-white text-[10px] font-extrabold">${c.pct}%</span>
+               </div>`
+            : `<div class="w-full h-20 ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-3xl">${c.icon || getCropEmoji(c.name)}</div>`;
+          return `
+          <div class="group bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl overflow-hidden text-center shadow-sm flex flex-col">
+            ${visual}
+            <div class="p-2.5 flex-1 flex flex-col items-center justify-between">
+              <p class="text-xs font-extrabold text-slate-800">${c.name}</p>
+              ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
+              <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                ${idx === 0 ? "★ Prioritas" : "Alternatif"}
+              </span>
+            </div>
+          </div>`;
+        }).join("");
       };
 
       renderCrops(matches);
@@ -938,8 +979,11 @@
       else fallback = currentData.kelembapan > 80 ? "Saran: Layu padahal tanah basah menandakan akar tergenang. Kurangi air!" : "Saran: Layu karena kurang air. Siram secukupnya pagi/sore.";
       el.textContent = fallback;
 
+      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "https://sahabat-tani-pro.pages.dev/api/agent"
+        : "/api/agent";
       try {
-        const res = await fetch("/api/agent", {
+        const res = await fetch(AGENT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode: "symptom", message: sym, sensorData: currentData })
@@ -972,7 +1016,7 @@
       }
     }
 
-    document.getElementById("speakBtn").addEventListener("click", () => {
+    document.getElementById("speakBtn")?.addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(`Nilai pH tanah saat ini ${Number(currentData.ph).toFixed(1)}, kelembapan ${currentData.kelembapan} persen.`);
@@ -1080,6 +1124,25 @@
             <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${(g.sum/g.count).toFixed(1)}</span>
           </div>
         `).join("");
+
+        const bGrid = document.getElementById("berandaPetakGrid");
+        if (bGrid) {
+          const imgs = ["assets/img/crop-padi.webp", "assets/img/crop-cabai.webp", "assets/img/crop-jagung.webp"];
+          bGrid.innerHTML = Object.entries(groups).map(([n, g], idx) => {
+            const avg = g.sum / g.count;
+            const st = avg < 6.0 ? "Asam" : avg <= 7.5 ? "Optimal" : "Basa";
+            const cls = avg < 6.0 ? "bg-amber-50 text-amber-700" : avg <= 7.5 ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700";
+            return `
+            <div onclick="switchScreen('riwayat')" class="cursor-pointer bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center gap-3 hover:border-emerald-300 transition-all">
+              <img src="${imgs[idx % imgs.length]}" alt="${n}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">${n}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full ${cls} text-[10px] font-bold">${st} (${avg.toFixed(1)} pH)</span>
+                <p class="text-[10px] text-slate-400 mt-1">${g.count}x pengukuran alat</p>
+              </div>
+            </div>`;
+          }).join("") || `<div class="text-xs text-slate-400">Belum ada data petak dari alat.</div>`;
+        }
       } catch (e) {}
     };
 
@@ -1375,8 +1438,11 @@
         }
       };
 
+      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "https://sahabat-tani-pro.pages.dev/api/agent"
+        : "/api/agent";
       try {
-        const res = await fetch("/api/agent", {
+        const res = await fetch(AGENT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: msg, sensorData, skills: getAiSkills(), history: aiHistory })
@@ -1447,26 +1513,16 @@
 
     function getProductPackSvg(name) {
       const n = (name || "").toLowerCase();
-      let bg = "#059669", bg2 = "#064e3b", accent = "#a7f3d0", label = "NPK";
-      if (n.includes("dolomit")) { bg = "#16a34a"; bg2 = "#14532d"; accent = "#bbf7d0"; label = "DOLOMIT"; }
-      else if (n.includes("petroganik")) { bg = "#92400e"; bg2 = "#451a03"; accent = "#fde68a"; label = "ORGANIK"; }
-      else if (n.includes("phonska")) { bg = "#e11d48"; bg2 = "#881337"; accent = "#fecdd3"; label = "PHONSKA"; }
-      else if (n.includes("urea")) { bg = "#0284c7"; bg2 = "#0c4a6e"; accent = "#bae6fd"; label = "UREA"; }
-      else if (n.includes("sp-36")) { bg = "#64748b"; bg2 = "#334155"; accent = "#e2e8f0"; label = "SP-36"; }
-      else if (n.includes("mop") || n.includes("kcl")) { bg = "#dc2626"; bg2 = "#7f1d1d"; accent = "#fecaca"; label = "KCl"; }
-      else if (n.includes("mutiara")) { bg = "#2563eb"; bg2 = "#1e3a8a"; accent = "#bfdbfe"; label = "MUTIARA"; }
-      return `<svg viewBox="0 0 64 74" class="w-12 h-14 shrink-0 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="pk_${label}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient>
-        </defs>
-        <ellipse cx="32" cy="68" rx="20" ry="3.5" fill="#000000" opacity="0.16"/>
-        <path d="M12 10 L52 10 L55 18 L55 60 Q55 66 48 66 L16 66 Q9 66 9 60 L9 18 Z" fill="url(#pk_${label})" stroke="${bg2}" stroke-width="0.8"/>
-        <path d="M12 10 Q32 14 52 10" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.7"/>
-        <rect x="13" y="21" width="38" height="27" rx="4" fill="#ffffff" opacity="0.97"/>
-        <text x="32" y="34" text-anchor="middle" font-size="7" font-weight="900" fill="${bg2}">${label}</text>
-        <text x="32" y="43" text-anchor="middle" font-size="4.8" font-weight="700" fill="#64748b">PUPUK RI</text>
-        <rect x="18" y="53" width="28" height="5" rx="2.5" fill="${accent}"/>
-      </svg>`;
+      let img = "assets/img/pupuk-phonska.webp";
+      if (n.includes("urea")) img = "assets/img/pupuk-urea.webp";
+      else if (n.includes("za")) img = "assets/img/pupuk-za.webp";
+      else if (n.includes("sp-36")) img = "assets/img/pupuk-sp36.webp";
+      else if (n.includes("mop") || n.includes("kcl")) img = "assets/img/pupuk-kcl.webp";
+      else if (n.includes("phonska")) img = "assets/img/pupuk-phonska.webp";
+      else if (n.includes("mutiara")) img = "assets/img/pupuk-mutiara.webp";
+      else if (n.includes("petroganik")) img = "assets/img/pupuk-petroganik.webp";
+      else if (n.includes("cair")) img = "assets/img/pupuk-cair.webp";
+      return `<img src="${img}" alt="${name}" class="w-16 h-20 rounded-xl object-cover shrink-0 border border-stone-200 shadow-xs" />`;
     }
 
     async function updateTargetCropGuide() {
@@ -1480,8 +1536,11 @@
       const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 60);
       const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
       box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span>`;
+      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "https://sahabat-tani-pro.pages.dev/api/agent"
+        : "/api/agent";
       try {
-        const res = await fetch("/api/agent", {
+        const res = await fetch(AGENT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode: "guide", message: crop, sensorData: currentData })

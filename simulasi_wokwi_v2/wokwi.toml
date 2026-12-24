@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'build/simulasi_wokwi_v2.ino.bin'
+elf = 'build/simulasi_wokwi_v2.ino.elf'
