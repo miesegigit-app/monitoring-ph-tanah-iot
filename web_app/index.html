@@ -1707,7 +1707,8 @@
       box.classList.remove("hidden");
       const ph = Number(currentData.ph || 6.5);
       const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 60);
-      const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
+      const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
+      const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Ketinggian (${altLabel}): Sesuaikan jadwal pemupukan dan varietas ${crop} dengan suhu serta kelembapan wilayah.\n4. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
       box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span>`;
       const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
         ? "https://sahabat-tani-pro.pages.dev/api/agent"
@@ -1716,7 +1717,7 @@
         const res = await fetch(AGENT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "guide", message: crop, sensorData: currentData })
+          body: JSON.stringify({ mode: "guide", message: crop, sensorData: { ...currentData, ketinggianDaerah: altLabel } })
         });
         const data = await res.json();
         if (data.reply) box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b>` + data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
