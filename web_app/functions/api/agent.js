@@ -35,11 +35,21 @@ export async function onRequestPost(context) {
 
     const lahanInfo = liveFirebase.pengaturanLahan || clientData.pengaturanLahan || {};
     const altInfo = liveFirebase.ketinggianDaerah || lahanInfo.ketinggianDaerah || 'Tidak disebutkan';
+    const agronomiInfo = liveFirebase.agronomiTerhitung || clientData.agronomiTerhitung || null;
+    const periodeInfo = liveFirebase.periodeTanam || clientData.periodeTanam || null;
+    const agronomiClause = agronomiInfo
+      ? `Ringkasan Agronomi Terhitung (WAJIB jadi acuan angka dosis & produk pasti): ${JSON.stringify(agronomiInfo)}.`
+      : '';
+    const periodeClause = periodeInfo
+      ? `Periode Tanam Aktif: ${JSON.stringify(periodeInfo)}.`
+      : '';
 
     if (mode === 'symptom') {
       const sym = message || 'kuning';
       const symPrompt = `Petani melihat gejala daun "${sym}" pada tanaman dengan kondisi tanah LIVE: ${JSON.stringify(liveFirebase)}.
 Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
+${periodeClause}
+${agronomiClause}
 Berikan diagnosis singkat & 2 langkah penanganan praktis untuk petani Indonesia dalam bahasa sederhana (maksimal 2-3 kalimat, tanpa tanda # atau *).`;
       const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
       for (const m of models) {
@@ -60,7 +70,9 @@ Berikan diagnosis singkat & 2 langkah penanganan praktis untuk petani Indonesia 
       const targetCrop = message || 'Cabai Merah';
       const guidePrompt = `Petani ingin menanam "${targetCrop}" pada kondisi tanah LIVE saat ini: ${JSON.stringify(liveFirebase)}.
 Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
-Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah, tanpa istilah IT, tanpa tanda # atau *) tentang apa yang harus dilakukan agar "${targetCrop}" bisa tumbuh subur di tanah ini sesuai ketinggian, tekstur, dan fase tanamnya.`;
+${periodeClause}
+${agronomiClause}
+Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah, tanpa istilah IT, tanpa tanda # atau *) tentang apa yang harus dilakukan agar "${targetCrop}" bisa tumbuh subur di tanah ini sesuai ketinggian, tekstur, dan fase tanamnya. Gunakan angka dosis pasti dari agronomiTerhitung jika tersedia.`;
       const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
       for (const m of models) {
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -106,24 +118,29 @@ Balas HANYA JSON array valid tanpa teks lain, format:
     const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian cerdas yang berbicara langsung dengan petani berdasarkan pembacaan alat ukur IoT di lapangan.
 Data LIVE terbaru dari alat ukur (Firebase) & konteks lahan petani: ${JSON.stringify(liveFirebase)}.
 Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
+${periodeClause}
+${agronomiClause}
 Riwayat 5 pembacaan terakhir: ${JSON.stringify(recentHistory)}.
 Keahlian yang sudah dipelajari: ${JSON.stringify(skills)}.
 
 Aturan penting:
 1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, nama petak, serta ketinggian/luas/tekstur/fase lahan jika relevan secara alami seolah kamu melihat langsung hasil alat).
-2. Gunakan bahasa Indonesia yang sopan, hormat, jelas, dan mudah dipahami petani. Selalu sapa dengan "Pak Tani" atau "Bapak/Ibu". DILARANG keras menggunakan panggilan tidak pantas/gaul seperti "Sayang", "Bro", atau "Bestie".
-3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".
-4. Aturan Rekomendasi Pupuk (PENTING):
+2. Jika periodeTanam berstatus "terkunci", WAJIB jadikan petak, tanaman terkunci, umur tanam (HST), fase aktif, dan sisa hari menuju panen sebagai jangkar utama saranmu.
+3. Jika tersedia agronomiTerhitung, gunakan angka dosis pasti, rentang pH target tanaman, prioritas air/drainase, dan daftar pupuk dari agronomiTerhitung agar 100% sinkron dengan layar aplikasi.
+3. Gunakan bahasa Indonesia yang sopan, hormat, jelas, dan mudah dipahami petani. Selalu sapa dengan "Pak Tani" atau "Bapak/Ibu". DILARANG keras menggunakan panggilan tidak pantas/gaul seperti "Sayang", "Bro", atau "Bestie".
+4. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".
+5. Aturan Rekomendasi Pupuk (PENTING):
    - Jika N, P, dan K semuanya kurang, sarankan Pupuk Majemuk NPK (misal NPK Phonska / Mutiara).
-   - Jika HANYA 1 atau 2 unsur yang kurang, JANGAN sarankan NPK majemuk (agar tidak mubazir); sarankan Pupuk Tunggal sesuai yang kurang: kurang N -> Urea/ZA, kurang P -> SP-36, kurang K -> KCl.
+   - Jika HANYA 1 atau 2 unsur yang kurang, JANGAN sarankan NPK majemuk (agar tidak mubazir); sarankan Pupuk Tunggal sesuai yang kurang: kurang N -> Urea (atau ZA jika pH > 7.5), kurang P -> SP-36, kurang K -> KCl.
    - Jika ada beberapa petak dengan kondisi berbeda dari riwayat, rangkum menjadi satu "Daftar Belanja Pupuk" per petak agar petani mudah membawanya ke toko pertanian.
-5. Produk Nyata di Indonesia (WAJIB gunakan produk resmi ini, jangan mengarang merek):
-   - Kurang N: Pupuk Urea 46% N (Pupuk Indonesia / Pusri / Pupuk Kaltim) atau ZA (Petrokimia Gresik).
+6. Produk Nyata di Indonesia (WAJIB gunakan produk resmi ini, jangan mengarang merek):
+   - Kurang N (pH <= 7.5): Pupuk Urea 46% N (Pupuk Indonesia / Pusri / Pupuk Kaltim).
+   - Kurang N (pH > 7.5 Basa): Pupuk ZA 21% N (Petrokimia Gresik) karena lebih stabil dan membantu menurunkan pH basa.
    - Kurang P: Pupuk SP-36 (Petrokimia Gresik).
    - Kurang K: Meroke MOP / KCl 60% (Meroke Tetap Jaya).
    - N, P, K kurang semua: NPK Phonska 15-15-15 (Petrokimia Gresik) atau NPK Mutiara 16-16-16 (Meroke Tetap Jaya).
-   - pH Masam (< 6.0): Kapur Pertanian / Dolomit (Petrokimia Gresik).
-   - pH Basa (> 7.5): Pupuk Organik Petroganik (Petrokimia Gresik).`;
+   - pH Masam (< target): Kapur Pertanian / Dolomit (Petrokimia Gresik).
+   - pH Basa (> target): Pupuk Organik Petroganik (Petrokimia Gresik) + Belerang pertanian bila pH > 7.8.`;
 
     const tools = [
       {

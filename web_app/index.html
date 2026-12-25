@@ -98,7 +98,13 @@
             <span class="hidden" id="berandaScore"></span><span class="hidden" id="berandaScoreLabel"></span>
             <svg viewBox="0 0 36 36" class="hidden"><path id="berandaScoreRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831" stroke-dasharray="0, 100"/></svg>
           </div>
-          <img src="assets/img/soil-sprout.webp" alt="Kondisi Tanah" class="w-full h-28 object-cover rounded-xl border border-stone-200" />
+          <div id="berandaSoilBox" onclick="openPlotFromBeranda((currentData && currentData.petak) || (lahanList && lahanList[0]) || 'Petak Utara')" class="relative cursor-pointer w-full h-28 rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+            <img id="berandaSoilImg" src="assets/img/soil-sprout.webp" alt="Kondisi Tanah" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent px-2.5 py-2">
+              <p id="berandaSoilCaption" class="text-[11px] font-extrabold text-white truncate">Kondisi Lahan Aktif</p>
+              <p id="berandaSoilSub" class="text-[9.5px] font-medium text-emerald-100 truncate">Belum dikunci • Ketuk atur periode</p>
+            </div>
+          </div>
         </div>
         <!-- Suhu Tanah + Ikon Termometer + Sparkline -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
@@ -121,31 +127,37 @@
           <p id="berandaMoist" class="text-xl font-black text-slate-900 my-2">--%</p>
           <span id="berandaMoistStatus" class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">-</span>
         </div>
-        <!-- Nutrisi NPK (Makro) + 3 Bar Progress -->
+        <!-- Nutrisi NPK (Makro) + 3 Bar Progress Dinamis -->
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
-          <p class="text-[11px] font-bold text-slate-700">Nutrisi NPK (Makro)</p>
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[11px] font-bold text-slate-700">Nutrisi NPK (Makro)</p>
+            <span id="berandaEc" class="px-1.5 py-0.5 rounded-full bg-stone-100 text-slate-700 text-[9px] font-bold">EC: -- µS</span>
+          </div>
           <div class="space-y-1.5 my-1.5 text-[10px]">
             <div>
-              <div class="flex justify-between text-slate-600"><span>Nitrogen</span><b id="berandaNpk" class="text-emerald-700">-</b></div>
-              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-3/4 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+              <div class="flex justify-between text-slate-600"><span>Nitrogen (N)</span><b id="berandaNpk" class="text-slate-400">--</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div id="berandaBarN" class="h-full bg-stone-300 rounded-full transition-all" style="width:6%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between text-slate-600"><span>Fosfor</span><b class="text-emerald-700">Aktif</b></div>
-              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-4/5 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+              <div class="flex justify-between text-slate-600"><span>Fosfor (P)</span><b id="berandaFosfor" class="text-slate-400">--</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div id="berandaBarP" class="h-full bg-stone-300 rounded-full transition-all" style="width:6%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between text-slate-600"><span>Kalium</span><b id="berandaEc" class="text-slate-700">-- µS</b></div>
-              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div class="h-full w-2/3 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full"></div></div>
+              <div class="flex justify-between text-slate-600"><span>Kalium (K)</span><b id="berandaKalium" class="text-slate-400">--</b></div>
+              <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden mt-0.5"><div id="berandaBarK" class="h-full bg-stone-300 rounded-full transition-all" style="width:6%"></div></div>
             </div>
           </div>
         </div>
-        <!-- Rekomendasi Agronomis + 2 Tombol (Panduan & Kirim WA) -->
+        <!-- Rekomendasi Agronomis + 2 Tombol -->
         <div class="col-span-2 md:col-span-1 bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between">
-          <p class="text-[11px] font-bold text-slate-700">Rekomendasi Agronomis</p>
-          <p class="text-[10px] text-slate-500 my-1 leading-relaxed">Sesuaikan pemupukan dan pengairan berdasarkan hasil ukur sensor.</p>
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[11px] font-bold text-slate-700">Rekomendasi Agronomis</p>
+            <span id="berandaRecBadge" class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[9px] font-bold truncate max-w-[140px]">Draf</span>
+          </div>
+          <p id="berandaRecSummary" class="text-[10px] text-slate-600 my-1 leading-relaxed line-clamp-3">Menunggu data sensor real-time untuk menyusun panduan spesifik petak Anda.</p>
           <div class="flex gap-1.5 mt-1">
-            <button onclick="switchScreen('rekomendasi')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-emerald-50 text-slate-800 font-bold text-[10px]">Panduan</button>
-            <button onclick="toggleAiChat()" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px]">Konsultasi</button>
+            <button onclick="switchScreen('rekomendasi')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-emerald-50 text-slate-800 font-bold text-[10px]">Buka Panduan</button>
+            <button onclick="toggleAiChat()" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px]">Konsultasi AI</button>
           </div>
         </div>
       </div>
@@ -153,8 +165,11 @@
       <!-- Kondisi Lahan & Petak Sawah -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
-          <h3 class="text-xs font-bold text-slate-800">Kondisi Lahan &amp; Petak Sawah</h3>
-          <button onclick="switchScreen('riwayat')" class="text-[11px] font-bold text-emerald-700 hover:underline">Kelola Semua Petak →</button>
+          <div>
+            <h3 class="text-xs font-bold text-slate-800">Kondisi Lahan &amp; Petak Sawah</h3>
+            <p id="berandaPetakSubtitle" class="text-[10px] text-slate-500">Sinkron dengan daftar petak, periode tanam &amp; sensor live</p>
+          </div>
+          <button onclick="switchScreen('riwayat')" class="text-[11px] font-bold text-emerald-700 hover:underline">Kelola Semua →</button>
         </div>
         <div id="berandaPetakGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm text-xs text-slate-400">Memuat data petak dari alat...</div>
@@ -172,7 +187,7 @@
           </button>
           <div>
             <h2 class="text-sm font-extrabold text-slate-900">Hasil Analisis Tanah</h2>
-            <p id="activePlotSub" class="text-[11px] text-slate-500">Petak Utara</p>
+            <p id="activePlotSub" class="text-[11px] text-slate-500">Menunggu data petak</p>
           </div>
         </div>
         <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold flex items-center gap-1.5">
@@ -420,9 +435,25 @@
         </span>
       </div>
 
+      <!-- Periode Tanam per Petak (Lock & Lifecycle) -->
+      <div id="periodCard" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-emerald-700"></i>
+            <p class="text-xs font-extrabold text-slate-800">Periode Tanam per Petak</p>
+          </div>
+          <span id="periodStatusBadge" class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">Draf (Belum Dikunci)</span>
+        </div>
+        <div id="periodPlotChips" class="flex flex-wrap gap-1.5"></div>
+        <div id="periodBannerBody"></div>
+      </div>
+
       <!-- Rekomendasi Tanaman Cocok -->
       <div>
-        <p class="text-xs font-bold text-slate-700 mb-2">Rekomendasi Tanaman Cocok</p>
+        <div class="flex items-center justify-between mb-2">
+          <p class="text-xs font-bold text-slate-700">Rekomendasi Tanaman Cocok</p>
+          <span id="cropMatchHint" class="text-[10px] font-semibold text-slate-500">Ketuk untuk pilih</span>
+        </div>
         <div id="cropMatchList" class="grid grid-cols-3 gap-2"></div>
       </div>
 
@@ -431,101 +462,124 @@
         <!-- Left Column (6 cols): Pengaturan Lahan + Cek Gejala Daun -->
         <div class="md:col-span-6 space-y-4">
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
-            <p class="text-xs font-bold text-slate-800">Pengaturan Lahan &amp; Fase Tanaman</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
-                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="maximize-2" class="w-3 h-3 text-emerald-600"></i> Luas Lahan</label>
-                <div class="flex gap-1.5">
-                  <input id="areaInput" type="number" min="1" value="100" onchange="updateUI(currentData)"
-                    class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none" />
-                  <select id="unitSelect" onchange="updateUI(currentData)" class="bg-white border border-stone-200 rounded-xl px-2 py-1.5 text-[11px] font-bold text-slate-700">
-                    <option value="m2">m²</option>
-                    <option value="tumbak">Tumbak</option>
+            <div class="flex items-center justify-between gap-2">
+              <p id="fieldSettingsTitle" class="text-xs font-bold text-slate-800">Pengaturan Lahan &amp; Fase Tanaman</p>
+              <button type="button" id="btnQuickEditPeriod" onclick="toggleEditPeriod(true)" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100">Ubah</button>
+            </div>
+            <div id="fieldSettingsCollapsed" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-2.5 text-[11px] text-slate-700"></div>
+            <div id="fieldSettingsBody" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
+                  <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="maximize-2" class="w-3 h-3 text-emerald-600"></i> Luas Lahan</label>
+                  <div class="flex gap-1.5">
+                    <input id="areaInput" type="number" min="1" value="100" onchange="updateUI(currentData)"
+                      class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none" />
+                    <select id="unitSelect" onchange="updateUI(currentData)" class="bg-white border border-stone-200 rounded-xl px-2 py-1.5 text-[11px] font-bold text-slate-700">
+                      <option value="m2">m²</option>
+                      <option value="tumbak">Tumbak</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
+                  <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="layers" class="w-3 h-3 text-emerald-600"></i> Tekstur Tanah</label>
+                  <select id="soilTypeSelect" onchange="updateUI(currentData)" class="bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 w-full">
+                    <option value="pasir">Berpasir (0.7×)</option>
+                    <option value="lempung" selected>Lempung (1.0×)</option>
+                    <option value="liat">Liat (1.3×)</option>
+                    <option value="gambut">Gambut (1.6×)</option>
                   </select>
                 </div>
               </div>
               <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
-                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="layers" class="w-3 h-3 text-emerald-600"></i> Tekstur Tanah</label>
-                <select id="soilTypeSelect" onchange="updateUI(currentData)" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800">
-                  <option value="pasir">Berpasir (0.7×</option>
-                  <option value="lempung" selected>Lempung (1.0×)</option>
-                  <option value="liat">Liat (1.3×)</option>
-                  <option value="gambut">Gambut (1.6×)</option>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500"><i data-lucide="mountain" class="w-3 h-3 text-emerald-600"></i> Ketinggian Daerah (mdpl)</label>
+                  <button type="button" id="btnDetectAlt" onclick="detectAltitudeFromGPS()" class="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-emerald-700 flex items-center gap-1 transition-colors">
+                    <i data-lucide="map-pin" class="w-3 h-3"></i><span>Deteksi GPS HP</span>
+                  </button>
+                </div>
+                <select id="altitudeSelect" onchange="updateUI(currentData)" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                  <option value="rendah" selected>Dataran Rendah (0–400 mdpl)</option>
+                  <option value="sedang">Dataran Menengah (400–800 mdpl)</option>
+                  <option value="tinggi">Dataran Tinggi (&gt;800 mdpl)</option>
+                </select>
+                <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-1 font-semibold"></p>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
+                <select id="targetCropSelect" onchange="updateTargetCropGuide(); renderPeriodBanner(); if(window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+                  <option value="">-- Pilih Tanaman Spesifik --</option>
+                  <optgroup label="Pangan &amp; Palawija">
+                    <option value="Padi Sawah">🌾 Padi Sawah</option>
+                    <option value="Padi Gogo">🌾 Padi Gogo</option>
+                    <option value="Jagung">🌽 Jagung</option>
+                    <option value="Kedelai">🫘 Kedelai</option>
+                    <option value="Kacang Tanah">🥜 Kacang Tanah</option>
+                    <option value="Singkong">🍠 Singkong</option>
+                    <option value="Ubi Jalar">🍠 Ubi Jalar</option>
+                  </optgroup>
+                  <optgroup label="Sayuran &amp; Hortikultura">
+                    <option value="Cabai Merah">🌶️ Cabai Merah</option>
+                    <option value="Cabai Rawit">🌶️ Cabai Rawit</option>
+                    <option value="Tomat">🍅 Tomat</option>
+                    <option value="Bawang Merah">🧅 Bawang Merah</option>
+                    <option value="Bawang Putih">🧄 Bawang Putih</option>
+                    <option value="Kentang">🥔 Kentang</option>
+                    <option value="Kubis / Kol">🥬 Kubis / Kol</option>
+                    <option value="Sawi / Pakcoy">🥬 Sawi / Pakcoy</option>
+                    <option value="Kangkung">🥬 Kangkung</option>
+                    <option value="Bayam">🥬 Bayam</option>
+                    <option value="Terong">🍆 Terong</option>
+                    <option value="Timun">🥒 Timun</option>
+                    <option value="Wortel">🥕 Wortel</option>
+                  </optgroup>
+                  <optgroup label="Buah-buahan">
+                    <option value="Semangka">🍉 Semangka</option>
+                    <option value="Melon">🍈 Melon</option>
+                    <option value="Pepaya">🥭 Pepaya</option>
+                    <option value="Pisang">🍌 Pisang</option>
+                    <option value="Jeruk">🍊 Jeruk</option>
+                    <option value="Stroberi">🍓 Stroberi</option>
+                  </optgroup>
+                  <optgroup label="Perkebunan">
+                    <option value="Kopi">☕ Kopi</option>
+                    <option value="Kakao">🍫 Kakao</option>
+                    <option value="Teh">🍵 Teh</option>
+                    <option value="Tebu">🎋 Tebu</option>
+                    <option value="Kelapa Sawit">🌴 Kelapa Sawit</option>
+                  </optgroup>
                 </select>
               </div>
-            </div>
-            <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
-              <div class="flex items-center justify-between mb-1">
-                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500"><i data-lucide="mountain" class="w-3 h-3 text-emerald-600"></i> Ketinggian Daerah (mdpl)</label>
-                <button type="button" id="btnDetectAlt" onclick="detectAltitudeFromGPS()" class="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-emerald-700 flex items-center gap-1 transition-colors">
-                  <i data-lucide="map-pin" class="w-3 h-3"></i><span>Deteksi GPS HP</span>
+              <div>
+                <label class="block text-[10px] text-slate-500 mb-1">Umur Tanaman Saat Ini (HST)</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-hst="0" onclick="setSetupHstOffset(0)" class="hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 transition-colors">0 HST (Baru Tanam)</button>
+                  <button type="button" data-hst="14" onclick="setSetupHstOffset(14)" class="hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 transition-colors">14 HST (Vegetatif)</button>
+                  <button type="button" data-hst="30" onclick="setSetupHstOffset(30)" class="hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 transition-colors">30 HST (Akhir Veg.)</button>
+                  <button type="button" data-hst="45" onclick="setSetupHstOffset(45)" class="hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 transition-colors">45+ HST (Generatif)</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500 mb-0.5">Fase / Umur Tanaman</label>
+                <select id="phaseSelect" onchange="onPhaseSelectChanged(); updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+                  <option value="pratanam">Pra-Tanam / Olah Tanah</option>
+                  <option value="vegetatif" selected>Pertumbuhan Awal / Vegetatif (0–35 HST)</option>
+                  <option value="generatif">Berbunga &amp; Berbuah (&gt; 35 HST)</option>
+                </select>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" id="btnCancelEditPeriod" onclick="toggleEditPeriod(false)" class="hidden px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-slate-700 text-xs font-bold hover:bg-stone-50">Batal</button>
+                <button type="button" id="btnSaveLockPeriod" onclick="lockPlantingPeriod()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition-colors">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span id="btnSaveLockPeriodLabel">Kunci Periode Tanam</span>
                 </button>
               </div>
-              <select id="altitudeSelect" onchange="updateUI(currentData)" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800">
-                <option value="rendah" selected>Dataran Rendah (0–400 mdpl)</option>
-                <option value="sedang">Dataran Menengah (400–800 mdpl)</option>
-                <option value="tinggi">Dataran Tinggi (&gt;800 mdpl)</option>
-              </select>
-              <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-1 font-semibold"></p>
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
-              <select id="targetCropSelect" onchange="updateTargetCropGuide()" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                <option value="">-- Pilih Tanaman Spesifik --</option>
-                <optgroup label="Pangan &amp; Palawija">
-                  <option value="Padi Sawah">🌾 Padi Sawah</option>
-                  <option value="Padi Gogo">🌾 Padi Gogo</option>
-                  <option value="Jagung">🌽 Jagung</option>
-                  <option value="Kedelai">🫘 Kedelai</option>
-                  <option value="Kacang Tanah">🥜 Kacang Tanah</option>
-                  <option value="Singkong">🍠 Singkong</option>
-                  <option value="Ubi Jalar">🍠 Ubi Jalar</option>
-                </optgroup>
-                <optgroup label="Sayuran &amp; Hortikultura">
-                  <option value="Cabai Merah">🌶️ Cabai Merah</option>
-                  <option value="Cabai Rawit">🌶️ Cabai Rawit</option>
-                  <option value="Tomat">🍅 Tomat</option>
-                  <option value="Bawang Merah">🧅 Bawang Merah</option>
-                  <option value="Bawang Putih">🧄 Bawang Putih</option>
-                  <option value="Kentang">🥔 Kentang</option>
-                  <option value="Kubis / Kol">🥬 Kubis / Kol</option>
-                  <option value="Sawi / Pakcoy">🥬 Sawi / Pakcoy</option>
-                  <option value="Kangkung">🥬 Kangkung</option>
-                  <option value="Bayam">🥬 Bayam</option>
-                  <option value="Terong">🍆 Terong</option>
-                  <option value="Timun">🥒 Timun</option>
-                  <option value="Wortel">🥕 Wortel</option>
-                </optgroup>
-                <optgroup label="Buah-buahan">
-                  <option value="Semangka">🍉 Semangka</option>
-                  <option value="Melon">🍈 Melon</option>
-                  <option value="Pepaya">🥭 Pepaya</option>
-                  <option value="Pisang">🍌 Pisang</option>
-                  <option value="Jeruk">🍊 Jeruk</option>
-                  <option value="Stroberi">🍓 Stroberi</option>
-                </optgroup>
-                <optgroup label="Perkebunan">
-                  <option value="Kopi">☕ Kopi</option>
-                  <option value="Kakao">🍫 Kakao</option>
-                  <option value="Teh">🍵 Teh</option>
-                  <option value="Tebu">🎋 Tebu</option>
-                  <option value="Kelapa Sawit">🌴 Kelapa Sawit</option>
-                </optgroup>
-              </select>
             </div>
             <div id="targetCropGuideBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 whitespace-pre-line"></div>
-            <div>
-              <label class="block text-[10px] text-slate-500 mb-0.5">Fase / Umur Tanaman</label>
-              <select id="phaseSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                <option value="pratanam">Pra-Tanam / Olah Tanah</option>
-                <option value="vegetatif" selected>Pertumbuhan Awal / Vegetatif (0–35 HST)</option>
-                <option value="generatif">Berbunga &amp; Berbuah (&gt; 35 HST)</option>
-              </select>
-            </div>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
             <p class="text-xs font-bold text-slate-800">Cek Gejala Daun di Lapangan</p>
+            <div id="ctxPillSymptom" class="rounded-xl px-2.5 py-1.5 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900"></div>
             <div class="grid grid-cols-3 gap-2">
               <button onclick="diagnoseSymptom('kuning')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-amber-50 transition-all">
                 <img src="assets/img/gejala-kuning.png" alt="Menguning" class="w-11 h-11 mb-1 object-contain" />
@@ -552,6 +606,7 @@
               </div>
               <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Rotasi IRAC/FRAC</span>
             </div>
+            <div id="ctxPillSpray" class="rounded-xl px-2.5 py-1.5 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900"></div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button onclick="recommendSpray('ulat')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-ulat.png" alt="Ulat" class="w-10 h-10 mb-1 object-contain" /><span>Ulat / Lubang</span></button>
               <button onclick="recommendSpray('kutu')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-kutu.png" alt="Kutu" class="w-10 h-10 mb-1 object-contain" /><span>Kutu / Keriting</span></button>
@@ -583,6 +638,7 @@
 
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
             <p class="text-xs font-bold text-slate-800">Panduan Pemupukan &amp; Perawatan</p>
+            <div id="ctxPillPlan" class="rounded-xl px-2.5 py-1.5 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900"></div>
             <div id="stepPlan" class="space-y-2 text-xs text-slate-700 leading-relaxed">
               <p class="text-slate-400">Menunggu data sensor...</p>
             </div>
@@ -663,6 +719,17 @@
               <button onclick="fetchFirebaseHistory(true)" class="px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50">Muat Ulang</button>
             </div>
             <div id="plotSummaryList" class="space-y-2 text-xs text-slate-600"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Riwayat Periode Panen (Selesai)</p>
+                <p class="text-[10px] text-slate-400">Arsip siklus tanam hingga panen per petak</p>
+              </div>
+              <span id="harvestHistoryCount" class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">0 siklus</span>
+            </div>
+            <div id="harvestHistoryList" class="space-y-2 text-xs text-slate-600"></div>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
@@ -798,6 +865,7 @@
         lahanList = arr;
         localStorage.setItem("sahabat_tani_lahan", JSON.stringify(arr));
         renderPlotConfig();
+        if (typeof window.fetchFirebaseHistory === "function") window.fetchFirebaseHistory();
       }
     }).catch(() => {});
 
@@ -847,11 +915,58 @@
         : "/api/agent";
     }
 
+    function getCurrentPlotName() {
+      return selectedPlotForPlan || (currentData && currentData.petak) || lahanList[0] || "Petak Utara";
+    }
+
+    function getActivePlotPeriod(plot = getCurrentPlotName()) {
+      return activePeriods[plot] || null;
+    }
+
+    function computePeriodMetrics(p) {
+      if (!p) return null;
+      const areaVal = Math.max(1, Number(p.area) || 100);
+      const areaM2 = p.unit === "tumbak" ? areaVal * 14 : areaVal;
+      const hst = typeof window.computeHstFromStart === "function" ? window.computeHstFromStart(p.startDateEpochMs) : 0;
+      const effectivePhase = p.isLocked && typeof window.suggestedPhaseForHst === "function"
+        ? window.suggestedPhaseForHst(hst)
+        : (p.phase || "vegetatif");
+      const estDays = Math.max(1, Number(p.estHarvestDays) || 90);
+      const progressPct = Math.max(0, Math.min(100, Math.round((hst / estDays) * 100)));
+      const daysRemaining = Math.max(0, estDays - hst);
+      return { areaM2, hst, effectivePhase, estDays, progressPct, daysRemaining };
+    }
+
+    function getCurrentFieldSettings() {
+      const plot = getCurrentPlotName();
+      const locked = activePeriods[plot];
+      if (locked && locked.isLocked && !isEditingPeriod) {
+        const metrics = computePeriodMetrics(locked);
+        return {
+          areaVal: Math.max(1, Number(locked.area) || 100),
+          unitVal: locked.unit || "m2",
+          soilType: locked.soilType || "lempung",
+          altitude: locked.altitude || "rendah",
+          phase: metrics ? metrics.effectivePhase : (locked.phase || "vegetatif"),
+          targetCrop: locked.crop || ""
+        };
+      }
+      return {
+        areaVal: Math.max(1, Number(document.getElementById("areaInput")?.value) || 100),
+        unitVal: document.getElementById("unitSelect")?.value || "m2",
+        soilType: document.getElementById("soilTypeSelect")?.value || "lempung",
+        altitude: document.getElementById("altitudeSelect")?.value || "rendah",
+        phase: document.getElementById("phaseSelect")?.value || "vegetatif",
+        targetCrop: document.getElementById("targetCropSelect")?.value || ""
+      };
+    }
+
     function buildAgentSensorData() {
       const d = (typeof currentData === "object" && currentData) ? currentData : {};
-      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
-      const unitVal = document.getElementById("unitSelect")?.value || "m2";
-      const areaM2 = unitVal === "tumbak" ? areaVal * 14 : areaVal;
+      const cfg = getCurrentFieldSettings();
+      const plot = getCurrentPlotName();
+      const activePeriod = activePeriods[plot];
+      const areaM2 = cfg.unitVal === "tumbak" ? cfg.areaVal * 14 : cfg.areaVal;
       const altSel = document.getElementById("altitudeSelect");
       const altLabel = altSel?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
       const extraGps = {};
@@ -864,25 +979,75 @@
       if (window._lastGpsAccuracy !== undefined && window._lastGpsAccuracy !== null) {
         extraGps.akurasiGpsMeter = window._lastGpsAccuracy;
       }
+      const agronomiTerhitung = (typeof window.buildAgronomicSummary === "function")
+        ? window.buildAgronomicSummary(d, cfg)
+        : null;
+
+      let periodeTanam;
+      if (activePeriod && activePeriod.isLocked) {
+        const m = computePeriodMetrics(activePeriod);
+        periodeTanam = {
+          status: "terkunci",
+          petak: activePeriod.plot,
+          tanaman: activePeriod.crop,
+          umurHst: m.hst,
+          faseAktif: m.effectivePhase,
+          estimasiPanenHari: m.estDays,
+          sisaHariPanen: m.daysRemaining,
+          mulaiTanam: activePeriod.createdAtLabel || "-"
+        };
+      } else {
+        periodeTanam = {
+          status: "draft",
+          petak: plot,
+          tanaman: cfg.targetCrop || "Belum ditetapkan (Otomatis)"
+        };
+      }
+
       return {
         ...d,
         ketinggianDaerah: altLabel,
         ...extraGps,
         pengaturanLahan: {
-          luasLahan: `${areaVal} ${unitVal}`,
+          luasLahan: `${cfg.areaVal} ${cfg.unitVal}`,
           luasLahanM2: areaM2,
-          teksturTanah: document.getElementById("soilTypeSelect")?.value || "lempung",
+          teksturTanah: cfg.soilType,
           ketinggianDaerah: altLabel,
           ...extraGps,
-          faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
-          targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
-        }
+          faseTanaman: cfg.phase,
+          targetTanaman: cfg.targetCrop || "Otomatis"
+        },
+        periodeTanam,
+        ...(agronomiTerhitung ? { agronomiTerhitung } : {})
       };
     }
 
-    function updateUI(d) {
+    function updateUI(d, opts = {}) {
       if (!d || d.ph === undefined) return;
-      currentData = { ...currentData, ...d };
+      let effective = d;
+      if (opts.fromSensor) {
+        const petakNow = d.petak || "Petak Utara";
+        if (window._lastRawPetak !== petakNow) {
+          window._rawReadingWindow = [];
+          window._lastRawPetak = petakNow;
+        }
+        window._rawReadingWindow = (window._rawReadingWindow || []).concat(d).slice(-5);
+        if (!hasManuallySelectedPlot && petakNow && petakNow !== selectedPlotForPlan) {
+          selectedPlotForPlan = petakNow;
+          const lockedP = activePeriods[petakNow];
+          if (lockedP && lockedP.isLocked && !isEditingPeriod) {
+            applyPeriodToFormInputs(lockedP);
+          }
+        }
+      }
+      if (window._rawReadingWindow && window._rawReadingWindow.length && typeof window.stabilizeSensorReadings === "function") {
+        const isLab = localStorage.getItem(LAB_MODE_KEY) === "true";
+        let labCal = null;
+        try { labCal = JSON.parse(localStorage.getItem(LAB_CAL_KEY) || "null"); } catch (_) {}
+        effective = window.stabilizeSensorReadings(window._rawReadingWindow, isLab, labCal);
+      }
+      currentData = { ...currentData, ...effective };
+      window.currentData = currentData;
       const ph = Number(currentData.ph);
       const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 0);
       const suhu = Number(currentData.suhu ?? 0);
@@ -928,9 +1093,48 @@
           tSpark.setAttribute("points", pts);
           tSpark.setAttribute("stroke", suhu < 22 ? "#0284c7" : suhu > 30 ? "#f59e0b" : "#16a34a");
         }
-        document.getElementById("berandaNpk").textContent = d.n ? `N:${d.n} P:${d.p}` : "Optimal";
+        const npkMeta = (lbl, num, ref) => {
+          const low = String(lbl || "Sedang").toLowerCase();
+          const n = Number(num);
+          const hasNum = Number.isFinite(n) && n > 0;
+          const pct = hasNum ? Math.max(15, Math.min(100, Math.round((n / ref) * 100)))
+            : (/kurang|rendah|defisit/.test(low) ? 28 : /tinggi|optimal|baik/.test(low) ? 90 : 62);
+          const color = pct < 42 ? "bg-rose-500" : pct < 72 ? "bg-amber-500" : "bg-emerald-500";
+          const txtColor = pct < 42 ? "text-rose-600" : pct < 72 ? "text-amber-600" : "text-emerald-700";
+          const text = hasNum ? `${lbl || "Sedang"} (${Math.round(n)} mg/kg)` : (lbl || "Sedang");
+          return { pct, color, txtColor, text };
+        };
+        const mN = npkMeta(d.n || "Sedang", d.nitrogen, 120);
+        const mP = npkMeta(d.p || "Sedang", d.fosfor, 80);
+        const mK = npkMeta(d.k || "Tinggi", d.kalium, 160);
+        const applyBar = (txtId, barId, m) => {
+          const te = document.getElementById(txtId);
+          const be = document.getElementById(barId);
+          if (te) { te.textContent = m.text; te.className = m.txtColor; }
+          if (be) { be.style.width = `${m.pct}%`; be.className = `h-full ${m.color} rounded-full transition-all`; }
+        };
+        applyBar("berandaNpk", "berandaBarN", mN);
+        applyBar("berandaFosfor", "berandaBarP", mP);
+        applyBar("berandaKalium", "berandaBarK", mK);
         const bEc = document.getElementById("berandaEc");
-        if (bEc) bEc.textContent = `${currentData.ec ?? "--"} µS`;
+        if (bEc) bEc.textContent = `EC: ${currentData.ec ?? "--"} µS`;
+
+        const bRecBadge = document.getElementById("berandaRecBadge");
+        const bRecSum = document.getElementById("berandaRecSummary");
+        if (bRecBadge && bRecSum) {
+          const pInfo = getPeriodContextInfo();
+          if (pInfo.locked && pInfo.period) {
+            bRecBadge.textContent = `${pInfo.period.crop} • ${pInfo.period.plot}`;
+            bRecBadge.className = "px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[9px] font-bold truncate max-w-[155px]";
+          } else {
+            bRecBadge.textContent = `Draf • ${currentData.petak || "Petak Utara"}`;
+            bRecBadge.className = "px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[9px] font-bold truncate max-w-[155px]";
+          }
+          const phHint = ph < 6.0 ? `pH ${ph.toFixed(1)} agak asam — jadwalkan pengapuran Dolomit.` : ph > 7.5 ? `pH ${ph.toFixed(1)} basa — tambahkan pupuk organik & hindari kapur.` : `pH ${ph.toFixed(1)} ideal untuk serapan hara.`;
+          const airHint = moist < 40 ? ` Tanah kering (${moist}%), prioritaskan penyiraman.` : moist > 80 ? ` Tanah terlalu basah (${moist}%), cek drainase.` : ` Kelembapan ${moist}% stabil.`;
+          bRecSum.textContent = phHint + airHint;
+        }
+        if (typeof window.renderBerandaPlots === "function") window.renderBerandaPlots();
         document.getElementById("berandaScore").textContent = score;
         document.getElementById("berandaScoreRing").setAttribute("stroke-dasharray", `${score}, 100`);
         document.getElementById("berandaScoreLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 60 ? "Cukup Baik" : "Perlu Rawat";
@@ -951,94 +1155,18 @@
         // Update Rekomendasi Produk Nyata (Indonesia) di tab Rekomendasi
         const prodBox = document.getElementById("realProductsList");
         if (prodBox) {
-          const prods = [];
-          if (ph < 6.0) {
-            prods.push({
-              name: "Kapur Pertanian / Dolomit (Petrokimia Gresik)",
-              tag: "Naikkan pH",
-              desc: "Kandungan CaMg(CO₃)₂ resmi untuk menetralkan tanah masam.",
-              produsen: "PT Petrokimia Gresik",
-              komposisi: "CaO ≥ 30%, MgO ≥ 18% (Kalsium & Magnesium Karbonat)",
-              manfaat: "Menaikkan pH tanah masam, memperbaiki struktur tanah, dan menambah unsur Kalsium serta Magnesium.",
-              dosis: "1,5 – 2 ton/hektar (atau ~150–200 gram per m²) ditabur merata saat olah tanah 2 minggu sebelum tanam.",
-              catatan: "Simpan di tempat kering. Jangan dicampur langsung bersamaan dengan pupuk Urea atau ZA."
-            });
-          } else if (ph > 7.5) {
-            prods.push({
-              name: "Pupuk Organik Petroganik (Petrokimia Gresik)",
-              tag: "Seimbangkan pH Basa",
-              desc: "Memperbaiki struktur tanah dan membantu menurunkan pH basa.",
-              produsen: "PT Petrokimia Gresik",
-              komposisi: "C-Organik ≥ 15%, C/N Ratio 15–25, Kadar Air 8–20%",
-              manfaat: "Menggemburkan tanah keras/basa, meningkatkan daya serap air, dan menyuburkan mikroba tanah.",
-              dosis: "500 – 1.000 kg/hektar (atau ~50–100 gram per m²) ditabur merata sebelum tanam.",
-              catatan: "Aman untuk semua jenis tanaman pangan, hortikultura, dan perkebunan."
-            });
-          }
-          const nStrLow = String(currentData.n ?? "").toLowerCase();
-          const pStrLow = String(currentData.p ?? "").toLowerCase();
-          const kStrLow = String(currentData.k ?? "").toLowerCase();
-          const nLow = nStrLow.includes("rendah") || nStrLow.includes("kurang");
-          const pLow = pStrLow.includes("rendah") || pStrLow.includes("kurang");
-          const kLow = kStrLow.includes("rendah") || kStrLow.includes("kurang");
-          if (nLow && pLow && kLow) {
-            prods.push({
-              name: "NPK Phonska 15-15-15 (Petrokimia Gresik)",
-              tag: "Majemuk Lengkap",
-              desc: "Pupuk majemuk seimbang untuk kebutuhan N, P, dan K bersamaan.",
-              produsen: "PT Petrokimia Gresik",
-              komposisi: "Nitrogen (N) 15%, Fosfat (P₂O₅) 15%, Kalium (K₂O) 15%, Sulfur (S) 10%",
-              manfaat: "Memacu pertumbuhan vegetatif, memperkuat akar, dan meningkatkan kualitas hasil panen.",
-              dosis: "200 – 300 kg/hektar (atau ~20–30 gram per m²) ditabur di sekitar perakaran.",
-              catatan: "Hindari pemupukan saat hujan deras agar pupuk tidak hanyut."
-            });
-          } else {
-            if (nLow) prods.push({
-              name: "Pupuk Urea 46% N (Pupuk Indonesia / Pusri / Kaltim)",
-              tag: "Pupuk Tunggal N",
-              desc: "Mengatasi kekurangan Nitrogen tanpa membuang P & K.",
-              produsen: "Pupuk Indonesia Grup (Pusri / Pupuk Kaltim / Petrokimia)",
-              komposisi: "Nitrogen (N) minimal 46%, Biuret maksimal 1%",
-              manfaat: "Membuat daun lebih hijau segar, mempercepat pertumbuhan batang dan anakan.",
-              dosis: "100 – 200 kg/hektar (atau ~10–20 gram per m²) diberikan bertahap.",
-              catatan: "Tutup tipis dengan tanah setelah ditabur agar Nitrogen tidak menguap."
-            });
-            if (pLow) prods.push({
-              name: "Pupuk SP-36 (Petrokimia Gresik)",
-              tag: "Pupuk Tunggal P",
-              desc: "36% Fosfat untuk memperkuat perakaran dan pembungaan.",
-              produsen: "PT Petrokimia Gresik",
-              komposisi: "Fosfat (P₂O₅) 36%, Sulfur (S) 5%",
-              manfaat: "Merangsang pertumbuhan akar kuat, mempercepat pembungaan, dan pemasakan buah/bulir.",
-              dosis: "100 – 150 kg/hektar (atau ~10–15 gram per m²) diberikan sebagai pupuk dasar.",
-              catatan: "Sebaiknya diberikan di awal tanam karena Fosfat bergerak lambat di tanah."
-            });
-            if (kLow) prods.push({
-              name: "Meroke MOP / KCl 60% (Meroke Tetap Jaya)",
-              tag: "Pupuk Tunggal K",
-              desc: "60% Kalium untuk kualitas buah dan ketahanan tanaman.",
-              produsen: "PT Meroke Tetap Jaya",
-              komposisi: "Kalium Oksida (K₂O) 60%",
-              manfaat: "Memperkuat batang agar tidak mudah rebah, meningkatkan bobot & rasa buah, serta tahan kekeringan.",
-              dosis: "100 – 150 kg/hektar (atau ~10–15 gram per m²) pada fase generatif.",
-              catatan: "Simpan dalam kemasan tertutup rapat karena mudah menyerap lembap."
-            });
-          }
-          if (!prods.length) {
-            prods.push({
-              name: "NPK Mutiara 16-16-16 (Meroke Tetap Jaya)",
-              tag: "Perawatan Rutin",
-              desc: "Pupuk majemuk larut air cepat untuk menjaga kesuburan lahan.",
-              produsen: "PT Meroke Tetap Jaya",
-              komposisi: "Nitrogen (N) 16%, Fosfat (P₂O₅) 16%, Kalium (K₂O) 16%",
-              manfaat: "Menjaga keseimbangan hara dari fase awal hingga panen dengan pelepasan nutrisi cepat.",
-              dosis: "150 – 250 kg/hektar (atau ~15–25 gram per m²), bisa ditabur atau dikocor.",
-              catatan: "Cocok untuk pemupukan susulan berkala."
-            });
-          }
+          const fs = getCurrentFieldSettings();
+          const ctxInfo = getPeriodContextInfo();
+          const areaM2 = fs.unitVal === "tumbak" ? fs.areaVal * 14 : fs.areaVal;
+          const areaSummaryTxt = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(areaM2) : `${areaM2} m²`;
+          const prods = window.buildRecommendedProducts(currentData, fs);
           window._currentProds = prods;
-          prodBox.innerHTML = prods.map((pr, idx) => `
-            <div onclick="openProductDetail(${idx})" class="cursor-pointer bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-300 rounded-xl p-2.5 transition-all flex items-center gap-3">
+          const pillCls = ctxInfo.isLocked
+            ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+            : "bg-amber-50 border-amber-200 text-amber-900";
+          const areaPill = `<div class="border rounded-xl px-3 py-1.5 text-[11px] font-semibold ${pillCls}">${ctxInfo.pillText} • Luas <b>${areaSummaryTxt}</b></div>`;
+          prodBox.innerHTML = areaPill + prods.map((pr, idx) => `
+            <div onclick="openProductDetail(${idx})" class="cursor-pointer bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-300 rounded-xl p-2.5 transition-all flex items-start gap-3">
               ${getProductPackSvg(pr.name)}
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
@@ -1046,10 +1174,19 @@
                   <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${pr.tag}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${pr.desc}</p>
+                ${pr.portionBadge ? `
+                  <div class="mt-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 space-y-0.5">
+                    <p class="text-[11px] font-extrabold text-emerald-900">${pr.portionBadge}</p>
+                    ${pr.portionBreakdown ? `<p class="text-[10px] text-slate-700 whitespace-pre-line leading-snug">${pr.portionBreakdown}</p>` : ""}
+                  </div>
+                ` : ""}
                 <p class="text-[10px] font-bold text-emerald-700 mt-1">Lihat Rincian Lengkap →</p>
               </div>
             </div>
           `).join("");
+        }
+        if (window._lastSprayPest && document.getElementById("sprayResultBox") && !document.getElementById("sprayResultBox").classList.contains("hidden")) {
+          window.recommendSpray(window._lastSprayPest);
         }
 
         // Update Visual Tanah 3D Dinamis di Halaman Analisis
@@ -1140,7 +1277,7 @@
 
       // Crop recommendations (from crops.js)
       const altitude = document.getElementById("altitudeSelect")?.value || "rendah";
-      const matches = window.getCropMatches(ph, altitude);
+      const matches = window.getCropMatches(currentData, altitude);
 
       const getCropEmoji = (n) => {
         const s = (n || "").toLowerCase();
@@ -1153,43 +1290,36 @@
         return "🌱";
       };
 
-      const getCropImage = (n) => {
-        const s = (n || "").toLowerCase();
-        if (s.includes("padi")) return "assets/img/crop-padi.webp";
-        if (s.includes("cabai") || s.includes("cabe")) return "assets/img/crop-cabai.webp";
-        if (s.includes("jagung")) return "assets/img/crop-jagung.webp";
-        if (s.includes("kedelai")) return "assets/img/crop-kedelai.webp";
-        if (s.includes("singkong") || s.includes("ubi")) return "assets/img/crop-singkong.webp";
-        if (s.includes("bawang")) return "assets/img/crop-bawang.webp";
-        if (s.includes("tomat")) return "assets/img/crop-tomat.webp";
-        if (s.includes("sawit") || s.includes("kelapa")) return "assets/img/crop-sawit.webp";
-        if (s.includes("kubis") || s.includes("kol") || s.includes("sayur") || s.includes("sawi")) return "assets/img/crop-kubis.webp";
-        if (s.includes("kopi")) return "assets/img/crop-kopi.webp";
-        if (s.includes("tebu")) return "assets/img/crop-tebu.webp";
-        if (s.includes("kentang")) return "assets/img/crop-kentang.webp";
-        if (s.includes("wortel")) return "assets/img/crop-wortel.webp";
-        if (s.includes("semangka") || s.includes("melon")) return "assets/img/crop-semangka.webp";
-        if (s.includes("teh")) return "assets/img/crop-teh.webp";
-        return "";
-      };
+      const getCropImage = (n) => window.getCropImage ? window.getCropImage(n) : "";
 
       const renderCrops = (list) => {
+        const selectedCrop = (getCurrentFieldSettings().targetCrop || "").toLowerCase();
         document.getElementById("cropMatchList").innerHTML = list.map((c, idx) => {
+          const isSelected = selectedCrop && c.name.toLowerCase() === selectedCrop;
+          const safeName = String(c.name || "").replace(/'/g, "\\'");
           const imgUrl = getCropImage(c.name);
           const visual = imgUrl
             ? `<div class="relative w-full aspect-square overflow-hidden bg-stone-100">
                  <img src="${imgUrl}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                 ${isSelected ? `<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[9px] font-bold">✓ Dipilih</span>` : ""}
                  <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-900/80 backdrop-blur text-white text-[10px] font-extrabold">${c.pct}%</span>
                </div>`
             : `<div class="w-full h-20 ${idx === 0 ? "bg-emerald-50" : "bg-stone-50"} flex items-center justify-center text-3xl">${c.icon || getCropEmoji(c.name)}</div>`;
+          const borderCls = isSelected
+            ? "border-emerald-600 ring-2 ring-emerald-200 bg-emerald-50/40"
+            : (idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200 bg-white" : "border-stone-200 bg-white");
+          const badgeCls = isSelected
+            ? "bg-emerald-700 text-white"
+            : (idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800");
+          const badgeLabel = isSelected ? "✓ Dipilih" : (idx === 0 ? "★ Prioritas" : "Alternatif");
           return `
-          <div class="group bg-white border ${idx === 0 ? "border-emerald-500 ring-1 ring-emerald-200" : "border-stone-200"} rounded-2xl overflow-hidden text-center shadow-sm flex flex-col">
+          <div onclick="selectRecommendedCrop('${safeName}')" class="cursor-pointer group border ${borderCls} rounded-2xl overflow-hidden text-center shadow-sm flex flex-col transition-all hover:border-emerald-400">
             ${visual}
             <div class="p-2.5 flex-1 flex flex-col items-center justify-between">
               <p class="text-xs font-extrabold text-slate-800">${c.name}</p>
               ${c.reason ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">${c.reason}</p>` : ""}
-              <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-bold ${idx === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                ${idx === 0 ? "★ Prioritas" : "Alternatif"}
+              <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-bold ${badgeCls}">
+                ${badgeLabel}
               </span>
             </div>
           </div>`;
@@ -1230,14 +1360,11 @@
       }
 
       // Action plan (from crops.js)
-      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
-      const unitVal = document.getElementById("unitSelect")?.value || "m2";
-      const soilType = document.getElementById("soilTypeSelect")?.value || "lempung";
-      const phase = document.getElementById("phaseSelect")?.value || "vegetatif";
-      const altitudeVal = document.getElementById("altitudeSelect")?.value || "rendah";
-      const steps = window.buildActionPlan(ph, areaVal, unitVal, soilType, phase, altitudeVal);
+      const cfgPlan = getCurrentFieldSettings();
+      const steps = window.buildActionPlan(currentData, cfgPlan.areaVal, cfgPlan.unitVal, cfgPlan.soilType, cfgPlan.phase, cfgPlan.altitude, cfgPlan.targetCrop);
 
       document.getElementById("stepPlan").innerHTML = steps.join("");
+      renderPeriodBanner();
     }
 
     window.diagnoseSymptom = async function(sym) {
@@ -1265,7 +1392,7 @@
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/latest.json?t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ph !== undefined) {
-          updateUI(data);
+          updateUI(data, { fromSensor: true });
           const j = JSON.stringify(data);
           if (j !== lastPayloadJson) {
             lastPayloadJson = j;
@@ -1354,6 +1481,8 @@
           ${plotsHtml}
         `;
       }
+      if (typeof renderPeriodBanner === "function") renderPeriodBanner();
+      if (typeof window.renderBerandaPlots === "function") window.renderBerandaPlots();
     }
 
     window.addPlotToConfig = async function() {
@@ -1372,45 +1501,200 @@
       await fetch(`${FIREBASE_DB_URL}/soil_ph/config/lahan.json`, { method: "PUT", body: JSON.stringify(lahanList) });
     };
 
+    window._firebasePlotGroups = {};
+
+    window.getCropImage = function(n) {
+      const s = (n || "").toLowerCase();
+      if (s.includes("padi")) return "assets/img/crop-padi.webp";
+      if (s.includes("cabai") || s.includes("cabe")) return "assets/img/crop-cabai.webp";
+      if (s.includes("jagung")) return "assets/img/crop-jagung.webp";
+      if (s.includes("kedelai")) return "assets/img/crop-kedelai.webp";
+      if (s.includes("singkong") || s.includes("ubi")) return "assets/img/crop-singkong.webp";
+      if (s.includes("bawang")) return "assets/img/crop-bawang.webp";
+      if (s.includes("tomat")) return "assets/img/crop-tomat.webp";
+      if (s.includes("sawit") || s.includes("kelapa")) return "assets/img/crop-sawit.webp";
+      if (s.includes("kubis") || s.includes("kol") || s.includes("sayur") || s.includes("sawi")) return "assets/img/crop-kubis.webp";
+      if (s.includes("kopi")) return "assets/img/crop-kopi.webp";
+      if (s.includes("tebu")) return "assets/img/crop-tebu.webp";
+      if (s.includes("kentang")) return "assets/img/crop-kentang.webp";
+      if (s.includes("wortel")) return "assets/img/crop-wortel.webp";
+      if (s.includes("semangka") || s.includes("melon")) return "assets/img/crop-semangka.webp";
+      if (s.includes("teh")) return "assets/img/crop-teh.webp";
+      return "";
+    };
+
+    window.openPlotFromBeranda = function(plotName) {
+      if (typeof window.selectSetupPlot === "function") window.selectSetupPlot(plotName);
+      switchScreen("rekomendasi");
+    };
+
+    window.renderBerandaPlots = function() {
+      const bGrid = document.getElementById("berandaPetakGrid");
+      if (!bGrid) return;
+      const periods = (typeof activePeriods === "object" && activePeriods) ? activePeriods : {};
+      const registeredPlots = Array.isArray(lahanList) ? lahanList : [];
+      const groups = window._firebasePlotGroups || {};
+
+      // Sinkronkan juga visual & status kartu Kondisi pH / Lahan Aktif
+      const activePlotName = (currentData && currentData.petak) ? String(currentData.petak).trim() : (registeredPlots[0] || "");
+      const activePlotKey = activePlotName.toLowerCase();
+      const activeSensorPeriod = Object.entries(periods).find(([pn, pv]) => pn.trim().toLowerCase() === activePlotKey && pv && pv.isLocked)?.[1] || null;
+      const soilImgEl = document.getElementById("berandaSoilImg");
+      const soilCapEl = document.getElementById("berandaSoilCaption");
+      const soilSubEl = document.getElementById("berandaSoilSub");
+      if (soilImgEl && soilCapEl && soilSubEl) {
+        if (activeSensorPeriod) {
+          const cropImg = (typeof window.getCropImage === "function" ? window.getCropImage(activeSensorPeriod.crop) : "") || "assets/img/soil-sprout.webp";
+          const aHst = typeof window.computeHstFromStart === "function" ? window.computeHstFromStart(activeSensorPeriod.startDateEpochMs) : 0;
+          const aPhase = typeof window.suggestedPhaseForHst === "function" && typeof window.phaseDisplayLabel === "function"
+            ? window.phaseDisplayLabel(window.suggestedPhaseForHst(aHst)) : "";
+          soilImgEl.src = cropImg;
+          soilImgEl.alt = activeSensorPeriod.crop;
+          soilCapEl.textContent = `${activeSensorPeriod.crop} • ${activePlotName}`;
+          soilSubEl.textContent = `${aHst} HST • Fase ${aPhase}`;
+        } else {
+          soilImgEl.src = "assets/img/soil-sprout.webp";
+          soilImgEl.alt = activePlotName || "Kondisi Lahan";
+          soilCapEl.textContent = activePlotName || "Kondisi Lahan Aktif";
+          soilSubEl.textContent = "Belum dikunci • Ketuk atur periode";
+        }
+      }
+
+      const nameMap = new Map();
+      const addPlot = (n) => {
+        const clean = String(n || "").trim();
+        if (!clean) return;
+        const k = clean.toLowerCase();
+        if (!nameMap.has(k)) nameMap.set(k, clean);
+      };
+      // Hanya tampilkan petak nyata milik pengguna (terdaftar, periode aktif terkunci, atau petak sensor live)
+      registeredPlots.forEach(addPlot);
+      Object.entries(periods).forEach(([pn, pv]) => { if (pv && pv.isLocked) addPlot(pn); });
+      if (currentData && currentData.petak) addPlot(currentData.petak);
+
+      const liveName = currentData && currentData.petak ? String(currentData.petak).trim().toLowerCase() : "";
+      const cards = Array.from(nameMap.entries()).map(([key, name]) => {
+        const g = Object.entries(groups).find(([gn]) => gn.trim().toLowerCase() === key)?.[1] || null;
+        const pEntry = Object.entries(periods).find(([pn, pv]) => pn.trim().toLowerCase() === key && pv && pv.isLocked)?.[1] || null;
+        const isLive = Boolean(currentData && currentData.ph != null && liveName === key);
+        const ph = isLive ? Number(currentData.ph) : (g ? g.latestPh : null);
+        const moist = isLive ? Number(currentData.kelembapan ?? currentData.moisture) : (g ? g.latestMoist : null);
+        const temp = isLive ? Number(currentData.suhu ?? currentData.temp) : (g ? g.latestTemp : null);
+        const count = Math.max(g ? g.count : 0, isLive ? 1 : 0);
+        return { name, isLive, period: pEntry, ph, moist, temp, count };
+      }).sort((a, b) => (b.isLive - a.isLive) || (Boolean(b.period) - Boolean(a.period)) || (b.count - a.count));
+
+      const sub = document.getElementById("berandaPetakSubtitle");
+      if (sub) {
+        const lockedCnt = cards.filter(c => c.period).length;
+        sub.textContent = `${cards.length} petak terdaftar • ${lockedCnt} periode aktif terkunci`;
+      }
+
+      if (!cards.length) {
+        bGrid.innerHTML = `<div class="bg-white border border-stone-200 rounded-2xl p-3 shadow-sm text-xs text-slate-400">Belum ada petak terdaftar.</div>`;
+        return;
+      }
+
+      bGrid.innerHTML = cards.map((c) => {
+        const hasPh = c.ph != null && Number.isFinite(c.ph);
+        const st = !hasPh ? "Belum diukur" : c.ph < 6.0 ? `Asam (${c.ph.toFixed(1)} pH)` : c.ph <= 7.5 ? `Optimal (${c.ph.toFixed(1)} pH)` : `Basa (${c.ph.toFixed(1)} pH)`;
+        const cls = !hasPh ? "bg-stone-100 text-slate-500" : c.ph < 6.0 ? "bg-amber-50 text-amber-700" : c.ph <= 7.5 ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700";
+        const imgSrc = (c.period && typeof window.getCropImage === "function" ? window.getCropImage(c.period.crop) : "") || "assets/img/soil-sprout.webp";
+        const hst = c.period && typeof window.computeHstFromStart === "function" ? window.computeHstFromStart(c.period.startDateEpochMs) : 0;
+        const estDays = c.period ? (c.period.estHarvestDays || (typeof window.getCropHarvestDays === "function" ? window.getCropHarvestDays(c.period.crop) : 90)) : 90;
+        const pct = Math.min(100, Math.max(4, Math.round((hst / Math.max(1, estDays)) * 100)));
+        const effPhase = c.period && typeof window.suggestedPhaseForHst === "function" ? window.phaseDisplayLabel(window.suggestedPhaseForHst(hst)) : "";
+        const safeName = c.name.replace(/'/g, "\\'");
+        return `
+          <div onclick="openPlotFromBeranda('${safeName}')" class="cursor-pointer bg-white border ${c.isLive ? "border-emerald-400" : c.period ? "border-emerald-200" : "border-stone-200"} rounded-2xl p-3 shadow-sm flex items-start gap-3 hover:border-emerald-400 transition-all">
+            <div class="relative w-16 h-16 rounded-xl overflow-hidden bg-stone-100 shrink-0">
+              <img src="${imgSrc}" alt="${c.period ? c.period.crop : c.name}" class="w-full h-full object-cover" />
+              ${c.period ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-emerald-950/85 text-white text-[8px] font-bold">${hst} HST</span>` : ""}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${c.name}</p>
+                ${c.isLive ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-bold shrink-0">Sensor Live</span>` : ""}
+              </div>
+              ${c.period
+                ? `<p class="text-[10px] font-semibold text-emerald-800 truncate">${c.period.crop} • ${effPhase}</p>
+                   <div class="h-1 rounded-full bg-stone-200 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div></div>`
+                : `<p class="text-[10px] text-slate-400 truncate">Belum dikunci • Ketuk atur periode</p>`
+              }
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                <span class="px-2 py-0.5 rounded-full ${cls} text-[9.5px] font-bold">${st}</span>
+                ${c.moist != null && Number.isFinite(c.moist) ? `<span class="px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[9.5px] font-semibold">Air ${Math.round(c.moist)}%</span>` : ""}
+                ${c.temp != null && Number.isFinite(c.temp) ? `<span class="px-1.5 py-0.5 rounded-full bg-stone-100 text-slate-700 text-[9.5px] font-semibold">${Number(c.temp).toFixed(1)}°C</span>` : ""}
+                ${c.count > 0 ? `<span class="text-[9.5px] text-slate-400">${c.count}x ukur</span>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    };
+
     window.fetchFirebaseHistory = async function() {
       const box = document.getElementById("plotSummaryList");
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/soil_ph/history.json`);
         const data = await res.json();
-        if (!data) { box.innerHTML = `<p class="text-slate-400">Belum ada data dari alat.</p>`; return; }
         const groups = {};
-        Object.values(data).forEach(item => {
-          const p = item.petak || "Petak Utama";
-          if (!groups[p]) groups[p] = { sum: 0, count: 0 };
-          groups[p].sum += Number(item.ph);
-          groups[p].count += 1;
-        });
-        box.innerHTML = Object.entries(groups).map(([n, g]) => `
-          <div class="flex justify-between items-center bg-stone-50 px-3 py-2 rounded-xl border border-stone-200">
-            <span class="font-bold text-slate-800">${n} (${g.count}x)</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${(g.sum/g.count).toFixed(1)}</span>
-          </div>
-        `).join("");
-
-        const bGrid = document.getElementById("berandaPetakGrid");
-        if (bGrid) {
-          const imgs = ["assets/img/crop-padi.webp", "assets/img/crop-cabai.webp", "assets/img/crop-jagung.webp"];
-          bGrid.innerHTML = Object.entries(groups).map(([n, g], idx) => {
-            const avg = g.sum / g.count;
-            const st = avg < 6.0 ? "Asam" : avg <= 7.5 ? "Optimal" : "Basa";
-            const cls = avg < 6.0 ? "bg-amber-50 text-amber-700" : avg <= 7.5 ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700";
-            return `
-            <div onclick="switchScreen('riwayat')" class="cursor-pointer bg-white border border-stone-200 rounded-2xl p-3 shadow-sm flex items-center gap-3 hover:border-emerald-300 transition-all">
-              <img src="${imgs[idx % imgs.length]}" alt="${n}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
-              <div>
-                <p class="text-xs font-extrabold text-slate-800">${n}</p>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded-full ${cls} text-[10px] font-bold">${st} (${avg.toFixed(1)} pH)</span>
-                <p class="text-[10px] text-slate-400 mt-1">${g.count}x pengukuran alat</p>
-              </div>
-            </div>`;
-          }).join("") || `<div class="text-xs text-slate-400">Belum ada data petak dari alat.</div>`;
+        if (data) {
+          Object.keys(data).sort().forEach(k => {
+            const item = data[k];
+            if (!item || item.ph == null) return;
+            const p = item.petak || "Petak Utama";
+            if (!groups[p]) groups[p] = { sum: 0, count: 0, latestPh: Number(item.ph), latestMoist: null, latestTemp: null };
+            groups[p].sum += Number(item.ph);
+            groups[p].count += 1;
+            groups[p].latestPh = Number(item.ph);
+            const m = Number(item.kelembapan ?? item.moisture);
+            if (Number.isFinite(m)) groups[p].latestMoist = m;
+            const t = Number(item.suhu ?? item.temp);
+            if (Number.isFinite(t)) groups[p].latestTemp = t;
+          });
         }
-      } catch (e) {}
+        window._firebasePlotGroups = groups;
+        if (box) {
+          const activeKeys = new Set();
+          (Array.isArray(lahanList) ? lahanList : []).forEach(n => activeKeys.add(String(n).trim().toLowerCase()));
+          Object.entries(activePeriods || {}).forEach(([k, v]) => { if (v && v.isLocked) activeKeys.add(String(k).trim().toLowerCase()); });
+          if (currentData && currentData.petak) activeKeys.add(String(currentData.petak).trim().toLowerCase());
+
+          const entries = Object.entries(groups);
+          const activeEntries = entries.filter(([n]) => activeKeys.has(n.trim().toLowerCase()));
+          const oldEntries = entries.filter(([n]) => !activeKeys.has(n.trim().toLowerCase()));
+
+          if (!entries.length) {
+            box.innerHTML = `<p class="text-slate-400">Belum ada data dari alat.</p>`;
+          } else {
+            const activeHtml = activeEntries.length
+              ? activeEntries.map(([n, g]) => `
+                  <div class="flex justify-between items-center bg-stone-50 px-3 py-2 rounded-xl border border-stone-200">
+                    <span class="font-bold text-slate-800">${n} (${g.count}x)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Rata² pH ${(g.sum/g.count).toFixed(1)}</span>
+                  </div>
+                `).join("")
+              : `<p class="text-slate-400">Belum ada riwayat pengukuran untuk petak aktif Anda.</p>`;
+            const oldHtml = oldEntries.length
+              ? `<details class="pt-1">
+                   <summary class="cursor-pointer text-[10.5px] font-semibold text-slate-500">Lihat arsip petak lama dari riwayat alat (${oldEntries.length})</summary>
+                   <div class="mt-1.5 space-y-1.5">
+                     ${oldEntries.map(([n, g]) => `
+                       <div class="flex justify-between items-center bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200 text-slate-600">
+                         <span class="font-semibold">${n} • arsip (${g.count}x)</span>
+                         <span class="font-bold">Rata² pH ${(g.sum/g.count).toFixed(1)}</span>
+                       </div>
+                     `).join("")}
+                   </div>
+                 </details>`
+              : "";
+            box.innerHTML = activeHtml + oldHtml;
+          }
+        }
+        window.renderBerandaPlots();
+      } catch (e) {
+        window.renderBerandaPlots();
+      }
     };
 
     setInterval(() => { fetchFirebase(); }, 1500);
@@ -1733,6 +2017,11 @@
           <p class="text-[10px] font-bold text-emerald-800">Kandungan / Komposisi</p>
           <p id="pmKomposisi" class="mt-0.5 font-semibold">-</p>
         </div>
+        <div id="pmPortionWrap" class="hidden bg-emerald-100 border border-emerald-200 rounded-xl p-2.5">
+          <p class="text-[10px] font-bold text-emerald-900">Takaran Khusus Lahan Anda</p>
+          <p id="pmPortionBadge" class="mt-0.5 text-xs font-extrabold text-emerald-900"></p>
+          <p id="pmPortionBreakdown" class="mt-1 text-[11px] text-slate-700 whitespace-pre-line leading-relaxed"></p>
+        </div>
         <div>
           <p class="text-[10px] font-bold text-slate-500">Manfaat Utama</p>
           <p id="pmManfaat" class="mt-0.5">-</p>
@@ -1744,6 +2033,31 @@
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
           <p class="text-[10px] font-bold text-amber-800">Catatan Penting</p>
           <p id="pmCatatan" class="mt-0.5 text-amber-900">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Selesaikan Periode Tanam (Panen) -->
+  <div id="completePeriodModal" class="hidden fixed inset-0 z-[75] bg-slate-900/50 backdrop-blur-xs flex items-end md:items-center justify-center p-3">
+    <div class="bg-white border border-stone-200 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold">Selesaikan Periode Tanam?</p>
+          <p class="text-[10px] text-emerald-100">Arsipkan siklus ini ke Riwayat Panen</p>
+        </div>
+        <button onclick="closeCompletePeriodModal()" class="p-1 rounded-lg hover:bg-emerald-600">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs text-slate-700">
+        <div id="cpSummaryBox" class="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-1"></div>
+        <p class="text-[11px] text-slate-500">Siklus tanam ini akan disimpan ke Riwayat Periode Panen dan petak siap untuk periode tanam baru.</p>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">Catatan panen (opsional)</label>
+          <input id="cpNoteInput" type="text" placeholder="Contoh: Hasil 420 kg, kualitas baik" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeCompletePeriodModal()" class="px-4 py-2 rounded-xl border border-stone-200 bg-white text-slate-600 font-bold text-xs">Batal</button>
+          <button type="button" onclick="confirmCompletePeriod()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs">✓ Arsipkan &amp; Panen</button>
         </div>
       </div>
     </div>
@@ -1763,7 +2077,7 @@
       const n = (name || "").toLowerCase();
       let img = "assets/img/pupuk-phonska.webp";
       if (n.includes("urea")) img = "assets/img/pupuk-urea.webp";
-      else if (n.includes("za")) img = "assets/img/pupuk-za.webp";
+      else if (/\bza\b/i.test(n)) img = "assets/img/pupuk-za.webp";
       else if (n.includes("sp-36")) img = "assets/img/pupuk-sp36.webp";
       else if (n.includes("mop") || n.includes("kcl")) img = "assets/img/pupuk-kcl.webp";
       else if (n.includes("phonska")) img = "assets/img/pupuk-phonska.webp";
@@ -1805,7 +2119,10 @@
         if (mdpl !== null && mdpl !== undefined && !isNaN(mdpl)) {
           const altRound = Math.round(mdpl);
           window._lastElevationMdpl = altRound;
-          if (sel) sel.value = altRound > 800 ? "tinggi" : altRound >= 400 ? "sedang" : "rendah";
+          if (sel) {
+            sel.value = altRound > 800 ? "tinggi" : altRound >= 400 ? "sedang" : "rendah";
+            if (typeof syncCustomSelectUI === "function") syncCustomSelectUI(sel);
+          }
           if (statusEl) {
             statusEl.textContent = `Terdeteksi${sourceLabel}: ±${altRound} mdpl`;
             statusEl.classList.remove("hidden");
@@ -1960,6 +2277,7 @@
     };
 
     applyLabModeUI();
+        if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
         if (document.getElementById("screen-lab") && !document.getElementById("screen-lab").classList.contains("hidden")) {
           switchScreen("beranda");
         }
@@ -2034,6 +2352,7 @@
     };
 
     applyLabModeUI();
+        if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
         switchScreen("lab");
       } else if (pin !== null) {
         alert("PIN salah. Akses Mode Laboratorium ditolak.");
@@ -2048,6 +2367,7 @@
       const rec = { buffer: buf, measured: meas, diff, time: new Date().toLocaleString("id-ID") };
       localStorage.setItem(LAB_CAL_KEY, JSON.stringify(rec));
       renderLabCalibration();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
     };
 
     function renderLabCalibration() {
@@ -2291,22 +2611,27 @@
     };
 
     window.recommendSpray = function(pest) {
+      window._lastSprayPest = pest;
       const box = document.getElementById("sprayResultBox");
       if (!box) return;
       box.classList.remove("hidden");
-      const plot = window.currentData?.petak || "Petak Utama";
-      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
-      const unitVal = document.getElementById("unitSelect")?.value || "m2";
+      const plot = getCurrentPlotName();
+      const cfg = getCurrentFieldSettings();
+      const areaVal = cfg.areaVal;
+      const unitVal = cfg.unitVal;
       const areaM2 = unitVal === "tumbak" ? areaVal * 14 : areaVal;
-      const tanks = Math.max(1, Math.ceil(areaM2 / 350));
+      const phase = cfg.phase;
 
       const logs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
-      const lastForPest = logs.find(l => l.plot === plot && l.pest === pest);
-      const blockedGroups = logs.filter(l => l.plot === plot && l.pest === pest && l.failed).map(l => l.group);
-
       const options = SPRAY_DB[pest] || SPRAY_DB.ulat;
-      let chosen = options.find(o => (!lastForPest || o.group !== lastForPest.group) && !blockedGroups.includes(o.group)) || options[0];
-      window._currentSprayItem = chosen;
+      const plan = window.recommendSprayPlan(options, plot, pest, areaM2, phase, logs);
+      const { tanks, tankGuide, totalProductGuide, perMixGuide, lastForPest, chosen } = plan;
+      const areaTumbak = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(areaM2) : `${areaM2} m²`;
+      window._currentSprayItem = {
+        ...chosen,
+        portionBadge: totalProductGuide,
+        portionBreakdown: [tankGuide, perMixGuide].filter(Boolean).map(s => `• ${s}`).join("\n")
+      };
 
       const warnHtml = lastForPest
         ? `<p class="text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200"><b>Rotasi Aktif:</b> Sebelumnya di <b>${plot}</b> memakai <b>${lastForPest.name} (${lastForPest.group})</b>. Diganti otomatis ke grup lain agar hama tidak kebal.</p>`
@@ -2319,9 +2644,14 @@
           <div class="flex-1">
             <p class="font-extrabold text-emerald-900 text-sm">${chosen.name} <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${chosen.group}</span></p>
             <p class="text-[11px] text-slate-500">Produsen: <b>${chosen.produsen}</b> • Komposisi: <b>${chosen.komposisi}</b></p>
-            <p class="text-[11px] text-slate-600 mt-0.5">Takaran: <b>${chosen.dose}</b> • Kebutuhan: <b>±${tanks} tangki (16L)</b> untuk ${areaM2} m²</p>
             <p class="text-[11px] text-slate-500 mt-0.5">${chosen.note} Semprot pagi (06.00–09.00) atau sore.</p>
           </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-1 text-[11px]">
+          <p class="font-extrabold text-emerald-900">Takaran Lahan Anda (${areaTumbak})</p>
+          ${totalProductGuide ? `<p class="font-bold text-emerald-800">• ${totalProductGuide}</p>` : ""}
+          ${tankGuide ? `<p class="text-slate-700">• ${tankGuide}</p>` : ""}
+          ${perMixGuide ? `<p class="text-slate-700">• ${perMixGuide}</p>` : ""}
         </div>
         <div class="flex flex-wrap gap-2 pt-1">
           <button onclick="openSprayDetail()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Lihat Rincian Lengkap →</button>
@@ -2340,20 +2670,463 @@
       document.getElementById("pmManfaat").textContent = pr.manfaat || pr.note || "-";
       document.getElementById("pmDosis").textContent = pr.dose || "-";
       document.getElementById("pmCatatan").textContent = pr.catatan || "-";
+      const pw = document.getElementById("pmPortionWrap");
+      if (pw) {
+        if (pr.portionBadge || pr.portionBreakdown) {
+          pw.classList.remove("hidden");
+          document.getElementById("pmPortionBadge").textContent = pr.portionBadge || "";
+          document.getElementById("pmPortionBreakdown").textContent = pr.portionBreakdown || "";
+        } else {
+          pw.classList.add("hidden");
+        }
+      }
       document.getElementById("productModal").classList.remove("hidden");
     };
 
     window.logSpray = function(pest, name, group, failed) {
-      const plot = window.currentData?.petak || "Petak Utama";
+      const plot = getCurrentPlotName();
       const logs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
       logs.unshift({ plot, pest, name, group, failed, time: new Date().toLocaleString("id-ID") });
       localStorage.setItem(SPRAY_LOG_KEY, JSON.stringify(logs.slice(0, 30)));
       window.recommendSpray(pest);
     };
 
-    // ==================== PERSISTENSI PENGATURAN LAHAN ====================
+    // ==================== PERSISTENSI PENGATURAN & PERIODE TANAM ====================
     const SETTINGS_KEY = "sahabat_tani_settings";
+    const PERIODS_KEY = "sahabat_tani_periods_v1";
+    const HARVEST_HISTORY_KEY = "sahabat_tani_harvest_history_v1";
     const SETTING_IDS = ["areaInput", "unitSelect", "soilTypeSelect", "altitudeSelect", "targetCropSelect", "phaseSelect"];
+
+    let activePeriods = {};
+    try { activePeriods = JSON.parse(localStorage.getItem(PERIODS_KEY) || "{}") || {}; } catch (_) { activePeriods = {}; }
+    let harvestHistory = [];
+    try { harvestHistory = JSON.parse(localStorage.getItem(HARVEST_HISTORY_KEY) || "[]") || []; } catch (_) { harvestHistory = []; }
+    let selectedPlotForPlan = localStorage.getItem("sahabat_tani_active_plot") || "";
+    let hasManuallySelectedPlot = false;
+    let isEditingPeriod = false;
+    let setupHstOffsetDays = 14;
+
+    function syncCustomSelectUI(sel) {
+      if (!sel) return;
+      const wrap = sel.nextElementSibling;
+      if (!wrap) return;
+      const lbl = wrap.querySelector("button span");
+      if (lbl) lbl.textContent = sel.options[sel.selectedIndex]?.text || "";
+    }
+
+    function applyPeriodToFormInputs(p) {
+      if (!p) return;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el || val === undefined || val === null) return;
+        el.value = val;
+        if (el.tagName === "SELECT") syncCustomSelectUI(el);
+      };
+      setVal("areaInput", p.area || "100");
+      setVal("unitSelect", p.unit || "m2");
+      setVal("soilTypeSelect", p.soilType || "lempung");
+      setVal("altitudeSelect", p.altitude || "rendah");
+      setVal("targetCropSelect", p.crop || "");
+      const m = computePeriodMetrics(p);
+      setVal("phaseSelect", m ? m.effectivePhase : (p.phase || "vegetatif"));
+      setupHstOffsetDays = m ? m.hst : 14;
+      syncHstChipUI();
+    }
+
+    function syncHstChipUI() {
+      document.querySelectorAll(".hst-chip-btn").forEach(btn => {
+        const d = Number(btn.getAttribute("data-hst"));
+        const active = d === 45 ? setupHstOffsetDays >= 45 : setupHstOffsetDays === d;
+        btn.className = active
+          ? "hst-chip-btn px-2.5 py-1 rounded-full border border-emerald-700 bg-emerald-700 text-[10px] font-bold text-white transition-colors"
+          : "hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 hover:bg-emerald-50 transition-colors";
+      });
+    }
+
+    window.setSetupHstOffset = function(days) {
+      setupHstOffsetDays = Math.max(0, Number(days) || 0);
+      const suggestedPhase = typeof window.suggestedPhaseForHst === "function"
+        ? window.suggestedPhaseForHst(setupHstOffsetDays)
+        : "vegetatif";
+      const phaseEl = document.getElementById("phaseSelect");
+      if (phaseEl) {
+        phaseEl.value = suggestedPhase;
+        syncCustomSelectUI(phaseEl);
+      }
+      syncHstChipUI();
+      saveFieldSettings();
+      renderPeriodBanner();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+    };
+
+    window.onPhaseSelectChanged = function() {
+      const p = document.getElementById("phaseSelect")?.value || "vegetatif";
+      setupHstOffsetDays = p === "pratanam" ? 0 : p === "generatif" ? 45 : 14;
+      syncHstChipUI();
+    };
+
+    function getPeriodContextInfo() {
+      const plot = getCurrentPlotName();
+      const period = activePeriods[plot];
+      const isLocked = !!(period && period.isLocked);
+      const cfg = getCurrentFieldSettings();
+      const phaseLabel = typeof window.phaseDisplayLabel === "function"
+        ? window.phaseDisplayLabel(cfg.phase)
+        : cfg.phase;
+      if (isLocked && period) {
+        const m = computePeriodMetrics(period);
+        return {
+          plot,
+          period,
+          isLocked: true,
+          effectiveCrop: period.crop,
+          effectivePhase: m.effectivePhase,
+          phaseLabel: typeof window.phaseDisplayLabel === "function" ? window.phaseDisplayLabel(m.effectivePhase) : m.effectivePhase,
+          hst: m.hst,
+          pillText: `🔒 Terkunci: <b>${period.crop}</b> • ${plot} • Fase ${typeof window.phaseDisplayLabel === "function" ? window.phaseDisplayLabel(m.effectivePhase) : m.effectivePhase} (${m.hst} HST)`
+        };
+      }
+      const cropFallback = cfg.targetCrop || (window._aiCropList?.[0]?.name ? `${window._aiCropList[0].name} (Saran)` : "Umum");
+      return {
+        plot,
+        period: null,
+        isLocked: false,
+        effectiveCrop: cropFallback,
+        effectivePhase: cfg.phase,
+        phaseLabel,
+        hst: setupHstOffsetDays,
+        pillText: `Draf (${plot}): <b>${cropFallback}</b> • Fase ${phaseLabel}`
+      };
+    }
+
+    function updateDecisionContextPills() {
+      const info = getPeriodContextInfo();
+      const cls = info.isLocked
+        ? "rounded-xl px-2.5 py-1.5 text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900"
+        : "rounded-xl px-2.5 py-1.5 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900";
+      ["ctxPillSymptom", "ctxPillSpray", "ctxPillPlan"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = cls;
+          el.innerHTML = info.pillText;
+        }
+      });
+    }
+
+    window.selectSetupPlot = function(plotName) {
+      const clean = String(plotName || "").trim();
+      if (!clean) return;
+      hasManuallySelectedPlot = true;
+      selectedPlotForPlan = clean;
+      localStorage.setItem("sahabat_tani_active_plot", clean);
+      isEditingPeriod = false;
+      const lockedP = activePeriods[clean];
+      if (lockedP && lockedP.isLocked) {
+        applyPeriodToFormInputs(lockedP);
+      } else {
+        const cropEl = document.getElementById("targetCropSelect");
+        if (cropEl) { cropEl.value = ""; syncCustomSelectUI(cropEl); }
+        setupHstOffsetDays = 14;
+        const phaseEl = document.getElementById("phaseSelect");
+        if (phaseEl) { phaseEl.value = "vegetatif"; syncCustomSelectUI(phaseEl); }
+        syncHstChipUI();
+      }
+      saveFieldSettings();
+      updateTargetCropGuide();
+      renderPeriodBanner();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+    };
+
+    window.selectRecommendedCrop = function(cropName) {
+      const plot = getCurrentPlotName();
+      const lockedP = activePeriods[plot];
+      if (lockedP && lockedP.isLocked && !isEditingPeriod) {
+        showToast("Periode terkunci. Klik 'Ubah / Sesuaikan' untuk mengganti tanaman.");
+        return;
+      }
+      const norm = typeof window.normalizeIndonesianCropName === "function"
+        ? window.normalizeIndonesianCropName(cropName)
+        : cropName;
+      const sel = document.getElementById("targetCropSelect");
+      if (sel) {
+        const opt = Array.from(sel.options).find(o => o.value.toLowerCase() === norm.toLowerCase());
+        if (opt) sel.value = opt.value;
+        else sel.value = norm;
+        syncCustomSelectUI(sel);
+      }
+      saveFieldSettings();
+      updateTargetCropGuide();
+      renderPeriodBanner();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+      showToast(`${norm} dipilih untuk ${plot}`);
+    };
+
+    window.lockPlantingPeriod = function() {
+      const plot = getCurrentPlotName();
+      const crop = (document.getElementById("targetCropSelect")?.value || "").trim();
+      if (!crop) {
+        showToast("Pilih target tanaman terlebih dahulu");
+        return;
+      }
+      const hstDays = Math.max(0, Number(setupHstOffsetDays) || 0);
+      const startMs = Date.now() - hstDays * 86400000;
+      const createdAtLabel = new Date(startMs).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+      const estHarvestDays = typeof window.getCropHarvestDays === "function" ? window.getCropHarvestDays(crop) : 90;
+      const phaseForHst = typeof window.suggestedPhaseForHst === "function" ? window.suggestedPhaseForHst(hstDays) : "vegetatif";
+
+      const newPeriod = {
+        plot,
+        crop,
+        area: document.getElementById("areaInput")?.value || "100",
+        unit: document.getElementById("unitSelect")?.value || "m2",
+        soilType: document.getElementById("soilTypeSelect")?.value || "lempung",
+        altitude: document.getElementById("altitudeSelect")?.value || "rendah",
+        phase: phaseForHst,
+        startDateEpochMs: startMs,
+        estHarvestDays,
+        isLocked: true,
+        createdAtLabel
+      };
+      activePeriods[plot] = newPeriod;
+      localStorage.setItem(PERIODS_KEY, JSON.stringify(activePeriods));
+      isEditingPeriod = false;
+      applyPeriodToFormInputs(newPeriod);
+      saveFieldSettings();
+      renderPeriodBanner();
+      if (typeof window.renderBerandaPlots === "function") window.renderBerandaPlots();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+      showToast(`Periode tanam ${crop} (${plot}) dikunci hingga panen!`);
+    };
+
+    window.toggleEditPeriod = function(editing) {
+      const plot = getCurrentPlotName();
+      const lockedP = activePeriods[plot];
+      if (editing) {
+        isEditingPeriod = true;
+        if (lockedP) applyPeriodToFormInputs(lockedP);
+      } else {
+        isEditingPeriod = false;
+        if (lockedP && lockedP.isLocked) applyPeriodToFormInputs(lockedP);
+      }
+      renderPeriodBanner();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+    };
+
+    window.openCompletePeriodModal = function() {
+      const plot = getCurrentPlotName();
+      const period = activePeriods[plot];
+      if (!period) return;
+      const m = computePeriodMetrics(period);
+      const sprayLogs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
+      const sprayCount = sprayLogs.filter(l => (l.plot || "").toLowerCase() === plot.toLowerCase()).length;
+      const areaLabel = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(m.areaM2) : `${m.areaM2} m²`;
+      const soilLabel = typeof window.soilDisplayLabel === "function" ? window.soilDisplayLabel(period.soilType) : period.soilType;
+
+      document.getElementById("cpSummaryBox").innerHTML = `
+        <p class="text-xs font-extrabold text-emerald-900">${period.crop} • ${period.plot}</p>
+        <p class="text-[11px] text-slate-600">Luas ${areaLabel} • Tanah ${soilLabel}</p>
+        <p class="text-[11px] font-semibold text-emerald-700">Berjalan ${m.hst} hari (mulai ${period.createdAtLabel || "-"}) • ${sprayCount}× catatan semprot</p>
+      `;
+      document.getElementById("cpNoteInput").value = "";
+      document.getElementById("completePeriodModal").classList.remove("hidden");
+    };
+
+    window.closeCompletePeriodModal = function() {
+      document.getElementById("completePeriodModal").classList.add("hidden");
+    };
+
+    window.confirmCompletePeriod = function() {
+      const plot = getCurrentPlotName();
+      const period = activePeriods[plot];
+      if (!period) return;
+      const m = computePeriodMetrics(period);
+      const endLabel = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+      const sprayLogs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
+      const sprayCount = sprayLogs.filter(l => (l.plot || "").toLowerCase() === plot.toLowerCase()).length;
+      const note = (document.getElementById("cpNoteInput")?.value || "").trim();
+
+      harvestHistory.unshift({
+        id: String(Date.now()),
+        plot: period.plot,
+        crop: period.crop,
+        areaM2: m.areaM2,
+        soilType: period.soilType,
+        startDateText: period.createdAtLabel || endLabel,
+        endDateText: endLabel,
+        durationDays: Math.max(1, m.hst),
+        sprayCount,
+        note
+      });
+      localStorage.setItem(HARVEST_HISTORY_KEY, JSON.stringify(harvestHistory.slice(0, 50)));
+
+      delete activePeriods[plot];
+      localStorage.setItem(PERIODS_KEY, JSON.stringify(activePeriods));
+      isEditingPeriod = false;
+      setupHstOffsetDays = 0;
+
+      const cropEl = document.getElementById("targetCropSelect");
+      if (cropEl) { cropEl.value = ""; syncCustomSelectUI(cropEl); }
+      const phaseEl = document.getElementById("phaseSelect");
+      if (phaseEl) { phaseEl.value = "pratanam"; syncCustomSelectUI(phaseEl); }
+      syncHstChipUI();
+      saveFieldSettings();
+      updateTargetCropGuide();
+      closeCompletePeriodModal();
+      renderPeriodBanner();
+      renderHarvestHistory();
+      if (typeof window.renderBerandaPlots === "function") window.renderBerandaPlots();
+      if (window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);
+      showToast(`Panen ${period.crop} (${period.plot}) diarsipkan ke Riwayat!`);
+    };
+
+    function renderHarvestHistory() {
+      const box = document.getElementById("harvestHistoryList");
+      const cnt = document.getElementById("harvestHistoryCount");
+      if (cnt) cnt.textContent = `${harvestHistory.length} siklus`;
+      if (!box) return;
+      if (!harvestHistory.length) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400">Belum ada periode tanam yang diselesaikan. Kunci periode tanam di halaman Rekomendasi lalu tekan 'Selesai / Panen' saat panen tiba.</p>`;
+        return;
+      }
+      box.innerHTML = harvestHistory.map(e => {
+        const areaTxt = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(e.areaM2) : `${e.areaM2} m²`;
+        const soilTxt = typeof window.soilDisplayLabel === "function" ? window.soilDisplayLabel(e.soilType) : e.soilType;
+        return `
+          <div class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-extrabold text-emerald-900 truncate">${e.crop} • ${e.plot}</p>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${e.durationDays} hari</span>
+            </div>
+            <p class="text-[10.5px] text-slate-600">${e.startDateText} → ${e.endDateText} • ${areaTxt} • Tanah ${soilTxt}</p>
+            <p class="text-[10.5px] text-slate-700">Total semprot: ${e.sprayCount}×${e.note ? ` • Catatan: ${e.note}` : ""}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPeriodBanner() {
+      const plot = getCurrentPlotName();
+      const plots = (Array.isArray(lahanList) && lahanList.length) ? lahanList : [plot];
+      const chipsBox = document.getElementById("periodPlotChips");
+      if (chipsBox) {
+        chipsBox.innerHTML = plots.map(name => {
+          const isSel = name === plot;
+          const isP_Locked = !!(activePeriods[name] && activePeriods[name].isLocked);
+          const safePlot = String(name).replace(/'/g, "\\'");
+          const cls = isSel
+            ? "bg-emerald-700 border-emerald-700 text-white"
+            : (isP_Locked ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-stone-50 border-stone-200 text-slate-700");
+          return `<button type="button" onclick="selectSetupPlot('${safePlot}')" class="px-2.5 py-1 rounded-full border text-[11px] font-bold flex items-center gap-1 transition-colors ${cls}">${isP_Locked ? "🔒 " : ""}${name}</button>`;
+        }).join("");
+      }
+
+      const period = activePeriods[plot];
+      const isLocked = !!(period && period.isLocked);
+      const badge = document.getElementById("periodStatusBadge");
+      if (badge) {
+        badge.className = isLocked
+          ? "px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-bold"
+          : "px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold";
+        badge.textContent = isLocked ? "🔒 Terkunci" : "Draf (Belum Dikunci)";
+      }
+
+      const body = document.getElementById("periodBannerBody");
+      if (body) {
+        if (isLocked && period) {
+          const m = computePeriodMetrics(period);
+          const areaTxt = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(m.areaM2) : `${m.areaM2} m²`;
+          const soilTxt = typeof window.soilDisplayLabel === "function" ? window.soilDisplayLabel(period.soilType) : period.soilType;
+          const phaseTxt = typeof window.phaseDisplayLabel === "function" ? window.phaseDisplayLabel(m.effectivePhase) : m.effectivePhase;
+          body.innerHTML = `
+            <div class="bg-emerald-900 text-white rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-100 text-[10px] font-bold">🔒 AKTIF • ${period.plot}</span>
+                <span class="text-[10px] text-emerald-200">Mulai ${period.createdAtLabel || "-"}</span>
+              </div>
+              <div>
+                <p class="text-base font-extrabold text-white">${period.crop}</p>
+                <p class="text-[11px] text-emerald-100">${areaTxt} • Tanah ${soilTxt}</p>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="bg-emerald-800/80 rounded-xl px-2.5 py-1.5">
+                  <p class="text-[9px] text-emerald-200">Umur Tanam</p>
+                  <p class="text-xs font-extrabold">${m.hst} HST</p>
+                </div>
+                <div class="bg-emerald-800/80 rounded-xl px-2.5 py-1.5">
+                  <p class="text-[9px] text-emerald-200">Fase Aktif</p>
+                  <p class="text-xs font-extrabold">${phaseTxt}</p>
+                </div>
+                <div class="bg-emerald-800/80 rounded-xl px-2.5 py-1.5">
+                  <p class="text-[9px] text-emerald-200">Est. Panen</p>
+                  <p class="text-xs font-extrabold text-amber-300">±${m.daysRemaining} hr</p>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] text-emerald-100">
+                  <span>Progress Periode Tanam</span>
+                  <span class="font-bold text-white">${m.hst}/${m.estDays} hari</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-emerald-800 overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full" style="width:${m.progressPct}%"></div>
+                </div>
+              </div>
+              <div class="flex gap-2 pt-0.5">
+                <button type="button" onclick="toggleEditPeriod(${!isEditingPeriod})" class="flex-1 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-[11px] font-bold">
+                  ${isEditingPeriod ? "Tutup Ubah" : "Ubah / Sesuaikan"}
+                </button>
+                <button type="button" onclick="openCompletePeriodModal()" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-[11px] font-extrabold">
+                  ✓ Selesai / Panen
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          const targetCrop = (document.getElementById("targetCropSelect")?.value || "").trim();
+          body.innerHTML = `
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-2">
+              <p class="text-xs font-extrabold text-amber-900">Tetapkan Rencana Tanam untuk ${plot}</p>
+              <p class="text-[11px] text-slate-700 leading-relaxed">1. Ketuk tanaman cocok atau pilih Target Tanaman.<br>2. Atur luas lahan, tanah &amp; umur tanam (HST).<br>3. Kunci Periode agar takaran pupuk, rotasi semprot &amp; saran AI konsisten hingga panen.</p>
+              <button type="button" onclick="lockPlantingPeriod()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors">
+                ${targetCrop ? `🔒 Kunci Periode: ${targetCrop} (${plot})` : "🔒 Pilih Tanaman Lalu Kunci Periode"}
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      // Collapse or expand Pengaturan Lahan form
+      const expanded = !isLocked || isEditingPeriod;
+      const fsTitle = document.getElementById("fieldSettingsTitle");
+      const fsQuick = document.getElementById("btnQuickEditPeriod");
+      const fsCollapsed = document.getElementById("fieldSettingsCollapsed");
+      const fsBody = document.getElementById("fieldSettingsBody");
+      const btnCancelEdit = document.getElementById("btnCancelEditPeriod");
+      const btnSaveLabel = document.getElementById("btnSaveLockPeriodLabel");
+      const hintEl = document.getElementById("cropMatchHint");
+
+      if (hintEl) {
+        hintEl.textContent = (isLocked && !isEditingPeriod) ? "Periode terkunci" : "Ketuk untuk pilih";
+        hintEl.className = (isLocked && !isEditingPeriod) ? "text-[10px] font-semibold text-emerald-700" : "text-[10px] font-semibold text-slate-500";
+      }
+      if (fsTitle) fsTitle.textContent = expanded ? "Pengaturan Lahan & Fase Tanaman" : "Parameter Lahan Terkunci";
+      if (fsQuick) fsQuick.classList.toggle("hidden", expanded);
+      if (fsCollapsed) {
+        fsCollapsed.classList.toggle("hidden", expanded);
+        if (!expanded) {
+          const cfg = getCurrentFieldSettings();
+          const areaM2 = cfg.unitVal === "tumbak" ? cfg.areaVal * 14 : cfg.areaVal;
+          const areaTxt = typeof window.formatAreaWithTumbak === "function" ? window.formatAreaWithTumbak(areaM2) : `${areaM2} m²`;
+          const soilTxt = typeof window.soilDisplayLabel === "function" ? window.soilDisplayLabel(cfg.soilType) : cfg.soilType;
+          const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || cfg.altitude;
+          fsCollapsed.textContent = `${areaTxt} • Tanah ${soilTxt} • ${altLabel} • Target: ${cfg.targetCrop || "Umum"}`;
+        }
+      }
+      if (fsBody) fsBody.classList.toggle("hidden", !expanded);
+      if (btnCancelEdit) btnCancelEdit.classList.toggle("hidden", !isEditingPeriod);
+      if (btnSaveLabel) btnSaveLabel.textContent = isEditingPeriod ? "Simpan & Kunci Periode" : `Kunci Periode (${plot})`;
+
+      updateDecisionContextPills();
+    }
 
     function saveFieldSettings() {
       const obj = {};
@@ -2369,12 +3142,24 @@
         const obj = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
         SETTING_IDS.forEach(id => {
           const el = document.getElementById(id);
-          if (el && obj[id] !== undefined) el.value = obj[id];
+          if (el && obj[id] !== undefined) {
+            el.value = obj[id];
+            if (el.tagName === "SELECT") syncCustomSelectUI(el);
+          }
         });
       } catch (_) {}
+      const plot = getCurrentPlotName();
+      const locked = activePeriods[plot];
+      if (locked && locked.isLocked) {
+        applyPeriodToFormInputs(locked);
+      } else {
+        onPhaseSelectChanged();
+      }
       SETTING_IDS.forEach(id => {
         document.getElementById(id)?.addEventListener("change", saveFieldSettings);
       });
+      renderPeriodBanner();
+      renderHarvestHistory();
     }
 
     window.addEventListener("load", () => {
@@ -2391,6 +3176,16 @@
       document.getElementById("pmManfaat").textContent = pr.manfaat || "-";
       document.getElementById("pmDosis").textContent = pr.dosis || "-";
       document.getElementById("pmCatatan").textContent = pr.catatan || "-";
+      const pw = document.getElementById("pmPortionWrap");
+      if (pw) {
+        if (pr.portionBadge || pr.portionBreakdown) {
+          pw.classList.remove("hidden");
+          document.getElementById("pmPortionBadge").textContent = pr.portionBadge || "";
+          document.getElementById("pmPortionBreakdown").textContent = pr.portionBreakdown || "";
+        } else {
+          pw.classList.add("hidden");
+        }
+      }
       document.getElementById("productModal").classList.remove("hidden");
     }
   </script>
