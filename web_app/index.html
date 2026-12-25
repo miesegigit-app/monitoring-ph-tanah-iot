@@ -1728,23 +1728,13 @@
       const btn = document.getElementById("btnDetectAlt");
       const statusEl = document.getElementById("altitudeStatus");
       const sel = document.getElementById("altitudeSelect");
-      if (!navigator.geolocation) {
-        if (statusEl) { statusEl.textContent = "Browser tidak mendukung GPS."; statusEl.classList.remove("hidden"); }
-        return;
-      }
-      if (btn) { btn.innerHTML = '<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i><span>Mendeteksi...</span>'; lucide.createIcons(); }
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        let mdpl = pos.coords.altitude;
-        try {
-          const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}`);
-          const data = await res.json();
-          if (data?.elevation && data.elevation.length > 0) mdpl = data.elevation[0];
-        } catch (_) {}
+
+      const applyAltitude = (mdpl, sourceLabel = "") => {
         if (mdpl !== null && mdpl !== undefined && !isNaN(mdpl)) {
           const altRound = Math.round(mdpl);
           if (sel) sel.value = altRound > 800 ? "tinggi" : altRound >= 400 ? "sedang" : "rendah";
           if (statusEl) {
-            statusEl.textContent = `Terdeteksi: ±${altRound} mdpl`;
+            statusEl.textContent = `Terdeteksi${sourceLabel}: ±${altRound} mdpl`;
             statusEl.classList.remove("hidden");
           }
           if (typeof updateUI === "function" && window.currentData) updateUI(window.currentData);
@@ -1753,13 +1743,44 @@
           statusEl.classList.remove("hidden");
         }
         if (btn) { btn.innerHTML = '<i data-lucide="map-pin" class="w-3 h-3"></i><span>Deteksi GPS HP</span>'; lucide.createIcons(); }
-      }, (err) => {
+      };
+
+      const fetchElevation = async (lat, lon, fallbackAlt = null, sourceLabel = "") => {
+        let mdpl = fallbackAlt;
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`);
+          const data = await res.json();
+          if (data?.elevation && data.elevation.length > 0) mdpl = data.elevation[0];
+        } catch (_) {}
+        applyAltitude(mdpl, sourceLabel);
+      };
+
+      const fallbackByIP = async () => {
+        try {
+          const res = await fetch("https://get.geojs.io/v1/ip/geo.json");
+          const geo = await res.json();
+          if (geo?.latitude && geo?.longitude) {
+            await fetchElevation(geo.latitude, geo.longitude, null, " (Jaringan)");
+            return;
+          }
+        } catch (_) {}
         if (statusEl) {
-          statusEl.textContent = "Izin lokasi ditolak / GPS tidak aktif.";
+          statusEl.textContent = "Lokasi tidak tersedia, pilih manual.";
           statusEl.classList.remove("hidden");
         }
         if (btn) { btn.innerHTML = '<i data-lucide="map-pin" class="w-3 h-3"></i><span>Deteksi GPS HP</span>'; lucide.createIcons(); }
-      }, { enableHighAccuracy: true, timeout: 10000 });
+      };
+
+      if (!navigator.geolocation) {
+        fallbackByIP();
+        return;
+      }
+      if (btn) { btn.innerHTML = '<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i><span>Mendeteksi...</span>'; lucide.createIcons(); }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => fetchElevation(pos.coords.latitude, pos.coords.longitude, pos.coords.altitude),
+        () => fallbackByIP(),
+        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
+      );
     };
 
     // ==================== MODE LABORATORIUM (ADVANCED) ====================
