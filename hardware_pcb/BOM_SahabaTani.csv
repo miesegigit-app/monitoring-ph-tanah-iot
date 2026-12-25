@@ -1,0 +1,10 @@
+Item,Qty,Component,Value / Part,Package / Footprint,ESP32 Pin,Notes
+1,1,Microcontroller,ESP32 DevKit V1 (30-pin),Module_ESP32_DevKit,All,Main MCU + Wi-Fi
+2,1,Display,OLED 0.96" I2C (SSD1306),4-pin Header 2.54mm,"GPIO21 (SDA), GPIO22 (SCL)",3.3V Power
+3,4,Tactile Switch,Push Button 6x6mm (Power/Ukur/Kal/Petak),SW_Tactile_6x6,"GPIO32, GPIO33, GPIO25, GPIO26",Active LOW (INPUT_PULLUP)
+4,3,Status LED,Red / Green / Blue 5mm,LED_5mm,"GPIO14, GPIO27, GPIO12",Via 220 Ohm resistor
+5,3,Resistor,220 Ohm 1/4W,R_0805 / Axial,Series with LEDs,Current limiting
+6,1,Buzzer,Active/Passive Piezo Buzzer 3.3V,Buzzer_12mm,GPIO13,Audio feedback
+7,1,Soil Sensor,RS485 / Analog Soil NPK+pH+Temp+Moist,JST-XH 4-pin / Screw Terminal,"GPIO34 (ADC) / GPIO16-17 (UART)",Probe tancap tanah
+8,1,Battery Charger,TP4056 USB-C Li-Ion Charger,Module_TP4056,VIN / B+ B-,3.7V Li-Ion 18650
+9,1,Battery,Li-Ion 18650 3.7V 2500mAh+,Holder_18650,To TP4056 B+/B-,Main power

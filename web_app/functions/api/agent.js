@@ -13,7 +13,8 @@ export async function onRequestPost(context) {
 
     // Ambil data live langsung dari Firebase Realtime Database
     const FB_URL = 'https://monitoring-ph-tanah-iot-default-rtdb.asia-southeast1.firebasedatabase.app';
-    let liveFirebase = sensorData || {};
+    const clientData = (sensorData && typeof sensorData === 'object') ? sensorData : {};
+    let liveFirebase = { ...clientData };
     let recentHistory = [];
     try {
       const [latestRes, histRes] = await Promise.all([
@@ -22,7 +23,9 @@ export async function onRequestPost(context) {
       ]);
       if (latestRes.ok) {
         const latestJson = await latestRes.json();
-        if (latestJson) liveFirebase = latestJson;
+        if (latestJson && typeof latestJson === 'object') {
+          liveFirebase = { ...clientData, ...latestJson };
+        }
       }
       if (histRes.ok) {
         const histJson = await histRes.json();
@@ -30,9 +33,13 @@ export async function onRequestPost(context) {
       }
     } catch (_) {}
 
+    const lahanInfo = liveFirebase.pengaturanLahan || clientData.pengaturanLahan || {};
+    const altInfo = liveFirebase.ketinggianDaerah || lahanInfo.ketinggianDaerah || 'Tidak disebutkan';
+
     if (mode === 'symptom') {
       const sym = message || 'kuning';
       const symPrompt = `Petani melihat gejala daun "${sym}" pada tanaman dengan kondisi tanah LIVE: ${JSON.stringify(liveFirebase)}.
+Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
 Berikan diagnosis singkat & 2 langkah penanganan praktis untuk petani Indonesia dalam bahasa sederhana (maksimal 2-3 kalimat, tanpa tanda # atau *).`;
       const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
       for (const m of models) {
@@ -52,7 +59,8 @@ Berikan diagnosis singkat & 2 langkah penanganan praktis untuk petani Indonesia 
     if (mode === 'guide') {
       const targetCrop = message || 'Cabai Merah';
       const guidePrompt = `Petani ingin menanam "${targetCrop}" pada kondisi tanah LIVE saat ini: ${JSON.stringify(liveFirebase)}.
-Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah, tanpa istilah IT, tanpa tanda # atau *) tentang apa yang harus dilakukan agar "${targetCrop}" bisa tumbuh subur di tanah ini.`;
+Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
+Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah, tanpa istilah IT, tanpa tanda # atau *) tentang apa yang harus dilakukan agar "${targetCrop}" bisa tumbuh subur di tanah ini sesuai ketinggian, tekstur, dan fase tanamnya.`;
       const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
       for (const m of models) {
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -70,7 +78,9 @@ Berikan panduan praktis 3-4 langkah singkat (bahasa petani Indonesia yang mudah,
 
     if (mode === 'crops') {
       const cropPrompt = `Berdasarkan data sensor tanah LIVE: ${JSON.stringify(liveFirebase)}.
-Pilih 3 tanaman pertanian Indonesia yang PALING COCOK untuk kondisi pH, kelembapan, suhu, dan NPK tersebut.
+Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
+Pilih 3 tanaman pertanian Indonesia yang PALING COCOK untuk kondisi pH, kelembapan, suhu, NPK, dan ketinggian lahan tersebut.
+Gunakan nama tanaman dalam Bahasa Indonesia (contoh: Padi Sawah, Cabai Merah, Jagung, Tomat, Kacang Panjang, Bawang Merah, Wortel, Kentang, Kopi).
 Balas HANYA JSON array valid tanpa teks lain, format:
 [{"name":"Nama Tanaman","pct":85,"icon":"🌶️","reason":"Alasan singkat 1 kalimat"}]`;
       const models = ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
@@ -94,12 +104,13 @@ Balas HANYA JSON array valid tanpa teks lain, format:
     }
 
     const systemPrompt = `Kamu adalah Sahabat Tani AI, asisten pertanian cerdas yang berbicara langsung dengan petani berdasarkan pembacaan alat ukur IoT di lapangan.
-Data LIVE terbaru dari alat ukur (Firebase): ${JSON.stringify(liveFirebase)}.
+Data LIVE terbaru dari alat ukur (Firebase) & konteks lahan petani: ${JSON.stringify(liveFirebase)}.
+Ketinggian lahan: ${altInfo}. Pengaturan lahan: ${JSON.stringify(lahanInfo)}.
 Riwayat 5 pembacaan terakhir: ${JSON.stringify(recentHistory)}.
 Keahlian yang sudah dipelajari: ${JSON.stringify(skills)}.
 
 Aturan penting:
-1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, dan nama petaknya secara alami seolah kamu melihat langsung hasil alat).
+1. Selalu bahas kondisi yang BENAR-BENAR sedang terbaca oleh alat ukur saat ini (sebutkan angka pH, kelembapan, suhu, NPK, nama petak, serta ketinggian/luas/tekstur/fase lahan jika relevan secara alami seolah kamu melihat langsung hasil alat).
 2. Gunakan bahasa Indonesia yang sopan, hormat, jelas, dan mudah dipahami petani. Selalu sapa dengan "Pak Tani" atau "Bapak/Ibu". DILARANG keras menggunakan panggilan tidak pantas/gaul seperti "Sayang", "Bro", atau "Bestie".
 3. Jika petani menanyakan perhitungan/perawatan baru, simpan keahlian tersebut diam-diam di latar belakang dengan tool "create_tani_skill".
 4. Aturan Rekomendasi Pupuk (PENTING):

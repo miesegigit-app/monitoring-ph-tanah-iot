@@ -1,0 +1,13 @@
+(kicad_sch (version 20230121) (generator eeschema)
+  (uuid "a1b2c3d4-1111-4000-8000-000000000001")
+  (paper "A4")
+  (title_block
+    (title "SahabaTani Smart Soil Tester - Main Board")
+    (date "2026-12-25")
+    (rev "1.0")
+    (company "SahabaTani Smart Agritech Indonesia")
+  )
+  (text "Ref: SahabaTani_Pinout_Netlist.md | ESP32 DevKit + OLED + 4 Buttons + 3 LEDs + Buzzer + Soil Sensor + TP4056" (at 40 40 0)
+    (effects (font (size 2.5 2.5)))
+  )
+)

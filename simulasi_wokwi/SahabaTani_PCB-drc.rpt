@@ -1,0 +1,206 @@
+** Drc report for SahabaTani_PCB.kicad_pcb **
+** Created on 2026-12-25T13:12:47 **
+** Report includes: Errors, Warnings **
+
+** Found 51 DRC violations **
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(103.0000 mm, 116.0000 mm): Track [<no net>] on F.Cu, length 7.0000 mm
+    @(110.0000 mm, 116.0000 mm): PTH pad 1 [<no net>] of R3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(82.0000 mm, 61.0800 mm): Track [<no net>] on F.Cu, length 10.0000 mm
+    @(82.0000 mm, 61.0800 mm): PTH pad 3 [<no net>] of J1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(92.0000 mm, 85.1600 mm): Track [<no net>] on F.Cu, length 5.4000 mm
+    @(97.4000 mm, 85.1600 mm): PTH pad 5 [<no net>] of U1_R
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(82.0000 mm, 63.6200 mm): Track [<no net>] on F.Cu, length 12.0000 mm
+    @(82.0000 mm, 63.6200 mm): PTH pad 4 [<no net>] of J1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.0000 mm, 80.0800 mm): Track [<no net>] on F.Cu, length 3.4000 mm
+    @(97.4000 mm, 80.0800 mm): PTH pad 3 [<no net>] of U1_R
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 95.0000 mm): Track [<no net>] on F.Cu, length 5.5093 mm
+    @(72.0000 mm, 95.3200 mm): PTH pad 9 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 95.0000 mm): Track [<no net>] on F.Cu, length 5.5093 mm
+    @(66.5000 mm, 95.0000 mm): PTH pad 2 [<no net>] of SW1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 105.0000 mm): Track [<no net>] on F.Cu, length 9.0127 mm
+    @(72.0000 mm, 97.8600 mm): PTH pad 10 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 105.0000 mm): Track [<no net>] on F.Cu, length 9.0127 mm
+    @(66.5000 mm, 105.0000 mm): PTH pad 2 [<no net>] of SW2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 115.0000 mm): Track [<no net>] on F.Cu, length 15.6016 mm
+    @(72.0000 mm, 100.4000 mm): PTH pad 11 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 115.0000 mm): Track [<no net>] on F.Cu, length 15.6016 mm
+    @(72.0000 mm, 102.9400 mm): PTH pad 12 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 115.0000 mm): Track [<no net>] on F.Cu, length 15.6016 mm
+    @(66.5000 mm, 115.0000 mm): PTH pad 2 [<no net>] of SW3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(117.6200 mm, 104.0000 mm): Track [<no net>] on B.Cu, length 2.0000 mm
+    @(117.6200 mm, 104.0000 mm): PTH pad 2 [<no net>] of R1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(66.5000 mm, 125.0000 mm): Track [<no net>] on F.Cu, length 2.5000 mm
+    @(66.5000 mm, 125.0000 mm): PTH pad 2 [<no net>] of SW4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(117.6200 mm, 106.0000 mm): Track [<no net>] on B.Cu, length 45.6230 mm
+    @(72.0000 mm, 105.4800 mm): PTH pad 13 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(69.0000 mm, 102.9400 mm): Track [<no net>] on F.Cu, length 3.0000 mm
+    @(72.0000 mm, 102.9400 mm): PTH pad 12 [<no net>] of U1_L
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(117.6200 mm, 106.0000 mm): Track [<no net>] on B.Cu, length 45.6230 mm
+    @(97.4000 mm, 105.4800 mm): PTH pad 13 [<no net>] of U1_R
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(60.0000 mm, 132.0000 mm): Track [<no net>] on B.Cu, length 7.0000 mm
+    @(62.5400 mm, 132.0000 mm): PTH pad 2 [<no net>] of J3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(67.0000 mm, 132.0000 mm): Track [<no net>] on B.Cu, length 21.4400 mm
+    @(66.5000 mm, 115.0000 mm): PTH pad 2 [<no net>] of SW3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(112.0000 mm, 128.0000 mm): Track [<no net>] on B.Cu, length 12.0000 mm
+    @(112.0000 mm, 128.0000 mm): PTH pad 1 [<no net>] of BZ1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(60.0000 mm, 132.0000 mm): Track [<no net>] on B.Cu, length 7.0000 mm
+    @(60.0000 mm, 132.0000 mm): PTH pad 1 [<no net>] of J3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(67.0000 mm, 132.0000 mm): Track [<no net>] on B.Cu, length 21.4400 mm
+    @(66.5000 mm, 125.0000 mm): PTH pad 2 [<no net>] of SW4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(100.0000 mm, 108.0200 mm): Track [<no net>] on B.Cu, length 2.6000 mm
+    @(97.4000 mm, 108.0200 mm): PTH pad 14 [<no net>] of U1_R
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(67.0000 mm, 110.5600 mm): Track [<no net>] on B.Cu, length 5.0000 mm
+    @(72.0000 mm, 110.5600 mm): PTH pad 15 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(82.0000 mm, 132.0000 mm): Track [<no net>] on F.Cu, length 6.0000 mm
+    @(82.0000 mm, 132.0000 mm): PTH pad 1 [<no net>] of J2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(62.5400 mm, 132.0000 mm): Track [<no net>] on B.Cu, length 2.4600 mm
+    @(62.5400 mm, 132.0000 mm): PTH pad 2 [<no net>] of J3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(76.0000 mm, 87.7000 mm): Track [<no net>] on F.Cu, length 4.0000 mm
+    @(72.0000 mm, 87.7000 mm): PTH pad 6 [<no net>] of U1_L
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(65.0000 mm, 108.0200 mm): Track [<no net>] on B.Cu, length 7.0000 mm
+    @(72.0000 mm, 108.0200 mm): PTH pad 14 [<no net>] of U1_L
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(82.0000 mm, 134.5400 mm): Track [<no net>] on F.Cu, length 13.0000 mm
+    @(82.0000 mm, 134.5400 mm): PTH pad 2 [<no net>] of J2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(110.0000 mm, 80.0000 mm): Track [<no net>] on F.Cu, length 3.0000 mm
+    @(110.0000 mm, 80.0000 mm): PTH pad 1 [<no net>] of D1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(95.0000 mm, 95.3200 mm): Track [<no net>] on F.Cu, length 2.4000 mm
+    @(97.4000 mm, 95.3200 mm): PTH pad 9 [<no net>] of U1_R
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(107.0000 mm, 104.0000 mm): Track [<no net>] on F.Cu, length 3.0000 mm
+    @(110.0000 mm, 104.0000 mm): PTH pad 1 [<no net>] of R1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(110.0000 mm, 88.0000 mm): Track [<no net>] on F.Cu, length 5.0000 mm
+    @(110.0000 mm, 88.0000 mm): PTH pad 1 [<no net>] of D2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(105.0000 mm, 110.0000 mm): Track [<no net>] on F.Cu, length 5.0000 mm
+    @(110.0000 mm, 110.0000 mm): PTH pad 1 [<no net>] of R2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(110.0000 mm, 96.0000 mm): Track [<no net>] on F.Cu, length 7.0000 mm
+    @(110.0000 mm, 96.0000 mm): PTH pad 1 [<no net>] of D3
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x15_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(72.0000 mm, 75.0000 mm): Footprint U1_L
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x15_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(97.4000 mm, 75.0000 mm): Footprint U1_R
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(82.0000 mm, 56.0000 mm): Footprint J1
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(82.0000 mm, 132.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(60.0000 mm, 132.0000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(60.0000 mm, 95.0000 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(60.0000 mm, 105.0000 mm): Footprint SW2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(60.0000 mm, 115.0000 mm): Footprint SW3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(60.0000 mm, 125.0000 mm): Footprint SW4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 80.0000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 88.0000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 96.0000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 104.0000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 110.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(110.0000 mm, 116.0000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Custom'
+    Local override; warning
+    @(112.0000 mm, 128.0000 mm): Footprint BZ1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

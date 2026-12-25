@@ -841,6 +841,45 @@
       }
     }
 
+    function getAgentUrl() {
+      return (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "https://sahabat-tani-pro.pages.dev/api/agent"
+        : "/api/agent";
+    }
+
+    function buildAgentSensorData() {
+      const d = (typeof currentData === "object" && currentData) ? currentData : {};
+      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
+      const unitVal = document.getElementById("unitSelect")?.value || "m2";
+      const areaM2 = unitVal === "tumbak" ? areaVal * 14 : areaVal;
+      const altSel = document.getElementById("altitudeSelect");
+      const altLabel = altSel?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
+      const extraGps = {};
+      if (window._lastElevationMdpl !== undefined && window._lastElevationMdpl !== null) {
+        extraGps.ketinggianMdpl = window._lastElevationMdpl;
+      }
+      if (window._lastGpsCoords) {
+        extraGps.koordinatGps = window._lastGpsCoords;
+      }
+      if (window._lastGpsAccuracy !== undefined && window._lastGpsAccuracy !== null) {
+        extraGps.akurasiGpsMeter = window._lastGpsAccuracy;
+      }
+      return {
+        ...d,
+        ketinggianDaerah: altLabel,
+        ...extraGps,
+        pengaturanLahan: {
+          luasLahan: `${areaVal} ${unitVal}`,
+          luasLahanM2: areaM2,
+          teksturTanah: document.getElementById("soilTypeSelect")?.value || "lempung",
+          ketinggianDaerah: altLabel,
+          ...extraGps,
+          faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
+          targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
+        }
+      };
+    }
+
     function updateUI(d) {
       if (!d || d.ph === undefined) return;
       currentData = { ...currentData, ...d };
@@ -936,9 +975,12 @@
               catatan: "Aman untuk semua jenis tanaman pangan, hortikultura, dan perkebunan."
             });
           }
-          const nLow = (d.n || "").toLowerCase().includes("rendah");
-          const pLow = (d.p || "").toLowerCase().includes("rendah");
-          const kLow = (d.k || "").toLowerCase().includes("rendah");
+          const nStrLow = String(currentData.n ?? "").toLowerCase();
+          const pStrLow = String(currentData.p ?? "").toLowerCase();
+          const kStrLow = String(currentData.k ?? "").toLowerCase();
+          const nLow = nStrLow.includes("rendah") || nStrLow.includes("kurang");
+          const pLow = pStrLow.includes("rendah") || pStrLow.includes("kurang");
+          const kLow = kStrLow.includes("rendah") || kStrLow.includes("kurang");
           if (nLow && pLow && kLow) {
             prods.push({
               name: "NPK Phonska 15-15-15 (Petrokimia Gresik)",
@@ -1075,7 +1117,10 @@
       }
 
       // NPK bars
-      const mapPct = v => v === "Tinggi" ? 82 : v === "Kurang" ? 28 : 60;
+      const mapPct = v => {
+        const s = String(v || "").toLowerCase();
+        return s.includes("tinggi") ? 82 : (s.includes("kurang") || s.includes("rendah")) ? 28 : 60;
+      };
       const nStr = currentData.n || "Cukup", pStr = currentData.p || "Sedang", kStr = currentData.k || "Tinggi";
       document.getElementById("nLabel").textContent = nStr;
       document.getElementById("pLabel").textContent = pStr;
@@ -1087,7 +1132,7 @@
       // Health score
       let score = 95 - Math.abs(ph - 6.5) * 15;
       if (moist < 40 || moist > 85) score -= 12;
-      if (nStr === "Kurang") score -= 15;
+      if (["kurang", "rendah"].some(k => String(nStr).toLowerCase().includes(k))) score -= 15;
       score = Math.max(15, Math.min(98, Math.round(score)));
       document.getElementById("healthScoreVal").textContent = score;
       document.getElementById("healthLabel").textContent = score >= 80 ? "Sangat Subur" : score >= 55 ? "Cukup Baik" : "Perlu Perawatan";
@@ -1151,16 +1196,37 @@
         }).join("");
       };
 
-      renderCrops(matches);
-      if (!window._aiCropsFetched) {
-        window._aiCropsFetched = true;
-        fetch("/api/agent", {
+      if (window._aiCropsFetched && Array.isArray(window._aiCropList) && window._aiCropList.length) {
+        renderCrops(window._aiCropList);
+      } else {
+        renderCrops(matches);
+      }
+
+      const cropSig = `${currentData.petak || ""}|${nStr}|${pStr}|${kStr}|${altitude}`;
+      const phShifted = window._lastAiCropPh === undefined || Math.abs(ph - window._lastAiCropPh) >= 0.3;
+      const shouldFetchAi = (!window._aiCropsFetched && !window._aiCropsFetching) ||
+        (cropSig !== window._aiCropSignature) ||
+        (window._aiCropsFetched && phShifted);
+
+      if (shouldFetchAi && (!window._aiCropsFetching || cropSig !== window._aiCropSignature)) {
+        window._aiCropsFetching = true;
+        window._aiCropSignature = cropSig;
+        window._lastAiCropPh = ph;
+        const reqSeq = (window._aiCropReqSeq = (window._aiCropReqSeq || 0) + 1);
+        fetch(getAgentUrl(), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "crops", sensorData: currentData })
+          body: JSON.stringify({ mode: "crops", sensorData: buildAgentSensorData() })
         }).then(r => r.json()).then(res => {
-          if (Array.isArray(res.crops) && res.crops.length) renderCrops(res.crops);
-        }).catch(() => {});
+          if (reqSeq !== window._aiCropReqSeq) return;
+          if (Array.isArray(res.crops) && res.crops.length) {
+            window._aiCropsFetched = true;
+            window._aiCropList = res.crops;
+            renderCrops(res.crops);
+          }
+        }).catch(() => {}).finally(() => {
+          if (reqSeq === window._aiCropReqSeq) window._aiCropsFetching = false;
+        });
       }
 
       // Action plan (from crops.js)
@@ -1183,14 +1249,11 @@
       else fallback = currentData.kelembapan > 80 ? "Saran: Layu padahal tanah basah menandakan akar tergenang. Kurangi air!" : "Saran: Layu karena kurang air. Siram secukupnya pagi/sore.";
       el.textContent = fallback;
 
-      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-        ? "https://sahabat-tani-pro.pages.dev/api/agent"
-        : "/api/agent";
       try {
-        const res = await fetch(AGENT_URL, {
+        const res = await fetch(getAgentUrl(), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "symptom", message: sym, sensorData: currentData })
+          body: JSON.stringify({ mode: "symptom", message: sym, sensorData: buildAgentSensorData() })
         });
         const data = await res.json();
         if (data.reply) el.innerHTML = `<b class="text-emerald-800">Saran SahabaTani:</b> ${data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}`;
@@ -1624,22 +1687,10 @@
       </div>`;
       box.scrollTop = box.scrollHeight;
 
-      const sensorData = {
-        ...currentData,
-        pengaturanLahan: {
-          luasLahan: (document.getElementById("areaInput")?.value || "100") + " " + (document.getElementById("unitSelect")?.value || "m2"),
-          teksturTanah: document.getElementById("soilTypeSelect")?.value || "lempung",
-          ketinggianDaerah: document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0-400 mdpl)",
-          faseTanaman: document.getElementById("phaseSelect")?.value || "vegetatif",
-          targetTanaman: document.getElementById("targetCropSelect")?.value || "Otomatis"
-        }
-      };
+      const sensorData = buildAgentSensorData();
 
-      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-        ? "https://sahabat-tani-pro.pages.dev/api/agent"
-        : "/api/agent";
       try {
-        const res = await fetch(AGENT_URL, {
+        const res = await fetch(getAgentUrl(), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: msg, sensorData, skills: getAiSkills(), history: aiHistory })
@@ -1734,14 +1785,11 @@
       const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
       const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Ketinggian (${altLabel}): Sesuaikan jadwal pemupukan dan varietas ${crop} dengan suhu serta kelembapan wilayah.\n4. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
       box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span>`;
-      const AGENT_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-        ? "https://sahabat-tani-pro.pages.dev/api/agent"
-        : "/api/agent";
       try {
-        const res = await fetch(AGENT_URL, {
+        const res = await fetch(getAgentUrl(), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "guide", message: crop, sensorData: { ...currentData, ketinggianDaerah: altLabel } })
+          body: JSON.stringify({ mode: "guide", message: crop, sensorData: buildAgentSensorData() })
         });
         const data = await res.json();
         if (data.reply) box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b>` + data.reply.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -1756,6 +1804,7 @@
       const applyAltitude = (mdpl, sourceLabel = "") => {
         if (mdpl !== null && mdpl !== undefined && !isNaN(mdpl)) {
           const altRound = Math.round(mdpl);
+          window._lastElevationMdpl = altRound;
           if (sel) sel.value = altRound > 800 ? "tinggi" : altRound >= 400 ? "sedang" : "rendah";
           if (statusEl) {
             statusEl.textContent = `Terdeteksi${sourceLabel}: ±${altRound} mdpl`;
@@ -1770,6 +1819,7 @@
       };
 
       const fetchElevation = async (lat, lon, fallbackAlt = null, sourceLabel = "") => {
+        window._lastGpsCoords = `${lat},${lon}`;
         let mdpl = fallbackAlt;
         try {
           const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`);
@@ -1801,7 +1851,10 @@
       }
       if (btn) { btn.innerHTML = '<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i><span>Mendeteksi...</span>'; lucide.createIcons(); }
       navigator.geolocation.getCurrentPosition(
-        (pos) => fetchElevation(pos.coords.latitude, pos.coords.longitude, pos.coords.altitude),
+        (pos) => {
+          window._lastGpsAccuracy = pos.coords.accuracy ?? null;
+          fetchElevation(pos.coords.latitude, pos.coords.longitude, pos.coords.altitude);
+        },
         () => fallbackByIP(),
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
       );
@@ -2017,17 +2070,38 @@
       const ph = Number(d.ph || 0);
       const moist = Number(d.kelembapan ?? d.moisture ?? 0);
       const temp = Number(d.suhu ?? d.temperature ?? 0);
-      const n = Number(d.nitrogen ?? d.n ?? 0);
-      const p = Number(d.fosfor ?? d.p ?? 0);
-      const k = Number(d.kalium ?? d.k ?? 0);
+      const nNum = Number(d.nitrogen ?? d.n);
+      const pNum = Number(d.fosfor ?? d.p);
+      const kNum = Number(d.kalium ?? d.k);
+      const nLabel = String(d.n || "Cukup");
+      const pLabel = String(d.p || "Sedang");
+      const kLabel = String(d.k || "Tinggi");
+
+      const evalNpkRow = (name, numVal, labelStr, ideal, lowTh, highTh) => {
+        if (Number.isFinite(numVal) && numVal > 0) {
+          return {
+            name,
+            val: `${Math.round(numVal)} mg/kg`,
+            ideal,
+            status: numVal < lowTh ? "Rendah" : numVal > highTh ? "Tinggi" : "Optimal"
+          };
+        }
+        const low = labelStr.toLowerCase();
+        return {
+          name,
+          val: labelStr || "-",
+          ideal,
+          status: !labelStr ? "-" : (low.includes("kurang") || low.includes("rendah")) ? "Rendah" : "Optimal"
+        };
+      };
 
       const rows = [
         { name: "pH Tanah", val: ph ? ph.toFixed(1) : "-", ideal: "6.0 – 7.0", status: !ph ? "-" : ph < 6.0 ? "Asam (Rendah)" : ph > 7.2 ? "Basa (Tinggi)" : "Optimal" },
-        { name: "Kelembapan", val: moist ? moist + "%" : "-", ideal: "45% – 75%", status: !moist ? "-" : moist < 45 ? "Kering (Rendah)" : moist > 75 ? "Basah (Tinggi)" : "Optimal" },
+        { name: "Kelembapan", val: moist ? Math.round(moist) + "%" : "-", ideal: "45% – 75%", status: !moist ? "-" : moist < 45 ? "Kering (Rendah)" : moist > 75 ? "Basah (Tinggi)" : "Optimal" },
         { name: "Suhu Tanah", val: temp ? temp.toFixed(1) + " °C" : "-", ideal: "22 – 30 °C", status: !temp ? "-" : temp < 22 ? "Dingin (Rendah)" : temp > 30 ? "Panas (Tinggi)" : "Optimal" },
-        { name: "Nitrogen (N)", val: n ? n + " mg/kg" : "-", ideal: "40 – 80 mg/kg", status: !n ? "-" : n < 40 ? "Rendah" : n > 80 ? "Tinggi" : "Optimal" },
-        { name: "Fosfor (P)", val: p ? p + " mg/kg" : "-", ideal: "30 – 60 mg/kg", status: !p ? "-" : p < 30 ? "Rendah" : p > 60 ? "Tinggi" : "Optimal" },
-        { name: "Kalium (K)", val: k ? k + " mg/kg" : "-", ideal: "40 – 80 mg/kg", status: !k ? "-" : k < 40 ? "Rendah" : k > 80 ? "Tinggi" : "Optimal" }
+        evalNpkRow("Nitrogen (N)", nNum, nLabel, "40 – 80 mg/kg", 40, 80),
+        evalNpkRow("Fosfor (P)", pNum, pLabel, "30 – 60 mg/kg", 30, 60),
+        evalNpkRow("Kalium (K)", kNum, kLabel, "40 – 80 mg/kg", 40, 80)
       ];
       tbody.innerHTML = rows.map(r => {
         const badge = r.status === "Optimal" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : r.status === "-" ? "bg-stone-50 text-slate-400 border-stone-200" : "bg-amber-50 text-amber-700 border-amber-200";
