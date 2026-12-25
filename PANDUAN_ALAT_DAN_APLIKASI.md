@@ -1,6 +1,6 @@
-# Panduan Alat & Penggunaan Aplikasi Sahabat Tani
+# Panduan Alat & Penggunaan Aplikasi SahabaTani
 
-Dokumen ini menjelaskan cara mengoperasikan perangkat keras **Sahabat Tani Smart Soil Tester (ESP32)** serta panduan lengkap menggunakan aplikasi web **Sahabat Tani**.
+Dokumen ini menjelaskan cara mengoperasikan perangkat keras **SahabaTani Smart Soil Tester (ESP32)** serta panduan lengkap menggunakan aplikasi web **SahabaTani**.
 
 ---
 
@@ -30,7 +30,7 @@ Dokumen ini menjelaskan cara mengoperasikan perangkat keras **Sahabat Tani Smart
 
 ### B. Tab Analisis
 - **Skor Kesehatan Tanah**: Menampilkan skor `0–100` beserta penampang tanah 3D dinamis (tetesan air saat basah, retakan/gelombang panas saat kering).
-- **Analisis Cepat Sahabat Tani**: Ringkasan kondisi tanah saat ini dan saran tindakan awal.
+- **Analisis Cepat SahabaTani**: Ringkasan kondisi tanah saat ini dan saran tindakan awal.
 
 ### C. Tab Rekomendasi
 1. **Rekomendasi Tanaman Cocok**: Menampilkan 3 tanaman paling sesuai berdasarkan **pH tanah** dan **Ketinggian Daerah (MDPL)**.
@@ -46,8 +46,8 @@ Dokumen ini menjelaskan cara mengoperasikan perangkat keras **Sahabat Tani Smart
 - **Tambah & Kelola Petak**: Menambah, mengedit, atau menghapus petak lahan beserta target pH dan luasnya (tersinkronisasi ke alat IoT).
 - **Peta Lahan & Laporan per Petak**: Memantau riwayat pengukuran dan catatan lapangan offline di HP.
 
-### E. Konsultasi Sahabat Tani (Tombol Mengambang)
-- Klik tombol **Tanya Sahabat Tani** untuk berkonsultasi langsung via ketik atau **rekam suara** (mikrofon).
+### E. Konsultasi SahabaTani (Tombol Mengambang)
+- Klik tombol **Tanya SahabaTani** untuk berkonsultasi langsung via ketik atau **rekam suara** (mikrofon).
 - Konsultan otomatis membaca seluruh data sensor, luas lahan, tekstur tanah, fase tanaman, dan ketinggian MDPL Anda.
 
 ### F. Mode Laboratorium (Fitur Advanced)
