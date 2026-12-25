@@ -37,12 +37,9 @@
     <main id="screen-beranda" class="space-y-4 animate-fade">
       <!-- Top Bar -->
       <header class="bg-white/90 backdrop-blur border border-stone-200 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <img src="assets/img/app-logo.png" alt="SahabaTani" class="w-10 h-10 object-contain shrink-0" />
-          <div>
-            <h1 class="text-sm font-extrabold text-emerald-950 leading-tight">SahabaTani</h1>
-            <p class="text-[10px] text-slate-500">Smart Soil Tester</p>
-          </div>
+        <div class="flex flex-col items-start">
+          <img src="assets/img/header-logo.png" alt="SahabaTani" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
+          <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.22em] text-slate-800 uppercase -mt-0.5 pl-0.5">SMART AGRITECH INDONESIA</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <div onclick="switchScreen('analisis')" class="cursor-pointer px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
@@ -168,14 +165,20 @@
 
     <!-- ==================== SCREEN 2: HASIL ANALISIS TANAH ==================== -->
     <main id="screen-analisis" class="hidden space-y-3.5 animate-fade">
-      <div class="flex items-center gap-2 pt-1">
-        <button onclick="switchScreen('beranda')" class="p-1.5 rounded-xl bg-white border border-stone-200 text-slate-600">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        </button>
-        <div>
-          <h2 class="text-sm font-extrabold text-slate-900">Hasil Analisis Tanah</h2>
-          <p id="activePlotSub" class="text-[11px] text-slate-500">Petak Utara</p>
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchScreen('beranda')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 text-slate-600 hover:bg-emerald-50 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Hasil Analisis Tanah</h2>
+            <p id="activePlotSub" class="text-[11px] text-slate-500">Petak Utara</p>
+          </div>
         </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Sensor Real-Time
+        </span>
       </div>
 
       <!-- Skor Kesehatan Tanah + Dynamic 3D Soil Cross-Section -->
@@ -429,41 +432,41 @@
         <div class="md:col-span-6 space-y-4">
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
             <p class="text-xs font-bold text-slate-800">Pengaturan Lahan &amp; Fase Tanaman</p>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[10px] text-slate-500 mb-0.5">Luas Lahan</label>
-                <div class="flex gap-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
+                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="maximize-2" class="w-3 h-3 text-emerald-600"></i> Luas Lahan</label>
+                <div class="flex gap-1.5">
                   <input id="areaInput" type="number" min="1" value="100" onchange="updateUI(currentData)"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800" />
-                  <select id="unitSelect" onchange="updateUI(currentData)" class="bg-stone-50 border border-stone-300 rounded-lg px-1.5 py-1 text-[11px] font-bold">
+                    class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none" />
+                  <select id="unitSelect" onchange="updateUI(currentData)" class="bg-white border border-stone-200 rounded-xl px-2 py-1.5 text-[11px] font-bold text-slate-700">
                     <option value="m2">m²</option>
                     <option value="tumbak">Tumbak</option>
                   </select>
                 </div>
               </div>
-              <div>
-                <label class="block text-[10px] text-slate-500 mb-0.5">Tekstur Tanah</label>
-                <select id="soilTypeSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                  <option value="pasir">Berpasir (0.7×)</option>
+              <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
+                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 mb-1"><i data-lucide="layers" class="w-3 h-3 text-emerald-600"></i> Tekstur Tanah</label>
+                <select id="soilTypeSelect" onchange="updateUI(currentData)" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                  <option value="pasir">Berpasir (0.7×</option>
                   <option value="lempung" selected>Lempung (1.0×)</option>
                   <option value="liat">Liat (1.3×)</option>
                   <option value="gambut">Gambut (1.6×)</option>
                 </select>
               </div>
             </div>
-            <div>
-              <div class="flex items-center justify-between mb-0.5">
-                <label class="block text-[10px] text-slate-500">Ketinggian Daerah (mdpl)</label>
-                <button type="button" id="btnDetectAlt" onclick="detectAltitudeFromGPS()" class="text-[10px] font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+            <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-2.5 focus-within:border-emerald-500 focus-within:bg-white transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500"><i data-lucide="mountain" class="w-3 h-3 text-emerald-600"></i> Ketinggian Daerah (mdpl)</label>
+                <button type="button" id="btnDetectAlt" onclick="detectAltitudeFromGPS()" class="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-emerald-700 flex items-center gap-1 transition-colors">
                   <i data-lucide="map-pin" class="w-3 h-3"></i><span>Deteksi GPS HP</span>
                 </button>
               </div>
-              <select id="altitudeSelect" onchange="updateUI(currentData)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+              <select id="altitudeSelect" onchange="updateUI(currentData)" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800">
                 <option value="rendah" selected>Dataran Rendah (0–400 mdpl)</option>
                 <option value="sedang">Dataran Menengah (400–800 mdpl)</option>
                 <option value="tinggi">Dataran Tinggi (&gt;800 mdpl)</option>
               </select>
-              <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-0.5 font-medium"></p>
+              <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-1 font-semibold"></p>
             </div>
             <div>
               <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
@@ -595,9 +598,9 @@
     <!-- ==================== SCREEN 4: RIWAYAT & PETAK ==================== -->
     <main id="screen-riwayat" class="hidden space-y-4 animate-fade">
       <!-- Top Header Bar -->
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5">
-          <button onclick="switchScreen('beranda')" class="p-1.5 rounded-xl bg-stone-50 border border-stone-200 text-slate-600 hover:bg-emerald-50">
+          <button onclick="switchScreen('beranda')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 text-slate-600 hover:bg-emerald-50 transition-colors">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
           <div>
@@ -610,7 +613,7 @@
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             Sinkron ke Alat: Aktif
           </span>
-          <button id="clearLogBtn" class="px-2.5 py-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition-all">Bersihkan Riwayat</button>
+          <button id="clearLogBtn" class="px-2.5 py-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold inline-flex items-center gap-1 transition-all"><i data-lucide="trash-2" class="w-3 h-3"></i> Bersihkan</button>
         </div>
       </div>
 
@@ -618,22 +621,22 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
         <!-- Left Column (6 cols): Kelola Daftar Petak + Peta Lahan Interaktif -->
         <div class="md:col-span-6 space-y-4">
-          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
-            <p class="text-xs font-bold text-emerald-800">Kelola Daftar Petak (Sinkron ke Alat)</p>
-            <div class="flex gap-2">
+          <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs space-y-3">
+            <p class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i> Kelola Daftar Petak (Sinkron ke Alat)</p>
+            <div class="flex flex-wrap sm:flex-nowrap gap-2 bg-stone-50/80 border border-stone-200 rounded-2xl p-2">
               <input id="newPlotName" type="text" placeholder="Nama petak..."
-                class="min-w-0 flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800" />
+                class="min-w-0 flex-1 bg-white border border-stone-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
               <input id="newPlotArea" type="number" min="1" value="100" placeholder="m²"
-                class="w-20 bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-center" />
-              <button onclick="addPlotToConfig()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shrink-0">+ Tambah</button>
+                class="w-20 bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-center focus:outline-none focus:border-emerald-500" />
+              <button onclick="addPlotToConfig()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shrink-0 transition-colors">+ Tambah</button>
             </div>
             <div id="plotConfigList" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <!-- Peta Lahan (Color-coded pH Map + Legend) -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5 relative overflow-hidden">
+          <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs space-y-2.5 relative overflow-hidden">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-slate-800">Peta Lahan</p>
+              <p class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 text-emerald-600"></i> Peta Lahan</p>
               <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Citra Satelit &amp; Sensor IoT Aktif
               </span>
@@ -681,7 +684,7 @@
           <p class="text-[11px] text-slate-500">Kalibrasi sensor, manajemen sampel resmi, baku mutu, &amp; sertifikat uji.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Laporan Lab (PDF)</button>
+          <button onclick="printLabReport()" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Laporan Lab (PDF)</button>
           <button onclick="toggleLabMode()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold border border-stone-200 inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Kunci</button>
         </div>
       </div>
@@ -1838,7 +1841,72 @@
       }
       if (active) {
         localStorage.setItem(LAB_MODE_KEY, "false");
-        applyLabModeUI();
+        window.printLabReport = function() {
+      const d = window.currentData || {};
+      const ph = Number(d.ph || 0);
+      const moist = Number(d.kelembapan ?? d.moisture ?? 0);
+      const temp = Number(d.suhu ?? d.temperature ?? 0);
+      const n = Number(d.nitrogen ?? d.n ?? 0);
+      const p = Number(d.fosfor ?? d.p ?? 0);
+      const k = Number(d.kalium ?? d.k ?? 0);
+      const farmer = document.getElementById("labSampleFarmer")?.value.trim() || "Petani / Pemilik Lahan";
+      const plot = document.getElementById("labSamplePlot")?.value.trim() || (d.petak || "Petak Utama");
+      const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
+      const calRaw = localStorage.getItem(LAB_CAL_KEY);
+      const calText = calRaw ? `Terkalibrasi (${JSON.parse(calRaw).time})` : "Belum Dikalibrasi";
+      const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+      const code = `LAB-${new Date().toISOString().slice(0,10).replace(/-/g,"")}-001`;
+      const rows = [
+        ["pH Tanah", ph ? ph.toFixed(1) : "-", "6.0 – 7.0", !ph ? "-" : ph < 6.0 ? "Asam (Rendah)" : ph > 7.2 ? "Basa (Tinggi)" : "Optimal"],
+        ["Kelembapan Tanah", moist ? moist + "%" : "-", "45% – 75%", !moist ? "-" : moist < 45 ? "Kering" : moist > 75 ? "Basah" : "Optimal"],
+        ["Suhu Tanah", temp ? temp.toFixed(1) + " °C" : "-", "22 – 30 °C", !temp ? "-" : temp < 22 ? "Dingin" : temp > 30 ? "Panas" : "Optimal"],
+        ["Nitrogen (N)", n ? n + " mg/kg" : "-", "40 – 80 mg/kg", !n ? "-" : n < 40 ? "Rendah" : n > 80 ? "Tinggi" : "Optimal"],
+        ["Fosfor (P)", p ? p + " mg/kg" : "-", "30 – 60 mg/kg", !p ? "-" : p < 30 ? "Rendah" : p > 60 ? "Tinggi" : "Optimal"],
+        ["Kalium (K)", k ? k + " mg/kg" : "-", "40 – 80 mg/kg", !k ? "-" : k < 40 ? "Rendah" : k > 80 ? "Tinggi" : "Optimal"]
+      ];
+      const saran = ph && ph < 6.0 ? "Tanah bersifat asam; disarankan pemberian Kapur Dolomit sebelum pemupukan dasar." : ph > 7.2 ? "Tanah bersifat basa; disarankan penambahan bahan organik/kompos matang." : "Kondisi pH tanah optimal; lanjutkan pemupukan berimbang sesuai fase tanaman.";
+
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) { alert("Izinkan pop-up browser untuk mencetak laporan PDF."); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>Laporan Hasil Uji Lab - ${code}</title>
+        <style>
+          @page { size: A4; margin: 18mm; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; line-height: 1.5; margin: 0; padding: 20px; }
+          .kop { border-bottom: 3px solid #065f46; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .kop h1 { margin: 0; font-size: 20px; color: #065f46; letter-spacing: 0.5px; }
+          .kop p { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+          .title { text-align: center; margin: 14px 0 18px; }
+          .title h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+          .title span { font-size: 11px; color: #475569; }
+          .meta { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .meta td { padding: 4px 8px; }
+          .data { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .data th, .data td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+          .data th { background: #ecfdf5; color: #065f46; font-weight: 700; }
+          .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font-size: 12px; margin-bottom: 28px; }
+          .sign { display: flex; justify-content: flex-end; margin-top: 30px; font-size: 12px; text-align: center; }
+        </style></head><body>
+        <div class="kop">
+          <div><h1>SAHABATANI</h1><p>SMART AGRITECH INDONESIA • Laboratorium Tanah Digital</p></div>
+          <div style="text-align:right;font-size:11px;color:#475569;">No. Dokumen: <b>${code}</b><br/>Tanggal: ${nowStr}</div>
+        </div>
+        <div class="title"><h2>Sertifikat Hasil Uji Tanah</h2><span>Evaluasi Parameter Fisik &amp; Kimia Tanah Pertanian</span></div>
+        <table class="meta">
+          <tr><td width="22%"><b>Nama Pemilik</b></td><td width="28%">: ${farmer}</td><td width="22%"><b>Ketinggian</b></td><td>: ${altLabel}</td></tr>
+          <tr><td><b>Lokasi / Petak</b></td><td>: ${plot}</td><td><b>Status Alat</b></td><td>: ${calText}</td></tr>
+        </table>
+        <table class="data">
+          <thead><tr><th>Parameter Uji</th><th>Hasil Pengukuran</th><th>Baku Mutu Ideal</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>
+        </table>
+        <div class="box"><b>Kesimpulan &amp; Rekomendasi Agronomi:</b><br/>${saran}</div>
+        <div class="sign"><div>${nowStr}<br/>Analis / Konsultan SahabaTani<br/><br/><br/><b>( _______________________ )</b></div></div>
+        <script>window.onload = () => { window.print(); };<\/script>
+      </body></html>`);
+      win.document.close();
+    };
+
+    applyLabModeUI();
         if (document.getElementById("screen-lab") && !document.getElementById("screen-lab").classList.contains("hidden")) {
           switchScreen("beranda");
         }
@@ -1847,7 +1915,72 @@
       const pin = prompt("Masukkan PIN Mode Laboratorium (Default: 2026):");
       if (pin === "2026") {
         localStorage.setItem(LAB_MODE_KEY, "true");
-        applyLabModeUI();
+        window.printLabReport = function() {
+      const d = window.currentData || {};
+      const ph = Number(d.ph || 0);
+      const moist = Number(d.kelembapan ?? d.moisture ?? 0);
+      const temp = Number(d.suhu ?? d.temperature ?? 0);
+      const n = Number(d.nitrogen ?? d.n ?? 0);
+      const p = Number(d.fosfor ?? d.p ?? 0);
+      const k = Number(d.kalium ?? d.k ?? 0);
+      const farmer = document.getElementById("labSampleFarmer")?.value.trim() || "Petani / Pemilik Lahan";
+      const plot = document.getElementById("labSamplePlot")?.value.trim() || (d.petak || "Petak Utama");
+      const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
+      const calRaw = localStorage.getItem(LAB_CAL_KEY);
+      const calText = calRaw ? `Terkalibrasi (${JSON.parse(calRaw).time})` : "Belum Dikalibrasi";
+      const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+      const code = `LAB-${new Date().toISOString().slice(0,10).replace(/-/g,"")}-001`;
+      const rows = [
+        ["pH Tanah", ph ? ph.toFixed(1) : "-", "6.0 – 7.0", !ph ? "-" : ph < 6.0 ? "Asam (Rendah)" : ph > 7.2 ? "Basa (Tinggi)" : "Optimal"],
+        ["Kelembapan Tanah", moist ? moist + "%" : "-", "45% – 75%", !moist ? "-" : moist < 45 ? "Kering" : moist > 75 ? "Basah" : "Optimal"],
+        ["Suhu Tanah", temp ? temp.toFixed(1) + " °C" : "-", "22 – 30 °C", !temp ? "-" : temp < 22 ? "Dingin" : temp > 30 ? "Panas" : "Optimal"],
+        ["Nitrogen (N)", n ? n + " mg/kg" : "-", "40 – 80 mg/kg", !n ? "-" : n < 40 ? "Rendah" : n > 80 ? "Tinggi" : "Optimal"],
+        ["Fosfor (P)", p ? p + " mg/kg" : "-", "30 – 60 mg/kg", !p ? "-" : p < 30 ? "Rendah" : p > 60 ? "Tinggi" : "Optimal"],
+        ["Kalium (K)", k ? k + " mg/kg" : "-", "40 – 80 mg/kg", !k ? "-" : k < 40 ? "Rendah" : k > 80 ? "Tinggi" : "Optimal"]
+      ];
+      const saran = ph && ph < 6.0 ? "Tanah bersifat asam; disarankan pemberian Kapur Dolomit sebelum pemupukan dasar." : ph > 7.2 ? "Tanah bersifat basa; disarankan penambahan bahan organik/kompos matang." : "Kondisi pH tanah optimal; lanjutkan pemupukan berimbang sesuai fase tanaman.";
+
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) { alert("Izinkan pop-up browser untuk mencetak laporan PDF."); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>Laporan Hasil Uji Lab - ${code}</title>
+        <style>
+          @page { size: A4; margin: 18mm; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; line-height: 1.5; margin: 0; padding: 20px; }
+          .kop { border-bottom: 3px solid #065f46; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .kop h1 { margin: 0; font-size: 20px; color: #065f46; letter-spacing: 0.5px; }
+          .kop p { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+          .title { text-align: center; margin: 14px 0 18px; }
+          .title h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+          .title span { font-size: 11px; color: #475569; }
+          .meta { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .meta td { padding: 4px 8px; }
+          .data { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .data th, .data td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+          .data th { background: #ecfdf5; color: #065f46; font-weight: 700; }
+          .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font-size: 12px; margin-bottom: 28px; }
+          .sign { display: flex; justify-content: flex-end; margin-top: 30px; font-size: 12px; text-align: center; }
+        </style></head><body>
+        <div class="kop">
+          <div><h1>SAHABATANI</h1><p>SMART AGRITECH INDONESIA • Laboratorium Tanah Digital</p></div>
+          <div style="text-align:right;font-size:11px;color:#475569;">No. Dokumen: <b>${code}</b><br/>Tanggal: ${nowStr}</div>
+        </div>
+        <div class="title"><h2>Sertifikat Hasil Uji Tanah</h2><span>Evaluasi Parameter Fisik &amp; Kimia Tanah Pertanian</span></div>
+        <table class="meta">
+          <tr><td width="22%"><b>Nama Pemilik</b></td><td width="28%">: ${farmer}</td><td width="22%"><b>Ketinggian</b></td><td>: ${altLabel}</td></tr>
+          <tr><td><b>Lokasi / Petak</b></td><td>: ${plot}</td><td><b>Status Alat</b></td><td>: ${calText}</td></tr>
+        </table>
+        <table class="data">
+          <thead><tr><th>Parameter Uji</th><th>Hasil Pengukuran</th><th>Baku Mutu Ideal</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>
+        </table>
+        <div class="box"><b>Kesimpulan &amp; Rekomendasi Agronomi:</b><br/>${saran}</div>
+        <div class="sign"><div>${nowStr}<br/>Analis / Konsultan SahabaTani<br/><br/><br/><b>( _______________________ )</b></div></div>
+        <script>window.onload = () => { window.print(); };<\/script>
+      </body></html>`);
+      win.document.close();
+    };
+
+    applyLabModeUI();
         switchScreen("lab");
       } else if (pin !== null) {
         alert("PIN salah. Akses Mode Laboratorium ditolak.");
@@ -1969,6 +2102,71 @@
         <p>Selisih pH: <b>${dPh > 0 ? "+" + dPh : dPh}</b> (${a.ph.toFixed(1)} → ${b.ph.toFixed(1)})</p>
         <p>Selisih Kelembapan: <b>${dMoist > 0 ? "+" + dMoist : dMoist}%</b> (${a.moist}% → ${b.moist}%)</p>
       `;
+    };
+
+    window.printLabReport = function() {
+      const d = window.currentData || {};
+      const ph = Number(d.ph || 0);
+      const moist = Number(d.kelembapan ?? d.moisture ?? 0);
+      const temp = Number(d.suhu ?? d.temperature ?? 0);
+      const n = Number(d.nitrogen ?? d.n ?? 0);
+      const p = Number(d.fosfor ?? d.p ?? 0);
+      const k = Number(d.kalium ?? d.k ?? 0);
+      const farmer = document.getElementById("labSampleFarmer")?.value.trim() || "Petani / Pemilik Lahan";
+      const plot = document.getElementById("labSamplePlot")?.value.trim() || (d.petak || "Petak Utama");
+      const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
+      const calRaw = localStorage.getItem(LAB_CAL_KEY);
+      const calText = calRaw ? `Terkalibrasi (${JSON.parse(calRaw).time})` : "Belum Dikalibrasi";
+      const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+      const code = `LAB-${new Date().toISOString().slice(0,10).replace(/-/g,"")}-001`;
+      const rows = [
+        ["pH Tanah", ph ? ph.toFixed(1) : "-", "6.0 – 7.0", !ph ? "-" : ph < 6.0 ? "Asam (Rendah)" : ph > 7.2 ? "Basa (Tinggi)" : "Optimal"],
+        ["Kelembapan Tanah", moist ? moist + "%" : "-", "45% – 75%", !moist ? "-" : moist < 45 ? "Kering" : moist > 75 ? "Basah" : "Optimal"],
+        ["Suhu Tanah", temp ? temp.toFixed(1) + " °C" : "-", "22 – 30 °C", !temp ? "-" : temp < 22 ? "Dingin" : temp > 30 ? "Panas" : "Optimal"],
+        ["Nitrogen (N)", n ? n + " mg/kg" : "-", "40 – 80 mg/kg", !n ? "-" : n < 40 ? "Rendah" : n > 80 ? "Tinggi" : "Optimal"],
+        ["Fosfor (P)", p ? p + " mg/kg" : "-", "30 – 60 mg/kg", !p ? "-" : p < 30 ? "Rendah" : p > 60 ? "Tinggi" : "Optimal"],
+        ["Kalium (K)", k ? k + " mg/kg" : "-", "40 – 80 mg/kg", !k ? "-" : k < 40 ? "Rendah" : k > 80 ? "Tinggi" : "Optimal"]
+      ];
+      const saran = ph && ph < 6.0 ? "Tanah bersifat asam; disarankan pemberian Kapur Dolomit sebelum pemupukan dasar." : ph > 7.2 ? "Tanah bersifat basa; disarankan penambahan bahan organik/kompos matang." : "Kondisi pH tanah optimal; lanjutkan pemupukan berimbang sesuai fase tanaman.";
+
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) { alert("Izinkan pop-up browser untuk mencetak laporan PDF."); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>Laporan Hasil Uji Lab - ${code}</title>
+        <style>
+          @page { size: A4; margin: 18mm; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; line-height: 1.5; margin: 0; padding: 20px; }
+          .kop { border-bottom: 3px solid #065f46; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .kop h1 { margin: 0; font-size: 20px; color: #065f46; letter-spacing: 0.5px; }
+          .kop p { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+          .title { text-align: center; margin: 14px 0 18px; }
+          .title h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+          .title span { font-size: 11px; color: #475569; }
+          .meta { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .meta td { padding: 4px 8px; }
+          .data { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+          .data th, .data td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+          .data th { background: #ecfdf5; color: #065f46; font-weight: 700; }
+          .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font-size: 12px; margin-bottom: 28px; }
+          .sign { display: flex; justify-content: flex-end; margin-top: 30px; font-size: 12px; text-align: center; }
+        </style></head><body>
+        <div class="kop">
+          <div><h1>SAHABATANI</h1><p>SMART AGRITECH INDONESIA • Laboratorium Tanah Digital</p></div>
+          <div style="text-align:right;font-size:11px;color:#475569;">No. Dokumen: <b>${code}</b><br/>Tanggal: ${nowStr}</div>
+        </div>
+        <div class="title"><h2>Sertifikat Hasil Uji Tanah</h2><span>Evaluasi Parameter Fisik &amp; Kimia Tanah Pertanian</span></div>
+        <table class="meta">
+          <tr><td width="22%"><b>Nama Pemilik</b></td><td width="28%">: ${farmer}</td><td width="22%"><b>Ketinggian</b></td><td>: ${altLabel}</td></tr>
+          <tr><td><b>Lokasi / Petak</b></td><td>: ${plot}</td><td><b>Status Alat</b></td><td>: ${calText}</td></tr>
+        </table>
+        <table class="data">
+          <thead><tr><th>Parameter Uji</th><th>Hasil Pengukuran</th><th>Baku Mutu Ideal</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>
+        </table>
+        <div class="box"><b>Kesimpulan &amp; Rekomendasi Agronomi:</b><br/>${saran}</div>
+        <div class="sign"><div>${nowStr}<br/>Analis / Konsultan SahabaTani<br/><br/><br/><b>( _______________________ )</b></div></div>
+        <script>window.onload = () => { window.print(); };<\/script>
+      </body></html>`);
+      win.document.close();
     };
 
     applyLabModeUI();
