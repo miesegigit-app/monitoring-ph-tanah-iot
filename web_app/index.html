@@ -540,6 +540,24 @@
             </div>
             <p id="symptomResult" class="hidden text-[11px] bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-slate-700"></p>
           </div>
+
+          <!-- Panduan Semprot Hama & Rotasi Anti-Resistensi -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">Panduan Semprot &amp; Anti-Resistensi Hama</p>
+                <p class="text-[10px] text-slate-400">Rotasi bahan aktif otomatis agar hama tidak kebal</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Rotasi IRAC/FRAC</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="recommendSpray('ulat')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Ulat / Lubang</button>
+              <button onclick="recommendSpray('kutu')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Kutu / Keriting</button>
+              <button onclick="recommendSpray('jamur')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Jamur / Bercak</button>
+              <button onclick="recommendSpray('wereng')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Wereng / Batang</button>
+            </div>
+            <div id="sprayResultBox" class="hidden p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2"></div>
+          </div>
         </div>
 
         <!-- Right Column (6 cols): Rekomendasi Produk Nyata + Panduan Pemupukan -->
@@ -1943,6 +1961,76 @@
     };
 
     applyLabModeUI();
+
+    // ==================== PANDUAN SEMPROT & ROTASI ANTI-RESISTENSI ====================
+    const SPRAY_LOG_KEY = "sahabat_tani_spray_log";
+    const SPRAY_DB = {
+      ulat: [
+        { name: "Emamektin Benzoat", group: "IRAC 6", dose: "10–15 ml / 16L", note: "Efektif untuk ulat grayak & penggulung daun." },
+        { name: "Klorantraniliprol", group: "IRAC 28", dose: "10–12 ml / 16L", note: "Rotasi aman, bekerja cepat melumpuhkan ulat." },
+        { name: "Spinetoram", group: "IRAC 5", dose: "8–12 ml / 16L", note: "Alternatif rotasi jika ulat mulai kebal." }
+      ],
+      kutu: [
+        { name: "Abamektin", group: "IRAC 6", dose: "10–15 ml / 16L", note: "Untuk thrips, kutu daun & daun keriting." },
+        { name: "Imidakloprid", group: "IRAC 4A", dose: "10–15 g / 16L", note: "Sistemik, merusak sistem saraf kutu pengisap." },
+        { name: "Ekstrak Mimba (Nabati)", group: "Organik", dose: "30–50 ml / 16L", note: "Aman menjelang panen & memutus siklus kebal." }
+      ],
+      jamur: [
+        { name: "Mankozeb", group: "FRAC M03", dose: "20–30 g / 16L", note: "Fungisida kontak pelindung bercak daun." },
+        { name: "Azoksistrobin", group: "FRAC 11", dose: "10–15 ml / 16L", note: "Sistemik untuk busuk daun & embun tepung." },
+        { name: "Tembaga Hidroksida", group: "FRAC M01", dose: "20–25 g / 16L", note: "Rotasi ampuh saat kelembapan tinggi (>80%)." }
+      ],
+      wereng: [
+        { name: "Buprofezin", group: "IRAC 16", dose: "15–20 g / 16L", note: "Menghambat pergantian kulit nimfa wereng." },
+        { name: "Pimetrozin", group: "IRAC 9B", dose: "10–15 g / 16L", note: "Menghentikan aktivitas makan wereng seketika." },
+        { name: "Dinotefuran", group: "IRAC 4A", dose: "10–15 g / 16L", note: "Rotasi cepat untuk serangan wereng dewasa." }
+      ]
+    };
+
+    window.recommendSpray = function(pest) {
+      const box = document.getElementById("sprayResultBox");
+      if (!box) return;
+      box.classList.remove("hidden");
+      const plot = window.currentData?.petak || "Petak Utama";
+      const areaVal = Math.max(1, Number(document.getElementById("areaInput")?.value) || 100);
+      const unitVal = document.getElementById("unitSelect")?.value || "m2";
+      const areaM2 = unitVal === "tumbak" ? areaVal * 14 : areaVal;
+      const tanks = Math.max(1, Math.ceil(areaM2 / 350));
+
+      const logs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
+      const lastForPest = logs.find(l => l.plot === plot && l.pest === pest);
+      const blockedGroups = logs.filter(l => l.plot === plot && l.pest === pest && l.failed).map(l => l.group);
+
+      const options = SPRAY_DB[pest] || SPRAY_DB.ulat;
+      let chosen = options.find(o => (!lastForPest || o.group !== lastForPest.group) && !blockedGroups.includes(o.group)) || options[0];
+
+      const warnHtml = lastForPest
+        ? `<p class="text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200"><b>Rotasi Aktif:</b> Sebelumnya di <b>${plot}</b> memakai <b>${lastForPest.name} (${lastForPest.group})</b>. Diganti otomatis ke grup lain agar hama tidak kebal.</p>`
+        : "";
+
+      box.innerHTML = `
+        ${warnHtml}
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-emerald-900 text-sm">${chosen.name} <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${chosen.group}</span></p>
+            <p class="text-[11px] text-slate-600">Takaran: <b>${chosen.dose}</b> • Kebutuhan: <b>±${tanks} tangki (16L)</b> untuk ${areaM2} m²</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${chosen.note} Semprot pagi (06.00–09.00) atau sore.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="logSpray('${pest}','${chosen.name}','${chosen.group}',false)" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold">Catat Sudah Semprot</button>
+          <button onclick="logSpray('${pest}','${chosen.name}','${chosen.group}',true)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Masih Membandel (Ganti Obat)</button>
+        </div>
+      `;
+    };
+
+    window.logSpray = function(pest, name, group, failed) {
+      const plot = window.currentData?.petak || "Petak Utama";
+      const logs = JSON.parse(localStorage.getItem(SPRAY_LOG_KEY) || "[]");
+      logs.unshift({ plot, pest, name, group, failed, time: new Date().toLocaleString("id-ID") });
+      localStorage.setItem(SPRAY_LOG_KEY, JSON.stringify(logs.slice(0, 30)));
+      window.recommendSpray(pest);
+    };
 
     window.addEventListener("load", () => {
       if (typeof window.detectAltitudeFromGPS === "function") window.detectAltitudeFromGPS();
