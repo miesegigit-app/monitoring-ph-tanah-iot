@@ -551,14 +551,14 @@
               <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Rotasi IRAC/FRAC</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button onclick="recommendSpray('ulat')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Ulat / Lubang</button>
-              <button onclick="recommendSpray('kutu')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Kutu / Keriting</button>
-              <button onclick="recommendSpray('jamur')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Jamur / Bercak</button>
-              <button onclick="recommendSpray('wereng')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Wereng / Batang</button>
-              <button onclick="recommendSpray('tungau')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Tungau / Perak</button>
-              <button onclick="recommendSpray('lalat')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Lalat Buah</button>
-              <button onclick="recommendSpray('bakteri')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Layu Bakteri</button>
-              <button onclick="recommendSpray('keong')" class="p-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700">Keong / Siput</button>
+              <button onclick="recommendSpray('ulat')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-ulat.png" alt="Ulat" class="w-10 h-10 mb-1 object-contain" /><span>Ulat / Lubang</span></button>
+              <button onclick="recommendSpray('kutu')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-kutu.png" alt="Kutu" class="w-10 h-10 mb-1 object-contain" /><span>Kutu / Keriting</span></button>
+              <button onclick="recommendSpray('jamur')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-jamur.png" alt="Jamur" class="w-10 h-10 mb-1 object-contain" /><span>Jamur / Bercak</span></button>
+              <button onclick="recommendSpray('wereng')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-wereng.png" alt="Wereng" class="w-10 h-10 mb-1 object-contain" /><span>Wereng / Batang</span></button>
+              <button onclick="recommendSpray('tungau')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-tungau.png" alt="Tungau" class="w-10 h-10 mb-1 object-contain" /><span>Tungau / Perak</span></button>
+              <button onclick="recommendSpray('lalat')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-lalat.png" alt="Lalat Buah" class="w-10 h-10 mb-1 object-contain" /><span>Lalat Buah</span></button>
+              <button onclick="recommendSpray('bakteri')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-bakteri.png" alt="Layu Bakteri" class="w-10 h-10 mb-1 object-contain" /><span>Layu Bakteri</span></button>
+              <button onclick="recommendSpray('keong')" class="flex flex-col items-center p-2.5 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 transition-all"><img src="assets/img/hama-keong.png" alt="Keong" class="w-10 h-10 mb-1 object-contain" /><span>Keong / Siput</span></button>
             </div>
             <div id="sprayResultBox" class="hidden p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2"></div>
           </div>
@@ -1970,44 +1970,44 @@
     const SPRAY_LOG_KEY = "sahabat_tani_spray_log";
     const SPRAY_DB = {
       ulat: [
-        { name: "Emamektin Benzoat", group: "IRAC 6", dose: "10–15 ml / 16L", note: "Efektif untuk ulat grayak & penggulung daun." },
-        { name: "Klorantraniliprol", group: "IRAC 28", dose: "10–12 ml / 16L", note: "Rotasi aman, bekerja cepat melumpuhkan ulat." },
-        { name: "Spinetoram", group: "IRAC 5", dose: "8–12 ml / 16L", note: "Alternatif rotasi jika ulat mulai kebal." }
+        { img: "assets/img/obat-1.png", name: "Proclaim 5 SG (Emamektin Benzoat)", group: "IRAC 6", produsen: "Syngenta Indonesia", komposisi: "Emamektin Benzoat 5% (SG)", dose: "10–15 g / 16L", note: "Efektif untuk ulat grayak & penggulung daun.", manfaat: "Melumpuhkan sistem saraf ulat pemakan daun dalam hitungan jam.", catatan: "Hentikan 7 hari sebelum panen." },
+        { img: "assets/img/obat-2.png", name: "Prevathon 50 SC (Klorantraniliprol)", group: "IRAC 28", produsen: "FMC Agricultural", komposisi: "Klorantraniliprol 50 g/L (SC)", dose: "10–15 ml / 16L", note: "Rotasi aman, bekerja cepat melumpuhkan ulat.", manfaat: "Menghentikan aktivitas makan ulat secara cepat & tahan hujan.", catatan: "Aman untuk musuh alami." },
+        { img: "assets/img/obat-3.png", name: "Endure 120 SC (Spinetoram)", group: "IRAC 5", produsen: "Corteva Agriscience", komposisi: "Spinetoram 120 g/L (SC)", dose: "8–12 ml / 16L", note: "Alternatif rotasi jika ulat mulai kebal.", manfaat: "Mengendalikan ulat & thrips yang sudah resisten.", catatan: "Gunakan maksimal 2x per musim." }
       ],
       kutu: [
-        { name: "Abamektin", group: "IRAC 6", dose: "10–15 ml / 16L", note: "Untuk thrips, kutu daun & daun keriting." },
-        { name: "Imidakloprid", group: "IRAC 4A", dose: "10–15 g / 16L", note: "Sistemik, merusak sistem saraf kutu pengisap." },
-        { name: "Ekstrak Mimba (Nabati)", group: "Organik", dose: "30–50 ml / 16L", note: "Aman menjelang panen & memutus siklus kebal." }
+        { img: "assets/img/obat-4.png", name: "Agrimec 18 EC (Abamektin)", group: "IRAC 6", produsen: "Syngenta Indonesia", komposisi: "Abamektin 18 g/L (EC)", dose: "10–15 ml / 16L", note: "Untuk thrips, kutu daun & daun keriting.", manfaat: "Menembus jaringan daun untuk membasmi kutu & tungau.", catatan: "Semprot bagian bawah daun." },
+        { img: "assets/img/obat-5.png", name: "Confidor 200 SL (Imidakloprid)", group: "IRAC 4A", produsen: "Bayer Indonesia", komposisi: "Imidakloprid 200 g/L (SL)", dose: "10–15 ml / 16L", note: "Sistemik, merusak sistem saraf kutu pengisap.", manfaat: "Melindungi tunas baru dari serangan kutu daun & kutu kebul.", catatan: "Hindari saat lebah aktif." },
+        { img: "assets/img/obat-6.png", name: "Pestisida Nabati Mimba (Azadirachtin)", group: "Organik", produsen: "Produk Hayati Indonesia", komposisi: "Ekstrak Biji Mimba / Azadirachtin", dose: "30–50 ml / 16L", note: "Aman menjelang panen & memutus siklus kebal.", manfaat: "Menghambat nafsu makan & pergantian kulit serangga.", catatan: "Aman untuk panen harian." }
       ],
       jamur: [
-        { name: "Mankozeb", group: "FRAC M03", dose: "20–30 g / 16L", note: "Fungisida kontak pelindung bercak daun." },
-        { name: "Azoksistrobin", group: "FRAC 11", dose: "10–15 ml / 16L", note: "Sistemik untuk busuk daun & embun tepung." },
-        { name: "Tembaga Hidroksida", group: "FRAC M01", dose: "20–25 g / 16L", note: "Rotasi ampuh saat kelembapan tinggi (>80%)." }
+        { img: "assets/img/obat-7.png", name: "Dithane M-45 80 WP (Mankozeb)", group: "FRAC M03", produsen: "Corteva Agriscience", komposisi: "Mankozeb 80% (WP)", dose: "20–30 g / 16L", note: "Fungisida kontak pelindung bercak daun.", manfaat: "Mencegah spora jamur bercak daun & busuk daun berkembang.", catatan: "Semprot merata sebelum hujan." },
+        { img: "assets/img/obat-8.png", name: "Amistartop 325 SC (Azoksistrobin)", group: "FRAC 11", produsen: "Syngenta Indonesia", komposisi: "Azoksistrobin 200 g/L + Difenokonazol 125 g/L", dose: "10–15 ml / 16L", note: "Sistemik untuk busuk daun & embun tepung.", manfaat: "Menyembuhkan infeksi jamur dari dalam jaringan tanaman.", catatan: "Rotasikan dengan FRAC M03." },
+        { img: "assets/img/obat-9.png", name: "Kocide 54 WDG (Tembaga Hidroksida)", group: "FRAC M01", produsen: "Corteva / Kocide", komposisi: "Tembaga Hidroksida 54% (WDG)", dose: "20–25 g / 16L", note: "Rotasi ampuh saat kelembapan tinggi (>80%).", manfaat: "Melindungi daun dari jamur & bakteri sekaligus.", catatan: "Jangan dicampur pupuk daun asam." }
       ],
       wereng: [
-        { name: "Buprofezin", group: "IRAC 16", dose: "15–20 g / 16L", note: "Menghambat pergantian kulit nimfa wereng." },
-        { name: "Pimetrozin", group: "IRAC 9B", dose: "10–15 g / 16L", note: "Menghentikan aktivitas makan wereng seketika." },
-        { name: "Dinotefuran", group: "IRAC 4A", dose: "10–15 g / 16L", note: "Rotasi cepat untuk serangan wereng dewasa." }
+        { img: "assets/img/obat-10.png", name: "Applaud 10 WP (Buprofezin)", group: "IRAC 16", produsen: "Nufarm Indonesia", komposisi: "Buprofezin 10% (WP)", dose: "15–20 g / 16L", note: "Menghambat pergantian kulit nimfa wereng.", manfaat: "Memutus siklus hidup wereng coklat & wereng hijau.", catatan: "Arahkan semprot ke pangkal batang." },
+        { img: "assets/img/obat-11.png", name: "Plenum 50 WG (Pimetrozin)", group: "IRAC 9B", produsen: "Syngenta Indonesia", komposisi: "Pimetrozin 50% (WG)", dose: "10–15 g / 16L", note: "Menghentikan aktivitas makan wereng seketika.", manfaat: "Wereng langsung berhenti mengisap batang padi.", catatan: "Efektif pada populasi awal." },
+        { img: "assets/img/obat-12.png", name: "Oshin 20 WP (Dinotefuran)", group: "IRAC 4A", produsen: "Mitsui / Petrokimia", komposisi: "Dinotefuran 20% (WP)", dose: "10–15 g / 16L", note: "Rotasi cepat untuk serangan wereng dewasa.", manfaat: "Sistemik cepat menjangkau pangkal batang padi.", catatan: "Jaga tinggi air petakan ±3 cm." }
       ],
       tungau: [
-        { name: "Piridaben", group: "IRAC 21A", dose: "10–15 g / 16L", note: "Akarisida kontak untuk tungau merah & kuning." },
-        { name: "Spiromesifen", group: "IRAC 23", dose: "10–15 ml / 16L", note: "Menghambat penetasan telur & nimfa tungau." },
-        { name: "Belerang / Sulfur", group: "Organik", dose: "20–30 g / 16L", note: "Aman untuk rotasi & menekan populasi tungau." }
+        { img: "assets/img/obat-13.png", name: "Samite 135 EC (Piridaben)", group: "IRAC 21A", produsen: "Nissan / Santani", komposisi: "Piridaben 135 g/L (EC)", dose: "10–15 ml / 16L", note: "Akarisida kontak untuk tungau merah & kuning.", manfaat: "Membasmi tungau dewasa & nimfa di balik daun.", catatan: "Basahi permukaan bawah daun." },
+        { img: "assets/img/obat-14.png", name: "Oberon 240 SC (Spiromesifen)", group: "IRAC 23", produsen: "Bayer Indonesia", komposisi: "Spiromesifen 240 g/L (SC)", dose: "10–15 ml / 16L", note: "Menghambat penetasan telur & nimfa tungau.", manfaat: "Memutus generasi telur tungau agar tidak menetas.", catatan: "Sangat baik untuk rotasi." },
+        { img: "assets/img/obat-15.png", name: "Kumulus 80 DF (Belerang)", group: "Organik", produsen: "BASF Indonesia", komposisi: "Belerang / Sulfur 80% (DF)", dose: "20–30 g / 16L", note: "Aman untuk rotasi & menekan populasi tungau.", manfaat: "Menekan tungau sekaligus jamur embun tepung.", catatan: "Hindari semprot saat terik >34°C." }
       ],
       lalat: [
-        { name: "Spinosad + Umpan", group: "IRAC 5", dose: "10–15 ml / 16L", note: "Semprot spot atau umpan lalat buah." },
-        { name: "Metil Eugenol (Perangkap)", group: "Feromon", dose: "2–3 ml / perangkap", note: "Menarik & menangkap lalat jantan tanpa residu." },
-        { name: "Sipermetrin", group: "IRAC 3A", dose: "15–20 ml / 16L", note: "Rotasi kontak cepat untuk populasi tinggi." }
+        { img: "assets/img/obat-16.png", name: "Tracer / Spinosad + Umpan", group: "IRAC 5", produsen: "Corteva Agriscience", komposisi: "Spinosad 120 g/L + Protein Umpan", dose: "10–15 ml / 16L", note: "Semprot spot atau umpan lalat buah.", manfaat: "Menarik & membasmi lalat buah betina sebelum bertelur.", catatan: "Semprot spot di pinggir lahan." },
+        { img: "assets/img/obat-17.png", name: "Petrogenol 800 L (Metil Eugenol)", group: "Feromon", produsen: "Petrokimia Kayaku", komposisi: "Metil Eugenol 800 g/L", dose: "2–3 ml / perangkap", note: "Menarik & menangkap lalat jantan tanpa residu.", manfaat: "Mengurangi perkawinan lalat buah secara alami.", catatan: "Ganti kapas setiap 2–3 minggu." },
+        { img: "assets/img/obat-18.png", name: "Ripcord 5 EC (Sipermetrin)", group: "IRAC 3A", produsen: "BASF Indonesia", komposisi: "Sipermetrin 50 g/L (EC)", dose: "15–20 ml / 16L", note: "Rotasi kontak cepat untuk populasi tinggi.", manfaat: "Knockdown cepat untuk hama terbang.", catatan: "Hentikan 10 hari sebelum panen." }
       ],
       bakteri: [
-        { name: "Streptomisin Sulfat", group: "FRAC 25", dose: "10–15 g / 16L", note: "Bakterisida untuk layu bakteri & kresek." },
-        { name: "Oksitetrasiklin", group: "FRAC 41", dose: "10–15 g / 16L", note: "Rotasi bakterisida untuk busuk lunak." },
-        { name: "Trichoderma / Hayati", group: "Organik", dose: "30–50 g / 16L", note: "Kocor ke akar untuk menekan patogen tanah." }
+        { img: "assets/img/obat-19.png", name: "Agrept 20 WP (Streptomisin Sulfat)", group: "FRAC 25", produsen: "Mastalin / Lokal", komposisi: "Streptomisin Sulfat 20% (WP)", dose: "10–15 g / 16L", note: "Bakterisida untuk layu bakteri & kresek.", manfaat: "Menekan penyebaran bakteri Ralstonia & Xanthomonas.", catatan: "Gunakan sesuai dosis anjuran." },
+        { img: "assets/img/obat-20.png", name: "Bactocyn 150 AL (Oksitetrasiklin)", group: "FRAC 41", produsen: "Sinochem / Lokal", komposisi: "Oksitetrasiklin 150 g/L", dose: "10–15 ml / 16L", note: "Rotasi bakterisida untuk busuk lunak.", manfaat: "Menghentikan pembusukan batang & umbi.", catatan: "Perbaiki drainase lahan." },
+        { img: "assets/img/obat-21.png", name: "Trichoderma Harzianum (Hayati)", group: "Organik", produsen: "Pupuk/Hayati Indonesia", komposisi: "Spora Trichoderma sp. 10^8 CFU/g", dose: "30–50 g / 16L", note: "Kocor ke akar untuk menekan patogen tanah.", manfaat: "Melindungi perakaran dari layu fusarium & bakteri.", catatan: "Jangan dicampur fungisida kimia." }
       ],
       keong: [
-        { name: "Niklosamida", group: "Moluskisida", dose: "15–20 g / 16L", note: "Semprot di petak tergenang untuk keong mas." },
-        { name: "Metaldehida", group: "Moluskisida", dose: "Tabur 1–2 kg / ha", note: "Umpan butiran di pematang sawah/bedengan." },
-        { name: "Saponin / Biji Teh", group: "Organik", dose: "20–30 g / 16L", note: "Ramah lingkungan untuk menekan keong muda." }
+        { img: "assets/img/obat-22.png", name: "Bestnoid 60 WP (Niklosamida)", group: "Moluskisida", produsen: "Santani / Lokal", komposisi: "Niklosamida Etanolamin 60%", dose: "15–20 g / 16L", note: "Semprot di petak tergenang untuk keong mas.", manfaat: "Membasmi keong mas muda & dewasa di sawah.", catatan: "Jaga air sawah tidak mengalir keluar 2 hari." },
+        { img: "assets/img/obat-23.png", name: "Toxiput 5 GR (Metaldehida)", group: "Moluskisida", produsen: "Petrokimia Kayaku", komposisi: "Metaldehida 5% (Butiran)", dose: "Tabur 1–2 kg / ha", note: "Umpan butiran di pematang sawah/bedengan.", manfaat: "Menarik & membasmi keong serta siput darat.", catatan: "Tabur sore hari di tempat lembap." },
+        { img: "assets/img/obat-24.png", name: "Saponin / Bungkil Biji Teh", group: "Organik", produsen: "Produk Organik Indonesia", komposisi: "Saponin Alami 12–15%", dose: "20–30 g / 16L", note: "Ramah lingkungan untuk menekan keong muda.", manfaat: "Membasmi keong tanpa merusak kesuburan tanah.", catatan: "Aman untuk tanaman padi muda." }
       ]
     };
 
@@ -2027,6 +2027,7 @@
 
       const options = SPRAY_DB[pest] || SPRAY_DB.ulat;
       let chosen = options.find(o => (!lastForPest || o.group !== lastForPest.group) && !blockedGroups.includes(o.group)) || options[0];
+      window._currentSprayItem = chosen;
 
       const warnHtml = lastForPest
         ? `<p class="text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200"><b>Rotasi Aktif:</b> Sebelumnya di <b>${plot}</b> memakai <b>${lastForPest.name} (${lastForPest.group})</b>. Diganti otomatis ke grup lain agar hama tidak kebal.</p>`
@@ -2034,18 +2035,33 @@
 
       box.innerHTML = `
         ${warnHtml}
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
+        <div class="flex items-start gap-3">
+          <img src="${chosen.img}" alt="${chosen.name}" class="w-16 h-20 object-contain shrink-0 drop-shadow-xs" />
+          <div class="flex-1">
             <p class="font-extrabold text-emerald-900 text-sm">${chosen.name} <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${chosen.group}</span></p>
-            <p class="text-[11px] text-slate-600">Takaran: <b>${chosen.dose}</b> • Kebutuhan: <b>±${tanks} tangki (16L)</b> untuk ${areaM2} m²</p>
+            <p class="text-[11px] text-slate-500">Produsen: <b>${chosen.produsen}</b> • Komposisi: <b>${chosen.komposisi}</b></p>
+            <p class="text-[11px] text-slate-600 mt-0.5">Takaran: <b>${chosen.dose}</b> • Kebutuhan: <b>±${tanks} tangki (16L)</b> untuk ${areaM2} m²</p>
             <p class="text-[11px] text-slate-500 mt-0.5">${chosen.note} Semprot pagi (06.00–09.00) atau sore.</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="openSprayDetail()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Lihat Rincian Lengkap →</button>
           <button onclick="logSpray('${pest}','${chosen.name}','${chosen.group}',false)" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold">Catat Sudah Semprot</button>
           <button onclick="logSpray('${pest}','${chosen.name}','${chosen.group}',true)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Masih Membandel (Ganti Obat)</button>
         </div>
       `;
+    };
+
+    window.openSprayDetail = function() {
+      const pr = window._currentSprayItem;
+      if (!pr) return;
+      document.getElementById("pmName").textContent = pr.name;
+      document.getElementById("pmProdusen").textContent = pr.produsen || "-";
+      document.getElementById("pmKomposisi").textContent = pr.komposisi || "-";
+      document.getElementById("pmManfaat").textContent = pr.manfaat || pr.note || "-";
+      document.getElementById("pmDosis").textContent = pr.dose || "-";
+      document.getElementById("pmCatatan").textContent = pr.catatan || "-";
+      document.getElementById("productModal").classList.remove("hidden");
     };
 
     window.logSpray = function(pest, name, group, failed) {
