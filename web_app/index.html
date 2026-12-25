@@ -2129,7 +2129,24 @@
       const moist = Number(currentData.kelembapan ?? currentData.moisture ?? 60);
       const altLabel = document.getElementById("altitudeSelect")?.selectedOptions?.[0]?.text || "Dataran Rendah (0–400 mdpl)";
       const fallbackGuide = `1. Penyesuaian pH: ${ph < 6.0 ? "Tanah masam (" + ph.toFixed(1) + "), taburkan kapur dolomit 2 minggu sebelum tanam." : ph > 7.5 ? "Tanah basa (" + ph.toFixed(1) + "), tambahkan kompos/Petroganik." : "pH tanah (" + ph.toFixed(1) + ") sudah mendukung untuk " + crop + "."}\n2. Pengairan: ${moist < 40 ? "Tanah kering (" + moist + "%), lakukan penyiraman rutin pagi/sore." : moist > 80 ? "Tanah basah (" + moist + "%), buat bedengan/drainase agar akar tidak busuk." : "Kelembapan (" + moist + "%) sudah ideal."}\n3. Ketinggian (${altLabel}): Sesuaikan jadwal pemupukan dan varietas ${crop} dengan suhu serta kelembapan wilayah.\n4. Pemupukan: Gunakan pupuk dasar sesuai fase tanam (Urea/SP-36/KCl atau NPK Phonska).`;
-      box.innerHTML = `<b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span>`;
+      const iconSlug = crop.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const iconMap = {
+        padisawah: "icon-padi", padigogo: "icon-padigogo", jagung: "icon-jagung", sorgum: "icon-sorgum",
+        kedelai: "icon-kedelai", kacangtanah: "icon-kacangtanah", kacanghijau: "icon-kacanghijau", singkong: "icon-singkong",
+        ubijalar: "icon-ubijalar", talas: "icon-talas", cabaimerah: "icon-cabaimerah", cabairawit: "icon-cabairawit",
+        tomat: "icon-tomat", bawangmerah: "icon-bawangmerah", bawangputih: "icon-bawangputih", kentang: "icon-kentang",
+        wortel: "icon-wortel", lobak: "icon-lobak", kacangpanjang: "icon-kacangpanjang", buncis: "icon-buncis",
+        kubis: "icon-kubis", brokoli: "icon-brokoli", sawipakcoy: "icon-sawi", kangkung: "icon-kangkung",
+        bayam: "icon-bayam", selada: "icon-selada", terong: "icon-terong", timun: "icon-timun",
+        labu: "icon-labu", jahe: "icon-jahe", semangka: "icon-semangka", melon: "icon-melon",
+        pepaya: "icon-pepaya", pisang: "icon-pisang", jeruk: "icon-jeruk", stroberi: "icon-stroberi",
+        mangga: "icon-mangga", alpukat: "icon-alpukat", durian: "icon-durian", nanas: "icon-nanas",
+        kopi: "icon-kopi", kakao: "icon-kakao", teh: "icon-teh", tebu: "icon-tebu",
+        kelapasawit: "icon-sawit", karet: "icon-karet", cengkeh: "icon-cengkeh", tembakau: "icon-tembakau"
+      };
+      const iconFile = iconMap[iconSlug] ? `assets/img/${iconMap[iconSlug]}.png` : "";
+      const iconHtml = iconFile ? `<img src="${iconFile}" alt="${crop}" class="w-12 h-12 object-contain shrink-0 drop-shadow-xs" />` : "";
+      box.innerHTML = `<div class="flex items-start gap-3">${iconHtml}<div><b class="text-emerald-900 block mb-1">Panduan Khusus ${crop}:</b><span class="whitespace-pre-line">${fallbackGuide}</span></div></div>`;
       try {
         const res = await fetch(getAgentUrl(), {
           method: "POST",
