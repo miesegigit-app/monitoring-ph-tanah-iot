@@ -457,6 +457,127 @@
         <div id="cropMatchList" class="grid grid-cols-3 gap-2"></div>
       </div>
 
+      <!-- Target Tanaman Pilihan Anda (langsung di bawah Rekomendasi Tanaman) -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="targetCropSelect" class="text-xs font-bold text-slate-800">Target Tanaman Pilihan Anda</label>
+          <span class="text-[10px] font-semibold text-slate-500">101 komoditas</span>
+        </div>
+        <select id="targetCropSelect" onchange="updateTargetCropGuide(); renderPeriodBanner(); if(window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
+          <option value="">-- Pilih Tanaman Spesifik --</option>
+          <optgroup label="Pangan &amp; Palawija">
+            <option value="Padi Sawah">Padi Sawah</option>
+            <option value="Padi Gogo">Padi Gogo</option>
+            <option value="Jagung">Jagung</option>
+            <option value="Sorgum">Sorgum</option>
+            <option value="Quinoa">Quinoa</option>
+            <option value="Barley">Barley</option>
+            <option value="Gandum">Gandum</option>
+            <option value="Jawawut">Jawawut</option>
+            <option value="Kedelai">Kedelai</option>
+            <option value="Edamame">Edamame</option>
+            <option value="Kacang Tanah">Kacang Tanah</option>
+            <option value="Kacang Hijau">Kacang Hijau</option>
+            <option value="Kacang Merah">Kacang Merah</option>
+            <option value="Kapri">Kapri</option>
+            <option value="Ercis">Ercis</option>
+            <option value="Singkong">Singkong</option>
+            <option value="Ubi Jalar">Ubi Jalar</option>
+            <option value="Talas">Talas</option>
+            <option value="Porang">Porang</option>
+            <option value="Suweg">Suweg</option>
+            <option value="Gembili">Gembili</option>
+            <option value="Bit">Bit</option>
+          </optgroup>
+          <optgroup label="Sayuran &amp; Hortikultura">
+            <option value="Cabai Merah">Cabai Merah</option>
+            <option value="Cabai Rawit">Cabai Rawit</option>
+            <option value="Paprika">Paprika</option>
+            <option value="Tomat">Tomat</option>
+            <option value="Bawang Merah">Bawang Merah</option>
+            <option value="Bawang Putih">Bawang Putih</option>
+            <option value="Bawang Daun">Bawang Daun</option>
+            <option value="Prei">Prei</option>
+            <option value="Kucai">Kucai</option>
+            <option value="Kentang">Kentang</option>
+            <option value="Wortel">Wortel</option>
+            <option value="Lobak">Lobak</option>
+            <option value="Kacang Panjang">Kacang Panjang</option>
+            <option value="Buncis">Buncis</option>
+            <option value="Kubis / Kol">Kubis / Kol</option>
+            <option value="Kembang Kol">Kembang Kol</option>
+            <option value="Brokoli">Brokoli</option>
+            <option value="Sawi / Pakcoy">Sawi / Pakcoy</option>
+            <option value="Caisim">Caisim</option>
+            <option value="Kailan">Kailan</option>
+            <option value="Kale">Kale</option>
+            <option value="Kangkung">Kangkung</option>
+            <option value="Bayam">Bayam</option>
+            <option value="Katuk">Katuk</option>
+            <option value="Kelor">Kelor</option>
+            <option value="Selada">Selada</option>
+            <option value="Seledri">Seledri</option>
+            <option value="Kemangi">Kemangi</option>
+            <option value="Terong">Terong</option>
+            <option value="Timun">Timun</option>
+            <option value="Pare">Pare</option>
+            <option value="Oyong">Oyong</option>
+            <option value="Labu">Labu</option>
+            <option value="Jahe">Jahe</option>
+            <option value="Kunyit">Kunyit</option>
+            <option value="Lengkuas">Lengkuas</option>
+            <option value="Kencur">Kencur</option>
+            <option value="Temulawak">Temulawak</option>
+            <option value="Serai">Serai</option>
+          </optgroup>
+          <optgroup label="Buah-buahan">
+            <option value="Semangka">Semangka</option>
+            <option value="Melon">Melon</option>
+            <option value="Blewah">Blewah</option>
+            <option value="Pepaya">Pepaya</option>
+            <option value="Pisang">Pisang</option>
+            <option value="Jeruk">Jeruk</option>
+            <option value="Lemon">Lemon</option>
+            <option value="Limau">Limau</option>
+            <option value="Jeruk Nipis">Jeruk Nipis</option>
+            <option value="Stroberi">Stroberi</option>
+            <option value="Mangga">Mangga</option>
+            <option value="Rambutan">Rambutan</option>
+            <option value="Jambu">Jambu</option>
+            <option value="Kelengkeng">Kelengkeng</option>
+            <option value="Sawo">Sawo</option>
+            <option value="Alpukat">Alpukat</option>
+            <option value="Durian">Durian</option>
+            <option value="Nangka">Nangka</option>
+            <option value="Sirsak">Sirsak</option>
+            <option value="Salak">Salak</option>
+            <option value="Nanas">Nanas</option>
+            <option value="Buah Naga">Buah Naga</option>
+          </optgroup>
+          <optgroup label="Perkebunan &amp; Kehutanan">
+            <option value="Kopi">Kopi</option>
+            <option value="Kakao">Kakao</option>
+            <option value="Teh">Teh</option>
+            <option value="Tebu">Tebu</option>
+            <option value="Kelapa Sawit">Kelapa Sawit</option>
+            <option value="Kelapa">Kelapa</option>
+            <option value="Aren">Aren</option>
+            <option value="Pinang">Pinang</option>
+            <option value="Karet">Karet</option>
+            <option value="Cengkeh">Cengkeh</option>
+            <option value="Lada">Lada</option>
+            <option value="Pala">Pala</option>
+            <option value="Vanili">Vanili</option>
+            <option value="Kayu Manis">Kayu Manis</option>
+            <option value="Tembakau">Tembakau</option>
+            <option value="Nilam">Nilam</option>
+            <option value="Jati">Jati</option>
+            <option value="Sengon">Sengon</option>
+          </optgroup>
+        </select>
+        <div id="targetCropGuideBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 whitespace-pre-line"></div>
+      </div>
+
       <!-- 2-Column Bento Grid (Persis Referensi) -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
         <!-- Left Column (6 cols): Pengaturan Lahan + Cek Gejala Daun -->
@@ -505,51 +626,6 @@
                 <p id="altitudeStatus" class="hidden text-[10px] text-emerald-700 mt-1 font-semibold"></p>
               </div>
               <div>
-                <label class="block text-[10px] text-slate-500 mb-0.5">Target Tanaman Pilihan Anda</label>
-                <select id="targetCropSelect" onchange="updateTargetCropGuide(); renderPeriodBanner(); if(window.currentData && window.currentData.ph !== undefined) updateUI(window.currentData);" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                  <option value="">-- Pilih Tanaman Spesifik --</option>
-                  <optgroup label="Pangan &amp; Palawija">
-                    <option value="Padi Sawah">🌾 Padi Sawah</option>
-                    <option value="Padi Gogo">🌾 Padi Gogo</option>
-                    <option value="Jagung">🌽 Jagung</option>
-                    <option value="Kedelai">🫘 Kedelai</option>
-                    <option value="Kacang Tanah">🥜 Kacang Tanah</option>
-                    <option value="Singkong">🍠 Singkong</option>
-                    <option value="Ubi Jalar">🍠 Ubi Jalar</option>
-                  </optgroup>
-                  <optgroup label="Sayuran &amp; Hortikultura">
-                    <option value="Cabai Merah">🌶️ Cabai Merah</option>
-                    <option value="Cabai Rawit">🌶️ Cabai Rawit</option>
-                    <option value="Tomat">🍅 Tomat</option>
-                    <option value="Bawang Merah">🧅 Bawang Merah</option>
-                    <option value="Bawang Putih">🧄 Bawang Putih</option>
-                    <option value="Kentang">🥔 Kentang</option>
-                    <option value="Kubis / Kol">🥬 Kubis / Kol</option>
-                    <option value="Sawi / Pakcoy">🥬 Sawi / Pakcoy</option>
-                    <option value="Kangkung">🥬 Kangkung</option>
-                    <option value="Bayam">🥬 Bayam</option>
-                    <option value="Terong">🍆 Terong</option>
-                    <option value="Timun">🥒 Timun</option>
-                    <option value="Wortel">🥕 Wortel</option>
-                  </optgroup>
-                  <optgroup label="Buah-buahan">
-                    <option value="Semangka">🍉 Semangka</option>
-                    <option value="Melon">🍈 Melon</option>
-                    <option value="Pepaya">🥭 Pepaya</option>
-                    <option value="Pisang">🍌 Pisang</option>
-                    <option value="Jeruk">🍊 Jeruk</option>
-                    <option value="Stroberi">🍓 Stroberi</option>
-                  </optgroup>
-                  <optgroup label="Perkebunan">
-                    <option value="Kopi">☕ Kopi</option>
-                    <option value="Kakao">🍫 Kakao</option>
-                    <option value="Teh">🍵 Teh</option>
-                    <option value="Tebu">🎋 Tebu</option>
-                    <option value="Kelapa Sawit">🌴 Kelapa Sawit</option>
-                  </optgroup>
-                </select>
-              </div>
-              <div>
                 <label class="block text-[10px] text-slate-500 mb-1">Umur Tanaman Saat Ini (HST)</label>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" data-hst="0" onclick="setSetupHstOffset(0)" class="hst-chip-btn px-2.5 py-1 rounded-full border border-stone-200 bg-stone-50 text-[10px] font-bold text-slate-700 transition-colors">0 HST (Baru Tanam)</button>
@@ -574,7 +650,6 @@
                 </button>
               </div>
             </div>
-            <div id="targetCropGuideBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 whitespace-pre-line"></div>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
@@ -1505,53 +1580,215 @@
 
     window.getCropImage = function(n) {
       const s = (n || "").toLowerCase();
+      if (s.includes("quinoa") || s.includes("kinoa")) return "assets/img/crop-quinoa.jpg";
+      if (s.includes("barley") || s.includes("jelai")) return "assets/img/crop-barley.jpg";
+      if (s.includes("padi gogo")) return "assets/img/crop-padigogo.jpg";
       if (s.includes("padi") || s.includes("beras") || s.includes("gabah")) return "assets/img/crop-padi.webp";
+      if (s.includes("gandum") || s.includes("wheat")) return "assets/img/crop-gandum.jpg";
+      if (s.includes("jawawut") || s.includes("millet")) return "assets/img/crop-jawawut.jpg";
       if (s.includes("sorgum")) return "assets/img/crop-sorgum.png";
-      if (s.includes("kacang tanah")) return "assets/img/crop-kacangtanah.png";
-      if (s.includes("kacang hijau")) return "assets/img/crop-kacanghijau.png";
-      if (s.includes("ubi jalar")) return "assets/img/crop-ubijalar.png";
-      if (s.includes("talas")) return "assets/img/crop-talas.png";
-      if (s.includes("bawang putih")) return "assets/img/crop-bawangputih.png";
-      if (s.includes("lobak")) return "assets/img/crop-lobak.png";
+      if (s.includes("jagung")) return "assets/img/crop-jagung.webp";
+      if (s.includes("edamame")) return "assets/img/crop-edamame.jpg";
       if (s.includes("kacang panjang")) return "assets/img/crop-kacangpanjang.png";
+      if (s.includes("kacang tanah")) return "assets/img/crop-kacangtanah.png";
+      if (s.includes("kacang hijau") || s.includes("kacang ijo")) return "assets/img/crop-kacanghijau.png";
+      if (s.includes("kacang merah")) return "assets/img/crop-kacangmerah.jpg";
+      if (s.includes("kapri")) return "assets/img/crop-kapri.jpg";
+      if (s.includes("ercis")) return "assets/img/crop-ercis.jpg";
       if (s.includes("buncis")) return "assets/img/crop-buncis.png";
+      if (s.includes("kedelai") || s.includes("kacang")) return "assets/img/crop-kedelai.webp";
+      if (s.includes("porang")) return "assets/img/crop-porang.jpg";
+      if (s.includes("suweg")) return "assets/img/crop-suweg.jpg";
+      if (s.includes("gembili")) return "assets/img/crop-gembili.jpg";
+      if (s.includes("ubi jalar") || s.includes("ketela rambat")) return "assets/img/crop-ubijalar.png";
+      if (s.includes("talas") || s.includes("keladi")) return "assets/img/crop-talas.png";
+      if (s.includes("singkong") || s.includes("ubi") || s.includes("ketela")) return "assets/img/crop-singkong.webp";
+      if (/\bbit\b/.test(s) || s.includes("beet")) return "assets/img/crop-bit.jpg";
+      if (s.includes("lobak")) return "assets/img/crop-lobak.png";
+      if (s.includes("wortel")) return "assets/img/crop-wortel.webp";
+      if (s.includes("kentang")) return "assets/img/crop-kentang.webp";
+      if (s.includes("cabai rawit") || s.includes("cabe rawit") || s.includes("rawit")) return "assets/img/crop-cabairawit.jpg";
+      if (s.includes("paprika")) return "assets/img/crop-paprika.jpg";
+      if (s.includes("cabai") || s.includes("cabe") || s.includes("lombok")) return "assets/img/crop-cabai.webp";
+      if (s.includes("tomat")) return "assets/img/crop-tomat.webp";
+      if (s.includes("bawang putih")) return "assets/img/crop-bawangputih.png";
+      if (s.includes("bawang daun")) return "assets/img/crop-bawangdaun.jpg";
+      if (s.includes("prei")) return "assets/img/crop-prei.jpg";
+      if (s.includes("kucai")) return "assets/img/crop-kucai.jpg";
+      if (s.includes("bawang") || s.includes("brambang")) return "assets/img/crop-bawang.webp";
+      if (s.includes("kembang kol") || s.includes("bunga kol")) return "assets/img/crop-kembangkol.jpg";
       if (s.includes("brokoli")) return "assets/img/crop-brokoli.png";
-      if (s.includes("sawi") || s.includes("pakcoy")) return "assets/img/crop-sawi.png";
+      if (s.includes("kubis") || /\bkol\b/.test(s)) return "assets/img/crop-kubis.webp";
+      if (s.includes("caisim")) return "assets/img/crop-caisim.jpg";
+      if (s.includes("kailan")) return "assets/img/crop-kailan.jpg";
+      if (/\bkale\b/.test(s)) return "assets/img/crop-kale.jpg";
+      if (/\bsawi\b/.test(s) || s.includes("pakcoy") || s.includes("pokcoy")) return "assets/img/crop-sawi.png";
       if (s.includes("kangkung")) return "assets/img/crop-kangkung.png";
+      if (s.includes("katuk")) return "assets/img/crop-katuk.jpg";
+      if (s.includes("kelor")) return "assets/img/crop-kelor.jpg";
       if (s.includes("bayam")) return "assets/img/crop-bayam.png";
-      if (s.includes("selada")) return "assets/img/crop-selada.png";
-      if (s.includes("terong")) return "assets/img/crop-terong.png";
-      if (s.includes("timun")) return "assets/img/crop-timun.png";
-      if (s.includes("labu")) return "assets/img/crop-labu.png";
-      if (s.includes("jahe")) return "assets/img/crop-jahe.png";
+      if (s.includes("seledri")) return "assets/img/crop-seledri.jpg";
+      if (s.includes("kemangi")) return "assets/img/crop-kemangi.jpg";
+      if (s.includes("selada") || s.includes("sayur") || s.includes("daun")) return "assets/img/crop-selada.png";
+      if (s.includes("terong") || s.includes("terung")) return "assets/img/crop-terong.png";
+      if (/\bpare\b/.test(s) || s.includes("paria")) return "assets/img/crop-pare.jpg";
+      if (s.includes("oyong") || s.includes("gambas")) return "assets/img/crop-oyong.jpg";
+      if (s.includes("timun") || s.includes("mentimun") || s.includes("ketimun")) return "assets/img/crop-timun.png";
+      if (s.includes("blewah")) return "assets/img/crop-blewah.jpg";
+      if (s.includes("labu") || s.includes("waluh")) return "assets/img/crop-labu.png";
+      if (s.includes("kunyit")) return "assets/img/crop-kunyit.jpg";
+      if (s.includes("lengkuas")) return "assets/img/crop-lengkuas.jpg";
+      if (s.includes("kencur")) return "assets/img/crop-kencur.jpg";
+      if (s.includes("temulawak")) return "assets/img/crop-temulawak.jpg";
+      if (s.includes("serai") || s.includes("sereh")) return "assets/img/crop-serai.jpg";
+      if (s.includes("jahe") || s.includes("rempah")) return "assets/img/crop-jahe.png";
+      if (s.includes("semangka")) return "assets/img/crop-semangka.webp";
       if (s.includes("melon")) return "assets/img/crop-melon.png";
       if (s.includes("pepaya")) return "assets/img/crop-pepaya.png";
       if (s.includes("pisang")) return "assets/img/crop-pisang.png";
+      if (s.includes("jeruk nipis") || s.includes("nipis")) return "assets/img/crop-jeruknipis.jpg";
+      if (s.includes("lemon")) return "assets/img/crop-lemon.jpg";
+      if (s.includes("limau")) return "assets/img/crop-limau.jpg";
       if (s.includes("jeruk")) return "assets/img/crop-jeruk.png";
       if (s.includes("stroberi")) return "assets/img/crop-stroberi.png";
+      if (s.includes("rambutan")) return "assets/img/crop-rambutan.jpg";
+      if (s.includes("jambu")) return "assets/img/crop-jambu.jpg";
+      if (s.includes("kelengkeng") || s.includes("lengkeng")) return "assets/img/crop-kelengkeng.jpg";
+      if (s.includes("sawo")) return "assets/img/crop-sawo.jpg";
       if (s.includes("mangga")) return "assets/img/crop-mangga.png";
-      if (s.includes("alpukat")) return "assets/img/crop-alpukat.png";
+      if (s.includes("alpukat") || s.includes("avokad")) return "assets/img/crop-alpukat.png";
+      if (s.includes("nangka")) return "assets/img/crop-nangka.jpg";
+      if (s.includes("sirsak")) return "assets/img/crop-sirsak.jpg";
+      if (s.includes("salak")) return "assets/img/crop-salak.jpg";
       if (s.includes("durian")) return "assets/img/crop-durian.png";
+      if (s.includes("buah naga")) return "assets/img/crop-buahnaga.jpg";
       if (s.includes("nanas")) return "assets/img/crop-nanas.png";
-      if (s.includes("kakao")) return "assets/img/crop-kakao.png";
-      if (s.includes("karet")) return "assets/img/crop-karet.png";
-      if (s.includes("cengkeh")) return "assets/img/crop-cengkeh.png";
-      if (s.includes("tembakau")) return "assets/img/crop-tembakau.png";
-      if (s.includes("jagung") || s.includes("sorgum") || s.includes("gandum")) return "assets/img/crop-jagung.webp";
-      if (s.includes("kedelai") || s.includes("edamame") || s.includes("kacang") || s.includes("buncis") || s.includes("kapri")) return "assets/img/crop-kedelai.webp";
-      if (s.includes("kentang")) return "assets/img/crop-kentang.webp";
-      if (s.includes("wortel") || s.includes("lobak")) return "assets/img/crop-wortel.webp";
-      if (s.includes("bawang") || s.includes("brambang") || s.includes("kucai") || s.includes("prei")) return "assets/img/crop-bawang.webp";
-      if (s.includes("singkong") || s.includes("ubi") || s.includes("ketela") || s.includes("talas")) return "assets/img/crop-singkong.webp";
-      if (s.includes("tomat")) return "assets/img/crop-tomat.webp";
-      if (s.includes("cabai") || s.includes("cabe") || s.includes("paprika") || s.includes("terong") || s.includes("terung")) return "assets/img/crop-cabai.webp";
-      if (s.includes("kubis") || s.includes("kol") || s.includes("brokoli") || s.includes("sayur") || s.includes("sawi") || s.includes("pakcoy") || s.includes("kangkung") || s.includes("bayam") || s.includes("selada")) return "assets/img/crop-kubis.webp";
-      if (s.includes("semangka") || s.includes("melon") || s.includes("timun") || s.includes("labu") || s.includes("stroberi")) return "assets/img/crop-semangka.webp";
-      if (s.includes("kopi") || s.includes("kakao") || s.includes("cokelat") || s.includes("cengkeh") || s.includes("jeruk") || s.includes("mangga") || s.includes("alpukat") || s.includes("durian")) return "assets/img/crop-kopi.webp";
-      if (s.includes("teh") || s.includes("tembakau") || s.includes("jahe") || s.includes("kunyit") || s.includes("rempah") || s.includes("nanas")) return "assets/img/crop-teh.webp";
+      if (s.includes("kopi")) return "assets/img/crop-kopi.webp";
+      if (s.includes("kakao") || s.includes("cokelat") || s.includes("coklat")) return "assets/img/crop-kakao.png";
+      if (/\bteh\b/.test(s)) return "assets/img/crop-teh.webp";
       if (s.includes("tebu")) return "assets/img/crop-tebu.webp";
-      if (s.includes("sawit") || s.includes("kelapa") || s.includes("pisang") || s.includes("pepaya") || s.includes("karet")) return "assets/img/crop-sawit.webp";
+      if (s.includes("sawit")) return "assets/img/crop-sawit.webp";
+      if (s.includes("kelapa")) return "assets/img/crop-kelapa.jpg";
+      if (/\baren\b/.test(s)) return "assets/img/crop-aren.jpg";
+      if (s.includes("pinang")) return "assets/img/crop-pinang.jpg";
+      if (/\bjati\b/.test(s)) return "assets/img/crop-jati.jpg";
+      if (s.includes("sengon")) return "assets/img/crop-sengon.jpg";
+      if (s.includes("karet")) return "assets/img/crop-karet.png";
+      if (/\blada\b/.test(s) || s.includes("merica")) return "assets/img/crop-lada.jpg";
+      if (/\bpala\b/.test(s)) return "assets/img/crop-pala.jpg";
+      if (s.includes("vanili")) return "assets/img/crop-vanili.jpg";
+      if (s.includes("kayu manis")) return "assets/img/crop-kayumanis.jpg";
+      if (s.includes("cengkeh") || s.includes("cengkih")) return "assets/img/crop-cengkeh.png";
+      if (s.includes("nilam")) return "assets/img/crop-nilam.jpg";
+      if (s.includes("tembakau")) return "assets/img/crop-tembakau.png";
       return "assets/img/soil-sprout.webp";
+    };
+
+    window.getCropIcon = function(n) {
+      const s = (n || "").trim().toLowerCase();
+      if (!s) return "";
+      if (s.includes("quinoa") || s.includes("kinoa")) return "assets/img/crop-icons/icon-quinoa.png";
+      if (s.includes("barley") || s.includes("jelai")) return "assets/img/crop-icons/icon-barley.png";
+      if (s.includes("padi gogo")) return "assets/img/crop-icons/icon-padigogo.png";
+      if (s.includes("padi") || s.includes("beras") || s.includes("gabah")) return "assets/img/crop-icons/icon-padisawah.png";
+      if (s.includes("jagung")) return "assets/img/crop-icons/icon-jagung.png";
+      if (s.includes("gandum") || s.includes("wheat")) return "assets/img/crop-icons/icon-gandum.png";
+      if (s.includes("jawawut") || s.includes("millet")) return "assets/img/crop-icons/icon-jawawut.png";
+      if (s.includes("sorgum")) return "assets/img/crop-icons/icon-sorgum.png";
+      if (s.includes("edamame")) return "assets/img/crop-icons/icon-edamame.png";
+      if (s.includes("kacang panjang")) return "assets/img/crop-icons/icon-kacangpanjang.png";
+      if (s.includes("kacang tanah")) return "assets/img/crop-icons/icon-kacangtanah.png";
+      if (s.includes("kacang hijau") || s.includes("kacang ijo")) return "assets/img/crop-icons/icon-kacanghijau.png";
+      if (s.includes("kacang merah")) return "assets/img/crop-icons/icon-kacangmerah.png";
+      if (s.includes("kapri")) return "assets/img/crop-icons/icon-kapri.png";
+      if (s.includes("ercis")) return "assets/img/crop-icons/icon-ercis.png";
+      if (s.includes("buncis")) return "assets/img/crop-icons/icon-buncis.png";
+      if (s.includes("kedelai") || s.includes("kacang")) return "assets/img/crop-icons/icon-kedelai.png";
+      if (s.includes("porang")) return "assets/img/crop-icons/icon-porang.png";
+      if (s.includes("suweg")) return "assets/img/crop-icons/icon-suweg.png";
+      if (s.includes("gembili")) return "assets/img/crop-icons/icon-gembili.png";
+      if (s.includes("ubi jalar") || s.includes("ketela rambat")) return "assets/img/crop-icons/icon-ubijalar.png";
+      if (s.includes("talas") || s.includes("keladi")) return "assets/img/crop-icons/icon-talas.png";
+      if (s.includes("singkong") || s.includes("ubi kayu") || s.includes("ketela")) return "assets/img/crop-icons/icon-singkong.png";
+      if (/\bbit\b/.test(s) || s.includes("beet")) return "assets/img/crop-icons/icon-bit.png";
+      if (s.includes("cabai rawit") || s.includes("cabe rawit") || s.includes("rawit")) return "assets/img/crop-icons/icon-cabairawit.png";
+      if (s.includes("paprika")) return "assets/img/crop-icons/icon-paprika.png";
+      if (s.includes("cabai") || s.includes("cabe") || s.includes("lombok")) return "assets/img/crop-icons/icon-cabaimerah.png";
+      if (s.includes("tomat")) return "assets/img/crop-icons/icon-tomat.png";
+      if (s.includes("bawang putih")) return "assets/img/crop-icons/icon-bawangputih.png";
+      if (s.includes("bawang daun")) return "assets/img/crop-icons/icon-bawangdaun.png";
+      if (s.includes("prei")) return "assets/img/crop-icons/icon-prei.png";
+      if (s.includes("kucai")) return "assets/img/crop-icons/icon-kucai.png";
+      if (s.includes("bawang") || s.includes("brambang")) return "assets/img/crop-icons/icon-bawangmerah.png";
+      if (s.includes("kentang")) return "assets/img/crop-icons/icon-kentang.png";
+      if (s.includes("lobak")) return "assets/img/crop-icons/icon-lobak.png";
+      if (s.includes("wortel")) return "assets/img/crop-icons/icon-wortel.png";
+      if (s.includes("kembang kol") || s.includes("bunga kol")) return "assets/img/crop-icons/icon-kembangkol.png";
+      if (s.includes("brokoli")) return "assets/img/crop-icons/icon-brokoli.png";
+      if (s.includes("kubis") || /\bkol\b/.test(s)) return "assets/img/crop-icons/icon-kubis.png";
+      if (s.includes("caisim")) return "assets/img/crop-icons/icon-caisim.png";
+      if (s.includes("kailan")) return "assets/img/crop-icons/icon-kailan.png";
+      if (/\bkale\b/.test(s)) return "assets/img/crop-icons/icon-kale.png";
+      if (/\bsawi\b/.test(s) || s.includes("pakcoy") || s.includes("pokcoy")) return "assets/img/crop-icons/icon-sawi.png";
+      if (s.includes("kangkung")) return "assets/img/crop-icons/icon-kangkung.png";
+      if (s.includes("katuk")) return "assets/img/crop-icons/icon-katuk.png";
+      if (s.includes("kelor")) return "assets/img/crop-icons/icon-kelor.png";
+      if (s.includes("bayam")) return "assets/img/crop-icons/icon-bayam.png";
+      if (s.includes("seledri")) return "assets/img/crop-icons/icon-seledri.png";
+      if (s.includes("kemangi")) return "assets/img/crop-icons/icon-kemangi.png";
+      if (s.includes("selada")) return "assets/img/crop-icons/icon-selada.png";
+      if (s.includes("terong") || s.includes("terung")) return "assets/img/crop-icons/icon-terong.png";
+      if (/\bpare\b/.test(s) || s.includes("paria")) return "assets/img/crop-icons/icon-pare.png";
+      if (s.includes("oyong") || s.includes("gambas")) return "assets/img/crop-icons/icon-oyong.png";
+      if (s.includes("timun") || s.includes("mentimun") || s.includes("ketimun")) return "assets/img/crop-icons/icon-timun.png";
+      if (s.includes("blewah")) return "assets/img/crop-icons/icon-blewah.png";
+      if (s.includes("labu") || s.includes("waluh")) return "assets/img/crop-icons/icon-labu.png";
+      if (s.includes("kunyit")) return "assets/img/crop-icons/icon-kunyit.png";
+      if (s.includes("lengkuas")) return "assets/img/crop-icons/icon-lengkuas.png";
+      if (s.includes("kencur")) return "assets/img/crop-icons/icon-kencur.png";
+      if (s.includes("temulawak")) return "assets/img/crop-icons/icon-temulawak.png";
+      if (s.includes("serai") || s.includes("sereh")) return "assets/img/crop-icons/icon-serai.png";
+      if (s.includes("jahe") || s.includes("rempah")) return "assets/img/crop-icons/icon-jahe.png";
+      if (s.includes("semangka")) return "assets/img/crop-icons/icon-semangka.png";
+      if (s.includes("melon")) return "assets/img/crop-icons/icon-melon.png";
+      if (s.includes("pepaya")) return "assets/img/crop-icons/icon-pepaya.png";
+      if (s.includes("pisang")) return "assets/img/crop-icons/icon-pisang.png";
+      if (s.includes("jeruk nipis") || s.includes("nipis")) return "assets/img/crop-icons/icon-jeruknipis.png";
+      if (s.includes("lemon")) return "assets/img/crop-icons/icon-lemon.png";
+      if (s.includes("limau")) return "assets/img/crop-icons/icon-limau.png";
+      if (s.includes("jeruk")) return "assets/img/crop-icons/icon-jeruk.png";
+      if (s.includes("stroberi")) return "assets/img/crop-icons/icon-stroberi.png";
+      if (s.includes("rambutan")) return "assets/img/crop-icons/icon-rambutan.png";
+      if (s.includes("jambu")) return "assets/img/crop-icons/icon-jambu.png";
+      if (s.includes("kelengkeng") || s.includes("lengkeng")) return "assets/img/crop-icons/icon-kelengkeng.png";
+      if (s.includes("sawo")) return "assets/img/crop-icons/icon-sawo.png";
+      if (s.includes("mangga")) return "assets/img/crop-icons/icon-mangga.png";
+      if (s.includes("alpukat") || s.includes("avokad")) return "assets/img/crop-icons/icon-alpukat.png";
+      if (s.includes("nangka")) return "assets/img/crop-icons/icon-nangka.png";
+      if (s.includes("sirsak")) return "assets/img/crop-icons/icon-sirsak.png";
+      if (s.includes("salak")) return "assets/img/crop-icons/icon-salak.png";
+      if (s.includes("durian")) return "assets/img/crop-icons/icon-durian.png";
+      if (s.includes("buah naga")) return "assets/img/crop-icons/icon-buahnaga.png";
+      if (s.includes("nanas")) return "assets/img/crop-icons/icon-nanas.png";
+      if (s.includes("kopi")) return "assets/img/crop-icons/icon-kopi.png";
+      if (s.includes("kakao") || s.includes("cokelat") || s.includes("coklat")) return "assets/img/crop-icons/icon-kakao.png";
+      if (/\bteh\b/.test(s)) return "assets/img/crop-icons/icon-teh.png";
+      if (s.includes("tebu")) return "assets/img/crop-icons/icon-tebu.png";
+      if (s.includes("sawit")) return "assets/img/crop-icons/icon-sawit.png";
+      if (s.includes("kelapa")) return "assets/img/crop-icons/icon-kelapa.png";
+      if (/\baren\b/.test(s)) return "assets/img/crop-icons/icon-aren.png";
+      if (s.includes("pinang")) return "assets/img/crop-icons/icon-pinang.png";
+      if (/\bjati\b/.test(s)) return "assets/img/crop-icons/icon-jati.png";
+      if (s.includes("sengon")) return "assets/img/crop-icons/icon-sengon.png";
+      if (s.includes("karet")) return "assets/img/crop-icons/icon-karet.png";
+      if (/\blada\b/.test(s) || s.includes("merica")) return "assets/img/crop-icons/icon-lada.png";
+      if (/\bpala\b/.test(s)) return "assets/img/crop-icons/icon-pala.png";
+      if (s.includes("vanili")) return "assets/img/crop-icons/icon-vanili.png";
+      if (s.includes("kayu manis")) return "assets/img/crop-icons/icon-kayumanis.png";
+      if (s.includes("cengkeh") || s.includes("cengkih")) return "assets/img/crop-icons/icon-cengkeh.png";
+      if (s.includes("nilam")) return "assets/img/crop-icons/icon-nilam.png";
+      if (s.includes("tembakau")) return "assets/img/crop-icons/icon-tembakau.png";
+      return "";
     };
 
     window.openPlotFromBeranda = function(plotName) {
@@ -1742,15 +1979,346 @@
         const wrap = document.createElement("div");
         wrap.className = "relative w-full";
         const btn = document.createElement("button");
+        const isCropSelect = sel.id === "targetCropSelect";
         btn.type = "button";
         btn.className = "w-full flex items-center justify-between bg-white border border-stone-300 hover:border-emerald-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs transition-all text-left";
+        const lblWrap = document.createElement("span");
+        lblWrap.className = "flex items-center gap-2 min-w-0 flex-1";
+        const lblIcon = document.createElement("img");
+        lblIcon.className = "hidden w-5 h-5 object-contain shrink-0";
+        lblIcon.alt = "";
         const lbl = document.createElement("span");
         lbl.className = "truncate";
-        lbl.textContent = sel.options[sel.selectedIndex]?.text || "";
+        lblWrap.append(lblIcon, lbl);
         const ico = document.createElement("span");
         ico.className = "text-emerald-600 ml-2 shrink-0";
         ico.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>`;
-        btn.append(lbl, ico);
+        btn.append(lblWrap, ico);
+
+        const updateTrigger = () => {
+          const opt = sel.options[sel.selectedIndex];
+          if (isCropSelect) {
+            const val = (opt?.value || "").trim();
+            const totalCrops = Array.from(sel.options).filter(o => o.value).length;
+            if (!val) {
+              btn.className = "w-full flex items-center gap-2.5 rounded-[18px] px-3 py-2.5 text-left transition-all border border-emerald-300/80 bg-gradient-to-r from-emerald-50 via-white to-emerald-50/60 hover:border-emerald-400 shadow-xs";
+              btn.innerHTML = `
+                <div class="relative w-[66px] h-[38px] shrink-0 flex items-center">
+                  <span class="absolute left-0 w-8 h-8 rounded-full bg-white border-[1.5px] border-emerald-200 flex items-center justify-center shadow-2xs">
+                    <img src="assets/img/crop-icons/icon-padisawah.png" alt="" class="w-[22px] h-[22px] object-contain" />
+                  </span>
+                  <span class="absolute left-[15px] w-[35px] h-[35px] rounded-full bg-white border-[1.5px] border-emerald-200 flex items-center justify-center shadow-2xs">
+                    <img src="assets/img/crop-icons/icon-cabaimerah.png" alt="" class="w-[25px] h-[25px] object-contain" />
+                  </span>
+                  <span class="absolute left-[28px] w-[38px] h-[38px] rounded-full bg-white border-[1.5px] border-emerald-400 flex items-center justify-center shadow-xs">
+                    <img src="assets/img/crop-icons/icon-mangga.png" alt="" class="w-[28px] h-[28px] object-contain" />
+                  </span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[13px] font-extrabold text-slate-900 truncate leading-tight">Jelajahi Tanaman Pilihan</div>
+                  <div class="text-[10.5px] font-semibold text-emerald-700 truncate">Geser lensa • ${totalCrops} komoditas</div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              `;
+            } else {
+              const iconSrc = typeof window.getCropIcon === "function" ? window.getCropIcon(val) : "";
+              const groupLbl = opt.parentElement?.tagName === "OPTGROUP" ? opt.parentElement.label : "";
+              const shortCat = /pangan/i.test(groupLbl) ? "Pangan" : /sayuran/i.test(groupLbl) ? "Sayuran" : /buah/i.test(groupLbl) ? "Buah" : /perkebunan/i.test(groupLbl) ? "Perkebunan" : "Komoditas";
+              const cropsData = Array.isArray(window.CROPS_DATA) ? window.CROPS_DATA : [];
+              const profile = cropsData.find(c => String(c.name || "").toLowerCase() === val.toLowerCase());
+              const metaStr = profile ? `${shortCat} • pH ${Number(profile.minPh).toFixed(1)}–${Number(profile.maxPh).toFixed(1)}` : shortCat;
+              btn.className = "w-full flex items-center gap-3 rounded-[18px] px-3 py-2 text-left transition-all border-[1.5px] border-emerald-400/75 bg-gradient-to-r from-emerald-50/90 to-white hover:border-emerald-500 shadow-xs";
+              btn.innerHTML = `
+                <span class="w-11 h-11 rounded-[14px] bg-white border border-emerald-200 flex items-center justify-center shrink-0 shadow-2xs">
+                  ${iconSrc ? `<img src="${iconSrc}" alt="${opt.text}" class="w-9 h-9 object-contain" />` : `<span class="text-emerald-700 text-base">🌱</span>`}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[13.5px] font-extrabold text-emerald-800 truncate leading-tight">${opt.text}</div>
+                  <div class="text-[10.5px] font-semibold text-emerald-600 truncate">${metaStr}</div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-[10.5px] font-extrabold shrink-0">
+                  <span>Ganti</span>
+                  <svg viewBox="0 0 24 24" class="w-3 h-3 fill-none stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              `;
+            }
+            return;
+          }
+          lbl.textContent = opt?.text || "";
+        };
+
+        if (isCropSelect) {
+          // Modal pemilih tanaman efek lensa / kaca pembesar (seragam dengan Android)
+          const backdrop = document.createElement("div");
+          backdrop.className = "hidden fixed inset-0 z-[120] bg-slate-900/45 backdrop-blur-[2px] flex items-center justify-center p-4";
+          backdrop.setAttribute("data-custom-menu", "1");
+
+          const card = document.createElement("div");
+          card.className = "w-full max-w-md bg-white rounded-3xl border border-emerald-200 shadow-2xl overflow-hidden py-3.5";
+          card.onclick = (ev) => ev.stopPropagation();
+
+          // Header
+          const header = document.createElement("div");
+          header.className = "px-4 flex items-center justify-between gap-2";
+          header.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-slate-900 leading-tight">Pilih Target Tanaman</div>
+              <div class="text-[11px] text-slate-500">Geser daftar ke lensa tengah untuk menyorot</div>
+            </div>
+          `;
+          const headerActions = document.createElement("div");
+          headerActions.className = "flex items-center gap-1.5 shrink-0";
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "hidden px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-slate-600";
+          resetBtn.textContent = "Reset";
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-slate-600 flex items-center justify-center text-sm font-bold";
+          closeBtn.textContent = "×";
+          headerActions.append(resetBtn, closeBtn);
+          header.appendChild(headerActions);
+
+          // Category pills
+          const catBar = document.createElement("div");
+          catBar.className = "mt-2.5 px-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar";
+
+          // Lens viewport
+          const viewportWrap = document.createElement("div");
+          viewportWrap.className = "relative mt-2.5 h-[324px] w-full overflow-hidden select-none";
+
+          // Fixed center lens highlight
+          const lensBand = document.createElement("div");
+          lensBand.className = "pointer-events-none absolute left-3.5 right-3.5 top-1/2 -translate-y-1/2 h-[82px] rounded-[22px] border-[1.5px] border-emerald-400/80 bg-gradient-to-b from-emerald-50/95 via-white to-emerald-100/70 shadow-xs";
+          lensBand.innerHTML = `
+            <span class="absolute left-1.5 top-1/2 -translate-y-1/2 w-1 h-5 rounded-full bg-emerald-500"></span>
+            <span class="absolute right-1.5 top-1/2 -translate-y-1/2 w-1 h-5 rounded-full bg-emerald-500"></span>
+          `;
+
+          const scrollEl = document.createElement("div");
+          scrollEl.className = "relative z-10 h-full overflow-y-auto no-scrollbar snap-y snap-mandatory";
+          scrollEl.style.paddingTop = "126px";
+          scrollEl.style.paddingBottom = "126px";
+          scrollEl.style.perspective = "700px";
+
+          const topFade = document.createElement("div");
+          topFade.className = "pointer-events-none absolute inset-x-0 top-0 h-16 z-20 bg-gradient-to-b from-white via-white/70 to-transparent";
+          const botFade = document.createElement("div");
+          botFade.className = "pointer-events-none absolute inset-x-0 bottom-0 h-16 z-20 bg-gradient-to-t from-white via-white/70 to-transparent";
+
+          viewportWrap.append(lensBand, scrollEl, topFade, botFade);
+
+          // Confirm CTA button
+          const ctaWrap = document.createElement("div");
+          ctaWrap.className = "mt-2.5 px-4";
+          const ctaBtn = document.createElement("button");
+          ctaBtn.type = "button";
+          ctaBtn.className = "w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition-colors flex items-center justify-center gap-2";
+          ctaWrap.appendChild(ctaBtn);
+
+          card.append(header, catBar, viewportWrap, ctaWrap);
+          backdrop.appendChild(card);
+          document.body.appendChild(backdrop);
+
+          let activeCat = "";
+          let focusedOpt = null;
+          let itemNodes = [];
+          let rafId = 0;
+
+          const shortCatLabel = (lbl) => {
+            if (/pangan/i.test(lbl)) return "Pangan";
+            if (/sayuran/i.test(lbl)) return "Sayuran";
+            if (/buah/i.test(lbl)) return "Buah";
+            if (/perkebunan/i.test(lbl)) return "Perkebunan";
+            return lbl;
+          };
+
+          const collectCatalog = () => {
+            const groups = [];
+            const items = [];
+            Array.from(sel.children).forEach(child => {
+              if (child.tagName === "OPTGROUP") {
+                const gItems = Array.from(child.children).filter(o => o.value);
+                groups.push({ label: child.label, count: gItems.length });
+                gItems.forEach(opt => items.push({ opt, groupLabel: child.label }));
+              }
+            });
+            return { groups, items };
+          };
+
+          const selectOpt = (idx) => {
+            if (typeof getCurrentPlotName === "function" && typeof activePeriods === "object") {
+              const lockedP = activePeriods[getCurrentPlotName()];
+              if (lockedP && lockedP.isLocked && !isEditingPeriod) {
+                backdrop.classList.add("hidden");
+                if (typeof showToast === "function") showToast("Periode terkunci. Klik 'Ubah / Sesuaikan' untuk mengganti tanaman.");
+                return;
+              }
+            }
+            sel.selectedIndex = idx;
+            updateTrigger();
+            backdrop.classList.add("hidden");
+            sel.dispatchEvent(new Event("change"));
+          };
+
+          const updateLensEffects = () => {
+            rafId = 0;
+            if (!itemNodes.length) return;
+            const rect = scrollEl.getBoundingClientRect();
+            const centerY = rect.top + rect.height / 2;
+            const halfSpan = Math.max(1, rect.height / 2);
+            let bestNode = null;
+            let bestDist = Infinity;
+
+            itemNodes.forEach((node) => {
+              const r = node.getBoundingClientRect();
+              const itemCenter = r.top + r.height / 2;
+              const norm = Math.max(-1.2, Math.min(1.2, (itemCenter - centerY) / halfSpan));
+              const absD = Math.min(1, Math.abs(norm));
+              const lensFactor = Math.pow((Math.cos(absD * Math.PI) + 1) * 0.5, 1.15);
+              const scale = 0.74 + 0.50 * lensFactor;
+              const alpha = 0.30 + 0.70 * lensFactor;
+              const rotX = -norm * 14;
+              node.style.transform = `scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
+              node.style.opacity = alpha.toFixed(3);
+              if (absD < bestDist) {
+                bestDist = absD;
+                bestNode = node;
+              }
+            });
+
+            itemNodes.forEach((node) => {
+              const isFocus = node === bestNode;
+              node.dataset.focused = isFocus ? "1" : "0";
+              const titleEl = node.querySelector("[data-lens-title]");
+              const metaEl = node.querySelector("[data-lens-meta]");
+              if (titleEl) {
+                titleEl.className = `truncate text-[13.5px] ${isFocus ? "font-extrabold text-emerald-800" : "font-semibold text-slate-700"}`;
+              }
+              if (metaEl) {
+                metaEl.className = `truncate text-[10px] font-medium ${isFocus ? "text-emerald-600" : "text-slate-400"}`;
+              }
+            });
+
+            if (bestNode) {
+              focusedOpt = bestNode._optRef;
+              ctaBtn.textContent = `✓ Pilih ${focusedOpt.text}`;
+            }
+          };
+
+          scrollEl.addEventListener("scroll", () => {
+            if (!rafId) rafId = requestAnimationFrame(updateLensEffects);
+          }, { passive: true });
+
+          const renderLensList = () => {
+            const { groups, items } = collectCatalog();
+            resetBtn.classList.toggle("hidden", !sel.value);
+
+            // Category pills
+            catBar.innerHTML = "";
+            const pillDefs = [{ key: "", text: `Semua (${items.length})` }].concat(
+              groups.map(g => ({ key: g.label, text: `${shortCatLabel(g.label)} (${g.count})` }))
+            );
+            pillDefs.forEach(p => {
+              const active = activeCat === p.key;
+              const pb = document.createElement("button");
+              pb.type = "button";
+              pb.className = `shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-colors ${active ? "bg-emerald-700 border-emerald-700 text-white" : "bg-stone-100 border-stone-200 text-slate-600 hover:bg-stone-200"}`;
+              pb.textContent = p.text;
+              pb.onclick = () => {
+                activeCat = p.key;
+                renderLensList();
+              };
+              catBar.appendChild(pb);
+            });
+
+            // Items
+            const filtered = activeCat ? items.filter(it => it.groupLabel === activeCat) : items;
+            scrollEl.innerHTML = "";
+            itemNodes = [];
+            const cropsData = Array.isArray(window.CROPS_DATA) ? window.CROPS_DATA : [];
+            let targetNode = null;
+
+            filtered.forEach(({ opt, groupLabel }) => {
+              const row = document.createElement("button");
+              row.type = "button";
+              row.className = "snap-center w-full h-[72px] px-9 flex items-center gap-3 text-left origin-center will-change-transform";
+              row._optRef = opt;
+
+              const iconSrc = typeof window.getCropIcon === "function" ? window.getCropIcon(opt.value) : "";
+              if (iconSrc) {
+                const img = document.createElement("img");
+                img.src = iconSrc;
+                img.alt = opt.text;
+                img.loading = "lazy";
+                img.className = "w-10 h-10 object-contain shrink-0";
+                row.appendChild(img);
+              }
+
+              const profile = cropsData.find(c => String(c.name || "").toLowerCase() === opt.value.toLowerCase());
+              const metaStr = profile
+                ? `${shortCatLabel(groupLabel)} • pH ${Number(profile.minPh).toFixed(1)}–${Number(profile.maxPh).toFixed(1)}`
+                : shortCatLabel(groupLabel);
+
+              const info = document.createElement("div");
+              info.className = "min-w-0 flex-1";
+              info.innerHTML = `
+                <div data-lens-title class="truncate text-[13.5px] font-semibold text-slate-700">${opt.text}</div>
+                <div data-lens-meta class="truncate text-[10px] font-medium text-slate-400">${metaStr}</div>
+              `;
+              row.appendChild(info);
+
+              if (opt.index === sel.selectedIndex) {
+                const chk = document.createElement("span");
+                chk.className = "text-emerald-600 text-sm font-extrabold shrink-0";
+                chk.textContent = "✓";
+                row.appendChild(chk);
+                targetNode = row;
+              }
+
+              row.onclick = () => {
+                if (row.dataset.focused === "1") {
+                  selectOpt(opt.index);
+                } else {
+                  row.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              };
+
+              scrollEl.appendChild(row);
+              itemNodes.push(row);
+            });
+
+            requestAnimationFrame(() => {
+              const initialTarget = targetNode || itemNodes[0];
+              if (initialTarget) {
+                scrollEl.scrollTop = initialTarget.offsetTop - 126;
+              }
+              updateLensEffects();
+            });
+          };
+
+          resetBtn.onclick = () => selectOpt(0);
+          closeBtn.onclick = () => backdrop.classList.add("hidden");
+          ctaBtn.onclick = () => { if (focusedOpt) selectOpt(focusedOpt.index); };
+          backdrop.onclick = () => backdrop.classList.add("hidden");
+
+          sel._syncCustomUI = () => {
+            updateTrigger();
+            if (!backdrop.classList.contains("hidden")) renderLensList();
+          };
+          updateTrigger();
+          btn.onclick = (ev) => {
+            ev.stopPropagation();
+            document.querySelectorAll("[data-custom-menu]").forEach(m => { if (m !== backdrop) m.classList.add("hidden"); });
+            backdrop.classList.remove("hidden");
+            renderLensList();
+          };
+          wrap.append(btn);
+          sel.parentNode.insertBefore(wrap, sel.nextSibling);
+          return;
+        }
 
         const menu = document.createElement("div");
         menu.className = "hidden absolute left-0 right-0 mt-1 bg-white border border-stone-200 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto py-1";
@@ -1759,7 +2327,7 @@
           Array.from(sel.children).forEach((child) => {
             if (child.tagName === "OPTGROUP") {
               const hdr = document.createElement("div");
-              hdr.className = "px-3 py-1 bg-stone-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider sticky top-0";
+              hdr.className = "px-3 py-1 bg-stone-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider sticky top-0 z-10";
               hdr.textContent = child.label;
               menu.appendChild(hdr);
               Array.from(child.children).forEach(opt => addOptBtn(opt));
@@ -1772,18 +2340,26 @@
           const i = opt.index;
           const item = document.createElement("button");
           item.type = "button";
-          item.className = `w-full text-left px-3 py-2 text-xs font-semibold hover:bg-emerald-50 ${i === sel.selectedIndex ? "bg-emerald-50 text-emerald-800 font-bold" : "text-slate-700"}`;
-          item.textContent = opt.text;
+          item.className = `w-full text-left px-3 py-2 text-xs font-semibold hover:bg-emerald-50 flex items-center gap-2.5 ${i === sel.selectedIndex ? "bg-emerald-50 text-emerald-800 font-bold" : "text-slate-700"}`;
+          const txt = document.createElement("span");
+          txt.className = "truncate";
+          txt.textContent = opt.text;
+          item.appendChild(txt);
           item.onclick = (ev) => {
             ev.stopPropagation();
             sel.selectedIndex = i;
-            lbl.textContent = opt.text;
+            updateTrigger();
             menu.classList.add("hidden");
             sel.dispatchEvent(new Event("change"));
             buildOpts();
           };
           menu.appendChild(item);
         };
+        sel._syncCustomUI = () => {
+          updateTrigger();
+          buildOpts();
+        };
+        updateTrigger();
         buildOpts();
         btn.onclick = (ev) => {
           ev.stopPropagation();
@@ -1851,6 +2427,7 @@
 
     function formatAiText(raw) {
       let txt = (raw || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      txt = txt.replace(/&lt;br\s*\/?&gt;/gi, "<br>").replace(/\r\n/g, "\n");
       txt = txt.replace(/((?:^\|.+\|\s*\n)+)/gm, (block) => {
         const rows = block.trim().split("\n").filter(r => !/^\|[\s\-:|]+\|$/.test(r.trim()));
         if (!rows.length) return block;
@@ -1865,13 +2442,19 @@
         return `<div class="overflow-x-auto my-2"><table class="w-full border-collapse border border-stone-300 text-[11px] bg-white">${htmlRows}</table></div>`;
       });
       return txt
-        .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+        .replace(/^```[^\n]*$/gm, "")
         .replace(/(^|\n|<\/div>)\s*#{1,6}\s+([^\n<]+)/g, '$1<b class="text-emerald-900 block mt-2">$2</b>')
         .replace(/^&gt;\s*(.+)$/gm, '<div class="border-l-2 border-emerald-400 pl-2 text-slate-600 my-0.5">$1</div>')
-        .replace(/^---$/gm, '')
-        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-        .replace(/\*(.+?)\*/g, "<i>$1</i>")
-        .replace(/^[\*\-]\s+/gm, "• ");
+        .replace(/^\s*(?:---|\*\*\*|___)\s*$/gm, "")
+        .replace(/^\s*[\*\-]\s+/gm, "• ")
+        .replace(/\*{4,}/g, "")
+        .replace(/\*\*\*([^\n*]+?)\*\*\*/g, "<b><i>$1</i></b>")
+        .replace(/\*\*([^\n<]+?)\*\*/g, "<b>$1</b>")
+        .replace(/\*\*([^*\n<]+(?:\n(?!\n|<)[^*\n<]+){1,4})\*\*/g, "<b>$1</b>")
+        .replace(/__([^\n]+?)__/g, "<b>$1</b>")
+        .replace(/`([^`\n]+)`/g, '<code class="px-1 py-0.5 rounded bg-stone-100 text-emerald-900 text-[11px]">$1</code>')
+        .replace(/(^|[^*])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?!\*)/g, "$1<i>$2</i>")
+        .replace(/\*\*/g, "");
     }
 
     function renderAiChat() {
@@ -2756,6 +3339,10 @@
 
     function syncCustomSelectUI(sel) {
       if (!sel) return;
+      if (typeof sel._syncCustomUI === "function") {
+        sel._syncCustomUI();
+        return;
+      }
       const wrap = sel.nextElementSibling;
       if (!wrap) return;
       const lbl = wrap.querySelector("button span");

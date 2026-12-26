@@ -56,6 +56,8 @@ BluetoothSerial SerialBT;
 float calOffset = 0.0;
 bool buzzerEnabled = true;
 bool deviceOn = false;
+bool isSleeping = false;
+unsigned long lastActivityTime = 0;
 
 const char* DEFAULT_PETAK[] = {"Petak Utara", "Petak Selatan", "Petak Timur", "Petak Barat", "Petak Tengah"};
 String petakList[10];
@@ -437,7 +439,29 @@ void loop() {
     }
   }
 
-  if (!deviceOn) return;
+  if (!deviceOn) { isSleeping = false; return; }
+  if (lastActivityTime == 0) lastActivityTime = millis();
+  if (digitalRead(PIN_BTN_PETAK) == LOW || digitalRead(PIN_BTN_KAL) == LOW || digitalRead(PIN_BTN_UKUR) == LOW) {
+    lastActivityTime = millis();
+    if (isSleeping) {
+      isSleeping = false;
+      display.ssd1306_command(SSD1306_DISPLAYON);
+      delay(150);
+      return;
+    }
+  }
+  unsigned long idleMs = millis() - lastActivityTime;
+  if (!isSleeping && idleMs >= 30000UL) {
+    isSleeping = true;
+    display.ssd1306_command(SSD1306_DISPLAYOFF);
+  }
+  if (idleMs >= 60000UL) {
+    isSleeping = false;
+    lastActivityTime = 0;
+    display.ssd1306_command(SSD1306_DISPLAYON);
+    dronePowerSequence(false);
+    return;
+  }
   if (digitalRead(PIN_BTN_PETAK) == LOW) {
     delay(50);
     if (digitalRead(PIN_BTN_PETAK) == LOW) {
